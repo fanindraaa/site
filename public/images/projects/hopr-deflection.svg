@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" width="100%" height="100%" fill="none">
+  <defs>
+    <filter id="deflection-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="550" fill="#F8FAFC" />
+
+  <!-- Background Halftone Grid matching Ramp aesthetic -->
+  <g opacity="0.25">
+    <pattern id="halftone" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.5" fill="#0F172A" />
+    </pattern>
+    <rect width="800" height="550" fill="url(#halftone)" />
+  </g>
+
+  <!-- Proactive Triage Card -->
+  <g transform="translate(160, 85)" filter="url(#deflection-shadow)">
+    <rect width="480" height="380" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="480" height="68" rx="16" fill="#F8FAFC" />
+    <path d="M0 52h480v16H0z" fill="#F8FAFC" />
+    <line x1="0" y1="68" x2="480" y2="68" stroke="#E2E8F0" stroke-width="1" />
+    
+    <circle cx="36" cy="34" r="14" fill="#DCFCE7" />
+    <path d="M30 34l4 4 8-8" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="62" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#0F172A">Support Deflection Engine</text>
+    <text x="62" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#64748B">Instant state clarity before ticket creation</text>
+
+    <!-- Refund Resolution Box -->
+    <g transform="translate(32, 96)">
+      <rect width="416" height="100" rx="12" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1" />
+      <text x="24" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#15803D" letter-spacing="0.05em">RESOLVED AUTOMATICALLY</text>
+      <text x="24" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#14532D">+$14.50</text>
+      <text x="120" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" fill="#166534">Credited to Hopr Wallet</text>
+      <text x="24" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#16A34A">Tx #89201 • 3 mins ago</text>
+    </g>
+
+    <!-- Three-Step Visual Timeline -->
+    <g transform="translate(32, 226)">
+      <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#334155">Lifecycle Telemetry</text>
+      
+      <!-- Stepper Line -->
+      <line x1="20" y1="56" x2="390" y2="56" stroke="#E2E8F0" stroke-width="2" />
+      
+      <!-- Step 1 -->
+      <circle cx="20" cy="56" r="8" fill="#16A34A" />
+      <text x="20" y="80" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#0F172A">Cancelled</text>
+      
+      <!-- Step 2 -->
+      <circle cx="205" cy="56" r="8" fill="#16A34A" />
+      <text x="205" y="80" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="500" fill="#0F172A">Processed</text>
+      
+      <!-- Step 3 -->
+      <circle cx="390" cy="56" r="8" fill="#16A34A" />
+      <text x="390" y="80" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#15803D">Available</text>
+    </g>
+
+    <!-- Deflection Metric Pill -->
+    <g transform="translate(32, 332)">
+      <rect width="416" height="32" rx="6" fill="#F1F5F9" />
+      <text x="16" y="21" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500" fill="#475569">Deflected tickets: <tspan font-weight="700" fill="#0F172A">41.8% reduction</tspan> in repeat queries</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlankContainer from '../components/common/BlankContainer.astro';
+import ProjectCard from '../components/cards/ProjectCard.astro';
+import { getAllProjects } from '../utils/projects';
+
+const allProjects = getAllProjects();
+
+// Group projects by Hopr (featured + default) and separate archive projects
+const hoprProjects = allProjects.filter(
+  (p) => p.parentTitle.toLowerCase() === 'hopr' || p.href.includes('/hopr')
+);
+const featuredHoprProjects = hoprProjects.filter((p) => p.caseStudyType === 'featured');
+const defaultHoprProjects = hoprProjects.filter((p) => p.caseStudyType !== 'featured');
+
+const archiveProjects = allProjects.filter(
+  (p) => p.parentTitle.toLowerCase() !== 'hopr' && !p.href.includes('/hopr')
+);
+---
+
+<BaseLayout title="Fanindra Maharana" currentPath="/">
+  <div class="space-y-12 sm:space-y-16">
+
+    <section class="max-w-3xl mx-auto py-16 space-y-5" aria-label="Introduction">
+
+      <h2 class="text-center text-[var(--text-primary)] leading-snug">
+        Product Designer obsessed with building consumer products in fast-paced environments. I care about interaction, systems & craft
+      </h2>
+
+    </section>
+
+    <section class="space-y-7 sm:space-y-8" aria-labelledby="heading-hopr">
+      <div class="flex flex-col gap-2">
+        <h2
+          id="heading-hopr"
+          class="text-lg font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]"
+        >
+          Featured work from Hopr
+        </h2>
+      </div>
+
+      <!-- Full-Width Featured Project Rows (4 Featured) -->
+      {featuredHoprProjects.length > 0 && (
+        <div class="flex flex-col overflow-visible">
+          {featuredHoprProjects.map((project, idx) => (
+            <ProjectCard
+              variant="featured"
+              index={idx + 1}
+              title={`Hopr: ${project.title}`}
+              description={project.subtitle}
+              tags={project.scope.split(',').slice(0, 2).map((s) => s.trim()).filter(Boolean)}
+              date={project.timeline}
+              status={project.status}
+              href={project.href}
+              coverImage={project.coverImage}
+              coverAlt={project.coverAlt}
+            />
+          ))}
+        </div>
+      )}
+
+      <!-- Default Hopr Case Studies Grid (3 Normal) -->
+      {defaultHoprProjects.length > 0 && (
+        <div class="space-y-6 pt-8 sm:pt-10 border-t border-[var(--border-default)]">
+          <h3 class="text-base font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+            More from Hopr
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 overflow-visible">
+            {defaultHoprProjects.map((project) => (
+              <ProjectCard
+                variant="minimal"
+                title={project.title}
+                date={project.timeline || project.year}
+                href={project.href}
+                coverImage={project.coverImage}
+                coverAlt={project.coverAlt}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+
+    <!-- Section 2: Archive Projects (3 Separate) -->
+    {archiveProjects.length > 0 && (
+      <section class="space-y-7 sm:space-y-8 pt-8 sm:pt-10 border-t border-[var(--border-subtle)]" aria-labelledby="heading-archive">
+        <div class="flex flex-col gap-2">
+          <h2
+            id="heading-archive"
+            class="text-lg font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]"
+          >
+            Some of my previous work
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 overflow-visible">
+          {archiveProjects.map((project) => (
+            <ProjectCard
+              variant="minimal"
+              title={project.title}
+              date={project.timeline || project.year}
+              href={project.href}
+              coverImage={project.coverImage}
+              coverAlt={project.coverAlt}
+            />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

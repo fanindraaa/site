@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none">
+  <rect width="800" height="500" fill="#F4F4F8"/>
+  <text x="56" y="68" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#84848E" letter-spacing="1.2">DYNAMIC ISLAND &amp; HAPTICS</text>
+  <text x="56" y="102" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#101012">Zero-latency proximity cues</text>
+
+  <rect x="140" y="150" width="520" height="96" rx="48" fill="#111114"/>
+  <circle cx="196" cy="198" r="24" fill="#FF4F00"/>
+  <text x="240" y="192" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">Passport Tag</text>
+  <text x="240" y="218" font-family="system-ui, sans-serif" font-size="14" fill="#9D9DA6">Left behind at Terminal 2</text>
+  <text x="580" y="206" text-anchor="end" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#FF7D33">42m</text>
+
+  <rect x="140" y="286" width="520" height="140" rx="22" fill="#FFFFFF" stroke="#E4E4EA" stroke-width="2"/>
+  <text x="176" y="334" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#101012">Pulse Frequency Scale</text>
+  <rect x="176" y="362" width="32" height="36" rx="8" fill="#E4E4EA"/>
+  <rect x="224" y="352" width="32" height="46" rx="8" fill="#CBD5E1"/>
+  <rect x="272" y="340" width="32" height="58" rx="8" fill="#FDBA74"/>
+  <rect x="320" y="326" width="32" height="72" rx="8" fill="#FF7D33"/>
+  <rect x="368" y="312" width="32" height="86" rx="8" fill="#FF4F00"/>
+  <text x="430" y="376" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#5C5C64">Tactile arrival cadence</text>
+</svg>

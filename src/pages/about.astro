@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BlankContainer from '../components/common/BlankContainer.astro';
+import AboutCard from '../components/cards/AboutCard.astro';
+
+const pillars = [
+  {
+    title: 'Systems & Interaction',
+    description: 'Designing durable design systems, thoughtful ergonomics, and tactile web interfaces that feel like physical instruments.',
+  },
+  {
+    title: 'Code as a Medium',
+    description: 'Prototyping in code to test animations, gestures, and physics in real browser engines rather than static canvases.',
+  },
+  {
+    title: 'Early Exploration',
+    description: 'Finding the core conceptual model, framing hypotheses, and cutting through ambiguity in fast-paced product teams.',
+  },
+  {
+    title: 'Life Outside Screens',
+    description: 'Indoor bouldering, street photography, Formula 1, cricket, and a curious habit of memorizing world city maps for fun.',
+  },
+];
+
+const experience = [
+  { period: 'Now', company: 'Ramp', role: 'Product Design Intern' },
+  { period: '2026', company: 'Notion', role: 'Design Engineer Intern' },
+  { period: '2026', company: 'Cognition AI', role: 'Design Contractor' },
+  { period: '2025', company: '1Password', role: 'Product Design Intern' },
+  { period: '2025', company: 'Bloomberg', role: 'Software Engineer Intern' },
+  { period: '2024', company: 'Royal Bank of Canada', role: 'Software Engineer Intern' },
+];
+---
+
+<BaseLayout title="Fanindra Maharana | About Me" currentPath="/about">
+  <div class="space-y-12 sm:space-y-16">
+
+    <section class="space-y-8 sm:space-y-10" aria-labelledby="heading-about">
+      <div class="space-y-3 max-w-3xl mx-auto text-center">
+        <h1
+          id="heading-about"
+          class="text-3xl sm:text-5xl font-semibold tracking-[-0.02em] mt-8 text-[var(--text-emphasis)]"
+        >
+          About Me
+        </h1>
+        <p class="text-base text-[var(--text-secondary)] font-medium tracking-[-0.01em]">
+          I'm a product designer with an engineering lens, most interested in consumer products, interaction craft, and AI systems. Recently completed my M. Des in IxD at JKLU, Jaipur. I started out in computer science, discovered design along the way, and never looked back. I still love to code for fun.
+        </p>
+      </div>
+
+      <!-- 4-Column Card Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 overflow-visible">
+        {pillars.map((item) => (
+          <AboutCard
+            title={item.title}
+            description={item.description}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Experience Timeline Section -->
+    <section class="space-y-7 pt-8 border-t border-[var(--border-subtle)]" aria-labelledby="heading-experience">
+      <div class="text-center space-y-2">
+        <span class="text-sm font-medium text-[var(--text-secondary)]">
+          Timeline
+        </span>
+        <h2
+          id="heading-experience"
+          class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]"
+        >
+          Experience
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 text-sm overflow-visible">
+        {experience.map((item) => (
+          <div class="y2k-surface-card rounded-[22px] p-5 space-y-2 text-center flex flex-col items-center">
+            <span
+              class={`text-sm font-semibold ${
+                item.period === 'Now'
+                  ? 'text-[var(--accent-text)]'
+                  : 'text-[var(--text-tertiary)]'
+              }`}
+            >
+              {item.period}
+            </span>
+            <span class="text-base text-[var(--text-emphasis)] font-semibold tracking-[-0.02em] block pt-0.5">
+              {item.company}
+            </span>
+            <span class="text-sm text-[var(--text-secondary)] font-medium block">
+              {item.role}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bottom Blank Graphic / Game Area -->
+    <BlankContainer minHeight="min-h-[220px] sm:min-h-[280px] md:min-h-[340px]" />
+  </div>
+</BaseLayout>

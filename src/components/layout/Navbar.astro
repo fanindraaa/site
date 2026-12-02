@@ -1,0 +1,95 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const isWorkActive =
+  currentPath === '/' ||
+  currentPath.startsWith('/projects') ||
+  currentPath.startsWith('/hopr');
+const isPlayActive = currentPath.startsWith('/play');
+const isAboutActive = currentPath.startsWith('/about');
+
+const navItems = [
+  { label: 'Work', href: '/', active: isWorkActive },
+  { label: 'Playground', href: '/play', active: isPlayActive },
+  { label: 'About', href: '/about', active: isAboutActive },
+];
+---
+
+<header
+  id="top-navbar"
+  class="sticky top-0 z-40 w-full bg-[var(--bg-page)]/80 backdrop-blur-md border-b border-[var(--border-subtle)]"
+>
+  <div
+    class="w-full px-4 sm:px-8 md:px-12 lg:px-[100px] py-3 sm:py-3.5 flex flex-wrap items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4"
+  >
+    <a
+      href="/"
+      class="pressable inline-flex items-center text-sm sm:text-base font-semibold text-[var(--text-emphasis)] tracking-[-0.02em] whitespace-nowrap hover:text-[var(--accent-text)] transition-colors justify-self-start shrink-0"
+      aria-label="Fanindra Maharana | Home"
+    >
+      Fanindra Maharana
+    </a>
+
+    <!-- Centered Navigation -->
+    <nav class="flex items-center gap-0.5 sm:gap-1.5 md:justify-self-center" aria-label="Main Navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={item.active ? 'page' : undefined}
+          class={`pressable px-2.5 sm:px-4 py-1.5 min-h-[36px] inline-flex items-center justify-center rounded-full text-sm transition-all ${
+            item.active
+              ? 'y2k-pill-accent font-semibold'
+              : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-emphasis)] hover:bg-black/[0.04]'
+          }`}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right Social Actions (Desktop) -->
+    <div class="hidden md:flex items-center gap-1.5 justify-self-end shrink-0">
+      <a
+        href="mailto:imfanindra@gmail.com"
+        aria-label="Send an email"
+        title="Email"
+        class="y2k-pill-glass w-9 h-9 !p-0 text-[var(--text-secondary)]"
+      >
+        <svg class="w-3.5 h-3.5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      </a>
+
+      <a
+        href="https://x.com/fanindraaa"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X (Twitter) Profile"
+        title="X (Twitter)"
+        class="y2k-pill-glass w-9 h-9 !p-0 text-[var(--text-secondary)]"
+      >
+        <svg class="w-3.5 h-3.5 fill-current relative z-10" viewBox="0 0 24 24">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      </a>
+
+      <a
+        href="https://cal.com/fanindraaa"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Book a call on Cal.com"
+        title="Book a call"
+        class="y2k-pill-glass px-3 h-9 text-sm font-semibold text-[var(--text-emphasis)]"
+      >
+        <span class="relative z-10 inline-flex items-center gap-1.5">
+          <span>Book a call</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>

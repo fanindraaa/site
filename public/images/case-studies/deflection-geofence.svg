@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none">
+  <rect width="800" height="500" fill="#F3F3F7"/>
+  <rect x="40" y="40" width="720" height="420" rx="22" fill="#E9E9F0"/>
+  <path d="M120 120 H680 V280 H450 V390 H120 Z" fill="#FEE2E2" stroke="#EF4444" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="160" y="170" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#DC2626">NO-PARKING ZONE</text>
+  <circle cx="580" cy="360" r="36" fill="#DCFCE7" stroke="#10B981" stroke-width="3"/>
+  <text x="580" y="366" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#059669">P</text>
+  <text x="580" y="418" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#059669">Hopr Corral • 40m</text>
+
+  <rect x="96" y="210" width="440" height="176" rx="20" fill="#FFFFFF" stroke="#E4E4EA" stroke-width="2"/>
+  <rect x="120" y="234" width="144" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="192" y="253" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#D97706">RESTRICTED ZONE</text>
+  <text x="120" y="294" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#101012">$25 fee applies if locked here</text>
+  <text x="120" y="322" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">Dedicated Hopr Corral is 40m ahead.</text>
+  <rect x="120" y="338" width="190" height="34" rx="17" fill="#FF4F00"/>
+  <text x="215" y="360" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFF">Navigate to Corral</text>
+</svg>

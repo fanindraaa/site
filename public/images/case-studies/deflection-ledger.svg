@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%" fill="none">
+  <rect width="1200" height="675" fill="#F4F4F8"/>
+  <rect x="110" y="75" width="980" height="525" rx="28" fill="#FFFFFF" stroke="#E4E4EA" stroke-width="2"/>
+  <text x="170" y="140" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#84848E" letter-spacing="1.5">MONEY MOVEMENT LEDGER</text>
+  <text x="170" y="180" font-family="system-ui, sans-serif" font-size="30" font-weight="600" fill="#101012">Security Deposit Release • $10.00</text>
+  <rect x="850" y="135" width="180" height="44" rx="22" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="940" y="163" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#059669">Hold Released</text>
+
+  <line x1="240" y1="315" x2="960" y2="315" stroke="#E5E7EB" stroke-width="6" stroke-linecap="round"/>
+  <line x1="240" y1="315" x2="600" y2="315" stroke="#FF4F00" stroke-width="6" stroke-linecap="round"/>
+
+  <circle cx="240" cy="315" r="24" fill="#FF4F00"/>
+  <path d="M230 315l7 7 14-14" stroke="#FFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="375" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#101012">Authorized</text>
+  <text x="240" y="402" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">8:12 AM • Ride Start</text>
+
+  <circle cx="600" cy="315" r="24" fill="#FF4F00"/>
+  <path d="M590 315l7 7 14-14" stroke="#FFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="375" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#101012">Released by Hopr</text>
+  <text x="600" y="402" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">8:44 AM • Instant</text>
+
+  <circle cx="960" cy="315" r="24" fill="#FFF" stroke="#D1D5DB" stroke-width="4"/>
+  <circle cx="960" cy="315" r="8" fill="#9CA3AF"/>
+  <text x="960" y="375" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#5C5C64">Settled by Bank</text>
+  <text x="960" y="402" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#84848E">2–3 business days</text>
+
+  <rect x="170" y="455" width="860" height="92" rx="18" fill="#FAFAFC" stroke="#E4E4EA"/>
+  <text x="206" y="495" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#101012">Hopr released this hold at 8:44 AM.</text>
+  <text x="206" y="523" font-family="system-ui, sans-serif" font-size="16" fill="#5C5C64">Most banks reflect funds within 2–3 business days on card ending in ••28.</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="mytags-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="50%" stop-color="#BAE6FD" />
+      <stop offset="100%" stop-color="#7DD3FC" />
+    </linearGradient>
+    <filter id="mytags-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="550" fill="url(#mytags-bg)" />
+
+  <!-- Radar Rings -->
+  <g transform="translate(400, 275)" opacity="0.6">
+    <circle r="220" stroke="#0284C7" stroke-width="1" stroke-dasharray="3 3" opacity="0.3" />
+    <circle r="160" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.4" />
+    <circle r="100" stroke="#0284C7" stroke-width="1.5" opacity="0.6" />
+    <circle r="40" stroke="#0284C7" stroke-width="2" opacity="0.8" />
+  </g>
+
+  <!-- Central Device Puck (MyTags Tracker) -->
+  <g transform="translate(400, 275)">
+    <!-- Shadow -->
+    <circle r="48" fill="#000000" opacity="0.12" transform="translate(0, 10)" />
+    <!-- Outer Rim -->
+    <circle r="46" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2" />
+    <!-- Inner Chrome Bezel -->
+    <circle r="36" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+    <circle r="12" fill="#0284C7" filter="url(#mytags-glow)" />
+    <!-- Pulsing Haptic Dot -->
+    <circle r="6" fill="#FFFFFF" />
+  </g>
+
+  <!-- Precision Proximity HUD Card -->
+  <g transform="translate(260, 410)">
+    <rect width="280" height="64" rx="32" fill="#0F172A" opacity="0.92" />
+    <circle cx="36" cy="32" r="14" fill="#0284C7" />
+    <path d="M36 24l-5 14h10z" fill="#FFFFFF" transform="rotate(45, 36, 32)" />
+    <text x="64" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">2.4 m · Right Ahead</text>
+    <text x="64" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#94A3B8">Everyday Carry • Keys</text>
+    <rect x="220" y="24" width="44" height="16" rx="8" fill="#0284C7" opacity="0.2" />
+    <text x="242" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#38BDF8">UWB</text>
+  </g>
+</svg>

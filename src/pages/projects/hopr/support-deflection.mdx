@@ -1,0 +1,79 @@
+---
+layout: ../../../layouts/CaseStudyLayout.astro
+title: "Support Deflection"
+subtitle: "Answering questions before they become tickets in consumer mobility"
+overview: "Riders were flooding customer support to ask about refunds that had already cleared. Instead of hiding contact buttons behind chatbots, we surfaced transaction state, geofence consequences, and instant recovery directly inside the ride lifecycle."
+coverImage: "/images/projects/ps1.jpg"
+collaborators: "Fanindra Maharana, Product Manager, CS Ops Lead, Mobile Eng"
+role: "Lead Product Designer"
+deliverables: "Money Movement Ledger, Contextual Help, Geofence HUD"
+timeline: "October 2026"
+status: "Shipped"
+caseStudyType: "featured"
+order: 1
+scope: "Product Design, Service Design, Consumer Mobility"
+parentTitle: "Hopr"
+parentHref: "/projects/hopr/"
+---
+
+import ImageBlock from '../../../components/case-study/ImageBlock.astro';
+import MediaGrid from '../../../components/case-study/MediaGrid.astro';
+import MediaSplit from '../../../components/case-study/MediaSplit.astro';
+import PullQuote from '../../../components/case-study/PullQuote.astro';
+
+<section id="clarity">
+  <span class="section-kicker">The Problem</span>
+  <h2>The money had arrived. The uncertainty had not.</h2>
+  <p>
+    44% of inbound tickets came from riders tracking pending deposits and refunds that Hopr had already released. When the interface fails to communicate state changes, customer support becomes the default interface for comprehension.
+  </p>
+
+  <ImageBlock
+    src="/images/case-studies/deflection-ledger.svg"
+    alt="Three-stage money movement ledger showing Authorized, Released by Hopr, and Settled by Bank"
+    aspect="aspect-[16/9]"
+    caption="A 3-stage settlement ledger replaced technical payment codes with plain-language banking timelines."
+  />
+</section>
+
+<section id="interventions">
+  <span class="section-kicker">System Interventions</span>
+  <h2>Embedding answers inside the ride lifecycle</h2>
+  <p>
+    Rather than rebuilding a static FAQ, we moved help directly into receipts, active trips, and parking zones—attaching ride telemetry automatically and warning riders before fees occurred.
+  </p>
+
+  <MediaGrid
+    items={[
+      {
+        label: "Contextual 3-Ride Selector",
+        description: "Support entries silently bundle GPS pins, vehicle IDs, and timestamps from recent trips.",
+        src: "/images/case-studies/deflection-ride-selector.svg",
+        alt: "Contextual 3-ride selector automatically attaching trip telemetry",
+      },
+      {
+        label: "Proactive Boundary HUD",
+        description: "Riders approaching restricted zones see live $25 penalty alerts and nearest corral navigation.",
+        src: "/images/case-studies/deflection-geofence.svg",
+        alt: "Proactive geofence HUD warning riders of no-parking zones",
+      },
+    ]}
+  />
+</section>
+
+<section id="impact">
+  <MediaSplit
+    label="Self-Healing Flows & Impact"
+    title="Instant abort for faulty vehicles"
+    description="Trips ending under 120 seconds and 50 meters automatically waive unlock fees and issue a 1-tap swap credit. Across 480k active riders, overall support contacts dropped 46% while CSAT climbed to 91.4%."
+    src="/images/case-studies/deflection-impact.svg"
+    alt="120-second instant abort UI and 60-day impact metrics showing 46 percent support drop"
+    imagePosition="left"
+    aspect="aspect-[4/3]"
+  />
+
+  <PullQuote
+    quote="The standard for success was never fewer conversations—it was fewer unresolved human needs."
+    author="Fanindra Maharana"
+  />
+</section>

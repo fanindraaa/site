@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@import "./tokens.css";
+@import "./typography.css";
+@import "./animations.css";
+
+@theme {
+  --font-sans: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-serif: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+
+  --font-weight-normal: 500;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 600;
+
+  --text-xs: 0.875rem;
+  --text-sm: 0.875rem;
+
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-container: var(--bg-container);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-inner: var(--bg-card-inner);
+  --color-bg-card-hover: var(--bg-card-hover);
+  --color-bg-muted: var(--bg-muted);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-footer: var(--bg-footer);
+
+  --color-border-default: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-text-emphasis: var(--text-emphasis);
+  --color-text-default: var(--text-default);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+
+  --color-accent: var(--accent);
+  --color-accent-subtle: var(--accent-subtle);
+}
+
+/* Global Reset & Base */
+html {
+  font-size: 16px;
+  font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  background-color: var(--bg-page);
+  color: var(--text-default);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  overflow-x: hidden;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+* {
+  user-select: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 20, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   Y2K Glassy Rounded UI Primitives (Minimal + Electric Blue Accents)
+   ========================================================================== */
+
+/* Neutral Y2K Glassy Pill Button */
+.y2k-pill-glass {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 241, 246, 0.78) 55%, rgba(248, 248, 252, 0.9) 100%);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid rgba(17, 17, 20, 0.10);
+  color: var(--text-emphasis);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: var(--shadow-pill);
+  transition:
+    transform 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.y2k-pill-glass::before {
+  content: '';
+  position: absolute;
+  inset: 1px 6px auto 6px;
+  height: 44%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .y2k-pill-glass:hover {
+    border-color: rgba(36, 91, 255, 0.35);
+    color: var(--accent-text);
+    box-shadow:
+      0 4px 12px -4px rgba(36, 91, 255, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1.5px 3px rgba(17, 17, 20, 0.05);
+    transform: translateY(-1px);
+  }
+}
+
+.y2k-pill-glass:active {
+  transform: scale(0.97);
+  box-shadow: inset 0 2px 4px rgba(17, 17, 20, 0.10);
+}
+
+/* Electric Blue Y2K Gel / Aqua Pill Button */
+.y2k-pill-accent {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 52%, var(--accent-deep) 100%);
+  border: 1px solid rgba(16, 46, 158, 0.50);
+  color: #FFFFFF;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 1px rgba(12, 34, 128, 0.30);
+  box-shadow: var(--shadow-accent-pill);
+  transition:
+    transform 150ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    filter 150ms var(--ease-out);
+}
+
+.y2k-pill-accent::before {
+  content: '';
+  position: absolute;
+  inset: 1.5px 5px auto 5px;
+  height: 46%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .y2k-pill-accent:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow:
+      0 8px 22px -4px rgba(36, 91, 255, 0.50),
+      0 2px 6px rgba(23, 65, 204, 0.24),
+      inset 0 1px 1px rgba(255, 255, 255, 0.68),
+      inset 0 -2px 5px rgba(12, 34, 128, 0.28);
+  }
+}
+
+.y2k-pill-accent:active {
+  transform: scale(0.97);
+  filter: brightness(0.98);
+  box-shadow:
+    0 2px 8px -2px rgba(36, 91, 255, 0.35),
+    inset 0 2px 5px rgba(10, 28, 108, 0.38);
+}
+
+/* Minimal Glassy Surface Card */
+.y2k-surface-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 250, 252, 0.86) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(17, 17, 20, 0.08);
+  box-shadow:
+    0 4px 20px -6px rgba(17, 17, 20, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.y2k-surface-card:hover,
+  .group:hover .y2k-surface-card {
+    border-color: rgba(36, 91, 255, 0.28);
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 28px -8px rgba(17, 17, 20, 0.09),
+      0 4px 12px -4px rgba(36, 91, 255, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  margin-bottom: 0.65rem;
+}

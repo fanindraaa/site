@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%" fill="none">
+  <rect width="800" height="600" fill="#FFFFFF"/>
+  <rect x="56" y="56" width="688" height="216" rx="22" fill="#FAFAFC" stroke="#E4E4EA" stroke-width="2"/>
+  <text x="92" y="104" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#84848E" letter-spacing="1.2">120-SECOND INSTANT ABORT</text>
+  <text x="92" y="146" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#101012">Trip ended quickly. Issue with Bike #218?</text>
+  <rect x="92" y="178" width="210" height="48" rx="24" fill="#FF4F00"/>
+  <text x="197" y="208" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#FFF">Waive Fee &amp; Switch</text>
+  <rect x="318" y="178" width="190" height="48" rx="24" fill="#F2F2F5"/>
+  <text x="413" y="208" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#222226">Report Lock Issue</text>
+
+  <rect x="56" y="304" width="212" height="240" rx="22" fill="#111114"/>
+  <text x="86" y="360" font-family="system-ui, sans-serif" font-size="44" font-weight="600" fill="#FF4F00">-46%</text>
+  <text x="86" y="405" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">Support Contacts</text>
+  <text x="86" y="434" font-family="system-ui, sans-serif" font-size="14" fill="#9D9DA6">7.6% → 4.1% of rides</text>
+
+  <rect x="294" y="304" width="212" height="240" rx="22" fill="#111114"/>
+  <text x="324" y="360" font-family="system-ui, sans-serif" font-size="44" font-weight="600" fill="#10B981">-75%</text>
+  <text x="324" y="405" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">Wallet Inquiries</text>
+  <text x="324" y="434" font-family="system-ui, sans-serif" font-size="14" fill="#9D9DA6">3.3% → 0.8% txns</text>
+
+  <rect x="532" y="304" width="212" height="240" rx="22" fill="#111114"/>
+  <text x="562" y="360" font-family="system-ui, sans-serif" font-size="44" font-weight="600" fill="#FFFFFF">91.4%</text>
+  <text x="562" y="405" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF">CSAT Score</text>
+  <text x="562" y="434" font-family="system-ui, sans-serif" font-size="14" fill="#9D9DA6">+2.3% above baseline</text>
+</svg>

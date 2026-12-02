@@ -1,0 +1,51 @@
+---
+layout: ../../layouts/CaseStudyLayout.astro
+title: "MyTags"
+subtitle: "A tactile iOS companion app and hardware tracker for personal belongings"
+overview: "Searching for lost items spikes anxiety. MyTags strips away noisy Bluetooth radar charts in favor of warm color-temperature gradients, Dynamic Island glances, and directional haptic pulses."
+coverImage: "/images/projects/ps4.jpg"
+collaborators: "Fanindra Maharana, Hardware Eng, iOS Lead"
+role: "Lead Product Designer"
+deliverables: "iOS Companion App, Haptic Language, Sheet Physics"
+timeline: "August 2025"
+status: "Shipped"
+order: 9
+scope: "Product Design, Mobile UI, Haptics & Sound"
+parentTitle: "Work"
+parentHref: "/"
+---
+
+import ImageBlock from '../../components/case-study/ImageBlock.astro';
+import MediaSplit from '../../components/case-study/MediaSplit.astro';
+import PullQuote from '../../components/case-study/PullQuote.astro';
+
+<section id="finder">
+  <span class="section-kicker">Calm Technology</span>
+  <h2>Answering one question: warmer or colder?</h2>
+  <p>
+    Instead of forcing anxious travelers to decode signal strength numbers, the entire screen shifts through a warm proximity gradient as you approach your tagged item—pairing ultra-wideband sensing with instant clarity.
+  </p>
+
+  <ImageBlock
+    src="/images/case-studies/mytags-radar.svg"
+    alt="MyTags warm proximity gradient screen showing 1.2m distance"
+    aspect="aspect-[16/9]"
+    caption="Single-screen proximity gradient eliminates visual clutter during high-stress searches."
+  />
+</section>
+
+<section id="haptics">
+  <MediaSplit
+    label="Sensory Orchestration"
+    title="Haptic cadence & Dynamic Island glances"
+    description="Tactile vibration pulses quicken as distance closes, allowing hands-free searching in dark bags or crowded concourses. Detail sheets execute on pointerdown and track the finger 1:1 for zero-latency dismissal."
+    src="/images/case-studies/mytags-haptics.svg"
+    alt="Dynamic Island alert and tactile haptic pulse frequency scale"
+    imagePosition="right"
+    aspect="aspect-[16/10]"
+  />
+
+  <PullQuote
+    quote="Good utility design quietly removes panic from everyday life."
+  />
+</section>

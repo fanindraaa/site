@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%" fill="none">
+  <rect width="1200" height="675" fill="#F4F4F8"/>
+  <rect x="90" y="65" width="1020" height="545" rx="28" fill="#FFFFFF" stroke="#E4E4EA" stroke-width="2"/>
+  <path d="M360 250 C 460 250, 470 330, 560 330" stroke="#3B82F6" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M360 440 C 460 440, 470 350, 560 350" stroke="#FF4F00" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M840 340 C 900 340, 910 260, 950 260" stroke="#10B981" stroke-width="3" stroke-dasharray="6 6"/>
+
+  <rect x="140" y="185" width="220" height="120" rx="18" fill="#FAFAFC" stroke="#E4E4EA" stroke-width="2"/>
+  <rect x="164" y="212" width="84" height="10" rx="5" fill="#3B82F6"/>
+  <rect x="164" y="236" width="150" height="10" rx="5" fill="#D1D5DB"/>
+  <rect x="164" y="260" width="110" height="10" rx="5" fill="#E5E7EB"/>
+
+  <rect x="140" y="380" width="220" height="120" rx="18" fill="#FAFAFC" stroke="#E4E4EA" stroke-width="2"/>
+  <rect x="164" y="408" width="84" height="10" rx="5" fill="#FF4F00"/>
+  <rect x="164" y="432" width="150" height="10" rx="5" fill="#D1D5DB"/>
+  <rect x="164" y="456" width="110" height="10" rx="5" fill="#E5E7EB"/>
+
+  <rect x="560" y="255" width="280" height="175" rx="22" fill="#111114"/>
+  <text x="592" y="305" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#FF7D33" letter-spacing="1.2">SYNTHESIS CLUSTER</text>
+  <text x="592" y="344" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">Spatial Mental Model</text>
+  <text x="592" y="376" font-family="system-ui, sans-serif" font-size="14" fill="#9D9DA6">3 linked cards • Auto-grouped</text>
+
+  <circle cx="990" cy="260" r="46" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <circle cx="990" cy="260" r="14" fill="#10B981"/>
+</svg>

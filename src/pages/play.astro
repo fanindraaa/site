@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlaygroundSphere from '../components/interactions/PlaygroundSphere';
+---
+
+<BaseLayout title="Fanindra Maharana | Playground" currentPath="/play" fullBleed={true} hideFooter={true}>
+  <PlaygroundSphere client:load />
+</BaseLayout>

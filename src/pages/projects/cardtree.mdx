@@ -1,0 +1,51 @@
+---
+layout: ../../layouts/CaseStudyLayout.astro
+title: "Cardtree"
+subtitle: "An infinite spatial canvas for connected thoughts and non-linear ideation"
+overview: "Folder hierarchies force early-stage ideas into premature boxes. Cardtree treats notes as modular spatial cards with elastic links and smooth 2D canvas zooming."
+coverImage: "/images/projects/ps3.jpg"
+collaborators: "Fanindra Maharana (Solo)"
+role: "Product Design & Eng"
+deliverables: "Spatial Canvas, Spring Physics, Relational Graph"
+timeline: "July - November 2025"
+status: "Shipped"
+order: 8
+scope: "Product Design, Frontend Engineering, Motion"
+parentTitle: "Work"
+parentHref: "/"
+---
+
+import ImageBlock from '../../components/case-study/ImageBlock.astro';
+import MediaSplit from '../../components/case-study/MediaSplit.astro';
+import PullQuote from '../../components/case-study/PullQuote.astro';
+
+<section id="canvas">
+  <span class="section-kicker">Spatial Canvas</span>
+  <h2>Escaping linear folders for spatial thinking</h2>
+  <p>
+    Creative thinking is associative, not hierarchical. Cardtree places index cards on an infinite 60fps canvas where proximity forms synthesis clusters and elastic vectors preserve relationships across zoom levels.
+  </p>
+
+  <ImageBlock
+    src="/images/case-studies/cardtree-canvas.svg"
+    alt="Cardtree infinite zoom canvas with linked thought clusters"
+    aspect="aspect-[16/9]"
+    caption="Modular cards group into synthesis clusters connected by bi-directional vectors."
+  />
+</section>
+
+<section id="physics">
+  <MediaSplit
+    label="Interaction Craft"
+    title="Semantic magnetism & spring physics"
+    description="Card dragging retains release velocity with critically-damped springs. When related ideas drift close, subtle semantic magnetism gently pulls them into alignment—suggesting order without enforcing rigid folders."
+    src="/images/case-studies/cardtree-magnetism.svg"
+    alt="Semantic magnetism snapping related cards with spring physics"
+    imagePosition="left"
+    aspect="aspect-[16/10]"
+  />
+
+  <PullQuote
+    quote="A mental model is not a file tree; it is a landscape."
+  />
+</section>

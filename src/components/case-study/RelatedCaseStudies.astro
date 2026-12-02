@@ -1,0 +1,39 @@
+---
+import { getAllProjects, getProjectsByParent } from '../../utils/projects';
+import ProjectCard from '../cards/ProjectCard.astro';
+
+interface Props {
+  currentSlug: string;
+}
+
+const { currentSlug } = Astro.props;
+
+const isHopr = currentSlug.includes('/hopr');
+const list = isHopr ? getProjectsByParent('Hopr') : getAllProjects();
+const normalizedSlug = currentSlug.endsWith('/') ? currentSlug : `${currentSlug}/`;
+const filtered = list.filter((item) => {
+  const itemNormalized = item.href.endsWith('/') ? item.href : `${item.href}/`;
+  return itemNormalized !== normalizedSlug;
+});
+---
+
+<section class="mt-16 sm:mt-24 pt-10 border-t border-[var(--border-subtle)] space-y-8">
+  <div class="text-center">
+    <h3 class="font-semibold tracking-[-0.02em] text-xl sm:text-2xl text-[var(--text-emphasis)]">
+      {isHopr ? 'More in Hopr' : 'More Projects'}
+    </h3>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+    {filtered.slice(0, 2).map((item) => (
+      <ProjectCard
+        variant="minimal"
+        title={item.title}
+        date={item.timeline || item.year}
+        href={item.href}
+        coverImage={item.coverImage}
+        coverAlt={item.coverAlt}
+      />
+    ))}
+  </div>
+</section>

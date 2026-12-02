@@ -1,0 +1,36 @@
+---
+import { resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
+
+interface Props {
+  src?: string;
+  alt?: string;
+  aspect?: string;
+  caption?: string;
+  maxWidth?: MaxWidthProp;
+}
+
+const {
+  src = '/placeholder.png',
+  alt = 'Design case study preview',
+  caption,
+  maxWidth = false,
+} = Astro.props;
+
+const { className: maxWidthClass, style: maxWidthStyle } = resolveMaxWidth(maxWidth);
+---
+
+<figure class="media-wide my-10 sm:my-14 mx-0 w-full">
+  <img
+    src={src}
+    alt={alt}
+    class:list={['w-full h-auto block', maxWidthClass]}
+    style={maxWidthStyle}
+    decoding="async"
+  />
+
+  {caption && (
+    <figcaption class="mt-3 text-center text-sm text-[var(--text-secondary)] font-medium max-w-2xl mx-auto">
+      {caption}
+    </figcaption>
+  )}
+</figure>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" width="100%" height="100%" fill="none">
+  <defs>
+    <pattern id="cardtree-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#E4E4E7" />
+    </pattern>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="124%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#000" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="550" fill="#F8F9FA" />
+  <rect width="800" height="550" fill="url(#cardtree-grid)" />
+
+  <!-- Central Canvas Window -->
+  <g transform="translate(100, 75)" filter="url(#shadow)">
+    <rect width="600" height="400" rx="12" fill="#FFFFFF" stroke="#E5E5E7" stroke-width="1" />
+    
+    <!-- Titlebar -->
+    <path d="M0 12C0 5.373 5.373 0 12 0h576c6.627 0 12 5.373 12 12v32H0V12z" fill="#FAFAFB" stroke="#EBEBEF" stroke-width="1" />
+    <circle cx="24" cy="22" r="5" fill="#FF5F56" />
+    <circle cx="40" cy="22" r="5" fill="#FFBD2E" />
+    <circle cx="56" cy="22" r="5" fill="#27C93F" />
+    <text x="300" y="26" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#71717A">Cardtree Canvas — Spatial Workspace</text>
+
+    <!-- Bezier Connecting Curves -->
+    <path d="M190 150 C 260 150, 260 210, 330 210" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.8" />
+    <path d="M190 280 C 260 280, 260 220, 330 220" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.8" />
+    <path d="M470 215 C 500 215, 500 160, 520 160" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity="0.8" />
+
+    <!-- Left Node 1 -->
+    <g transform="translate(60, 120)">
+      <rect width="130" height="60" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+      <rect x="12" y="14" width="60" height="8" rx="4" fill="#3B82F6" />
+      <rect x="12" y="30" width="90" height="6" rx="3" fill="#E5E7EB" />
+      <rect x="12" y="42" width="70" height="6" rx="3" fill="#F3F4F6" />
+    </g>
+
+    <!-- Left Node 2 -->
+    <g transform="translate(60, 250)">
+      <rect width="130" height="60" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+      <rect x="12" y="14" width="50" height="8" rx="4" fill="#8B5CF6" />
+      <rect x="12" y="30" width="80" height="6" rx="3" fill="#E5E7EB" />
+      <rect x="12" y="42" width="60" height="6" rx="3" fill="#F3F4F6" />
+    </g>
+
+    <!-- Center Synthesis Card -->
+    <g transform="translate(330, 160)">
+      <rect width="140" height="110" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2" />
+      <rect x="14" y="16" width="24" height="24" rx="6" fill="#EFF6FF" />
+      <path d="M22 28h8M26 24v8" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" />
+      <text x="46" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#111827">Thought Cluster</text>
+      <rect x="14" y="52" width="112" height="6" rx="3" fill="#E5E7EB" />
+      <rect x="14" y="66" width="96" height="6" rx="3" fill="#E5E7EB" />
+      <rect x="14" y="80" width="72" height="6" rx="3" fill="#93C5FD" />
+    </g>
+
+    <!-- Right Node -->
+    <g transform="translate(520, 130)">
+      <rect width="50" height="50" rx="25" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" />
+      <circle cx="25" cy="25" r="8" fill="#10B981" />
+    </g>
+  </g>
+</svg>

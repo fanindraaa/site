@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none">
+  <rect width="800" height="500" fill="#111114"/>
+  <text x="64" y="72" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#9D9DA6" letter-spacing="1.2">CONTEXT-CARRIED SUPPORT</text>
+  <text x="64" y="108" font-family="system-ui, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF">Select a recent trip to attach telemetry</text>
+
+  <rect x="64" y="142" width="672" height="92" rx="18" fill="#1E1E24" stroke="#FF4F00" stroke-width="2"/>
+  <circle cx="110" cy="188" r="20" fill="#FF4F00" opacity="0.2"/>
+  <circle cx="110" cy="188" r="8" fill="#FF4F00"/>
+  <text x="150" y="180" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#FFFFFF">Indiranagar → Koramangala</text>
+  <text x="150" y="208" font-family="system-ui, sans-serif" font-size="14" fill="#9D9DA6">Today, 9:14 AM • Bike #218 • GPS &amp; receipt attached</text>
+  <rect x="604" y="170" width="104" height="36" rx="18" fill="#FF4F00"/>
+  <text x="656" y="193" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFF">Selected</text>
+
+  <rect x="64" y="252" width="672" height="86" rx="18" fill="#18181D" stroke="#2C2C34"/>
+  <circle cx="110" cy="295" r="8" fill="#5C5C64"/>
+  <text x="150" y="288" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#E4E4EA">HSR Layout → Bellandur</text>
+  <text x="150" y="314" font-family="system-ui, sans-serif" font-size="14" fill="#84848E">Yesterday, 6:40 PM • $4.20</text>
+
+  <rect x="64" y="356" width="672" height="86" rx="18" fill="#18181D" stroke="#2C2C34"/>
+  <circle cx="110" cy="399" r="8" fill="#5C5C64"/>
+  <text x="150" y="392" font-family="system-ui, sans-serif" font-size="18" font-weight="600" fill="#E4E4EA">MG Road → Cubbon Park</text>
+  <text x="150" y="418" font-family="system-ui, sans-serif" font-size="14" fill="#84848E">Oct 12, 8:55 AM • $3.10</text>
+</svg>

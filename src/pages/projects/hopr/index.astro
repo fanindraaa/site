@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectCard from '../../../components/cards/ProjectCard.astro';
+import { getProjectsByParent } from '../../../utils/projects';
+
+const caseStudies = getProjectsByParent('Hopr');
+const featuredCaseStudies = caseStudies.filter((p) => p.caseStudyType === 'featured');
+const defaultCaseStudies = caseStudies.filter((p) => p.caseStudyType !== 'featured');
+---
+
+<BaseLayout
+  title="Fanindra Maharana | Hopr"
+  currentPath="/projects/hopr/"
+  isDetailPage={true}
+  detailType="case-study"
+  meta={{
+    timeline: 'Dec 2025 - current',
+    scope: 'Product Design, Systems, Trust & Safety',
+    collaborators: 'Hopr Design Team',
+    category: 'Consumer Mobility',
+  }}
+>
+  <div class="w-full space-y-12">
+    <header class="space-y-5 pb-8 border-b border-[var(--border-subtle)] text-center">
+      <span class="block text-sm font-semibold text-[var(--text-secondary)]">
+        Consumer Mobility
+      </span>
+
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+        Hopr by Rapido
+      </h1>
+
+      <p class="text-base text-[var(--text-secondary)] font-medium max-w-2xl mx-auto">
+        Hopr is a carpooling platform connecting verified daily commuters along shared routes, making intra-city travel seamless, affordable, and trustworthy.
+      </p>
+
+      <div class="pt-2 flex items-center justify-center gap-3">
+        <a
+          href="https://apps.apple.com/in/app/hopr-carpool-ride-share-app/id6745472733"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="y2k-pill-accent px-5 py-2.5 text-sm min-h-[42px]"
+        >
+          <span class="relative z-10 inline-flex items-center gap-1.5">
+            <span>App Store</span>
+            <span>&nearr;</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Case Studies -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-semibold tracking-[-0.02em] text-[var(--text-emphasis)] text-center">
+        My work at Hopr
+      </h2>
+
+      {featuredCaseStudies.length > 0 && (
+        <div class="flex flex-col overflow-visible">
+          {featuredCaseStudies.map((project, idx) => (
+            <ProjectCard
+              variant="featured"
+              index={idx + 1}
+              title={project.title}
+              description={project.subtitle}
+              tags={project.scope.split(',').slice(0, 2).map((s) => s.trim()).filter(Boolean)}
+              date={project.timeline}
+              status={project.status}
+              href={project.href}
+              coverImage={project.coverImage}
+              coverAlt={project.coverAlt}
+            />
+          ))}
+        </div>
+      )}
+
+      {defaultCaseStudies.length > 0 && (
+        <div class="space-y-6 pt-8 sm:pt-10 border-t border-[var(--border-default)]">
+          <h3 class="text-base font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+            More from Hopr
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 overflow-visible">
+            {defaultCaseStudies.map((project) => (
+              <ProjectCard
+                variant="minimal"
+                title={project.title}
+                date={project.timeline || project.year}
+                href={project.href}
+                coverImage={project.coverImage}
+                coverAlt={project.coverAlt}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  </div>
+</BaseLayout>

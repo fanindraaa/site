@@ -1,0 +1,119 @@
+---
+import { DEFAULT_COVER_IMAGE } from "../../types/project";
+import { resolveMaxWidth, type MaxWidthProp } from "../../utils/media";
+
+interface Props {
+  parentTitle?: string;
+  parentHref?: string;
+  title: string;
+  subtitle: string;
+  overview?: string;
+  collaborators?: string;
+  role?: string;
+  deliverables?: string;
+  timeline?: string;
+  scope?: string;
+  coverImage?: string;
+  coverAlt?: string;
+  coverCaption?: string;
+  coverMaxWidth?: MaxWidthProp;
+}
+
+const {
+  parentTitle = "Work",
+  title,
+  subtitle,
+  overview,
+  collaborators = "Fanindra Maharana",
+  role,
+  deliverables,
+  timeline = "2026",
+  scope = "Product Design, Systems",
+  coverImage,
+  coverAlt,
+  coverCaption,
+  coverMaxWidth = false,
+} = Astro.props;
+
+const { className: coverMaxWidthClass, style: coverMaxWidthStyle } =
+  resolveMaxWidth(coverMaxWidth);
+
+const hasCustomCover = Boolean(
+  coverImage && coverImage !== DEFAULT_COVER_IMAGE,
+);
+
+function splitLines(raw?: string): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+const roleItems = splitLines(role || scope).slice(0, 2);
+const teamItems = splitLines(collaborators);
+const deliverableItems = splitLines(deliverables || scope).slice(0, 3);
+const displayTitle =
+  parentTitle &&
+  parentTitle.toLowerCase() !== "work" &&
+  !title.toLowerCase().includes(parentTitle.toLowerCase())
+    ? `${parentTitle}: ${title}`
+    : title;
+---
+
+<header class="mb-14 sm:mb-20">
+  <figure class="m-0 w-full overflow-hidden">
+    <img
+      src={coverImage}
+      alt={coverAlt || `${title} cover image`}
+      class:list={["w-full h-auto block", coverMaxWidthClass]}
+      style={coverMaxWidthStyle}
+      loading="eager"
+    />
+    {coverCaption && (
+      <figcaption class="mt-3 text-center text-sm text-[var(--text-secondary)] font-medium max-w-2xl mx-auto">
+        {coverCaption}
+      </figcaption>
+    )}
+  </figure>
+
+  <div class="max-w-2xl mx-auto pt-12 sm:pt-16 space-y-8">
+    <h1 class="font-semibold tracking-[-0.025em] text-xl max-w-2xl">
+      {displayTitle}
+    </h1>
+    <div class="space-y-3">
+      {subtitle && (
+        <p class="text-2xl sm:text-5xl font-semibold tracking-[-0.02em] text-[var(--text-emphasis)] leading-[1.08]">
+          {subtitle}
+        </p>
+      )}
+      {overview && (
+        <p class="text-sm sm:text-base text-[var(--text-secondary)] font-medium leading-relaxed pt-1">
+          {overview}
+        </p>
+      )}
+    </div>
+
+    <div class="grid grid-cols-2 gap-6 pt-6] text-sm">
+      <div class="space-y-1.5">
+        <span class="block text-sm font-semibold text-[var(--text-tertiary)]">
+          My Role
+        </span>
+        <div class="space-y-0.5 text-[var(--text-emphasis)] font-medium">
+          {roleItems.map((item) => (
+            <span class="block">{item}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="block text-sm font-semibold text-[var(--text-tertiary)]">
+          Timeline
+        </span>
+        <span class="block text-[var(--text-emphasis)] font-medium">
+          {timeline}
+        </span>
+      </div>
+    </div>
+  </div>
+</header>

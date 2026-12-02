@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%" fill="none">
+  <defs>
+    <filter id="hangout-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#581C87" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <!-- Lilac Canvas matching Reference -->
+  <rect width="800" height="600" fill="#DDD6FE" />
+
+  <!-- Phone Card -->
+  <g transform="translate(270, 60)" filter="url(#hangout-shadow)">
+    <rect width="260" height="480" rx="28" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="2" />
+    
+    <!-- Header -->
+    <text x="24" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#8B5CF6">FRIENDS NEARBY</text>
+    <text x="24" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#1E1B4B">Spontaneous Meetups</text>
+
+    <!-- Map View Graphic -->
+    <rect x="18" y="82" width="224" height="230" rx="14" fill="#F5F3FF" stroke="#EDE9FE" stroke-width="1" />
+    <!-- Map streets -->
+    <path d="M30 140 Q 120 180 230 120" stroke="#DDD6FE" stroke-width="6" fill="none" />
+    <path d="M100 90 L 140 300" stroke="#DDD6FE" stroke-width="8" fill="none" />
+    <path d="M40 250 L 220 220" stroke="#DDD6FE" stroke-width="5" fill="none" />
+
+    <!-- Friend Pin 1 -->
+    <circle cx="110" cy="160" r="14" fill="#8B5CF6" />
+    <circle cx="110" cy="160" r="10" fill="#FFFFFF" />
+    <circle cx="110" cy="160" r="6" fill="#8B5CF6" />
+
+    <!-- Friend Pin 2 -->
+    <circle cx="170" cy="210" r="14" fill="#EC4899" />
+    <circle cx="170" cy="210" r="10" fill="#FFFFFF" />
+    <circle cx="170" cy="210" r="6" fill="#EC4899" />
+
+    <!-- Nearby List Items -->
+    <g transform="translate(18, 330)">
+      <rect width="224" height="44" rx="8" fill="#F8FAFC" />
+      <circle cx="24" cy="22" r="10" fill="#DDD6FE" />
+      <text x="44" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Sarah Xiao</text>
+      <text x="44" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#8B5CF6">Coffee shop • 2m away</text>
+    </g>
+
+    <g transform="translate(18, 385)">
+      <rect width="224" height="44" rx="8" fill="#F8FAFC" />
+      <circle cx="24" cy="22" r="10" fill="#FCE7F3" />
+      <text x="44" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#0F172A">Shefield Wang</text>
+      <text x="44" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" fill="#EC4899">Library lounge • 5m away</text>
+    </g>
+
+    <!-- Bottom Pulse -->
+    <rect x="18" y="440" width="224" height="24" rx="12" fill="#8B5CF6" opacity="0.1" />
+    <text x="130" y="456" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#7C3AED">● Open for coffee now</text>
+  </g>
+</svg>

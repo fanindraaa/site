@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.npm/
+.pnpm-store/
+
+# Build output & deployment
+dist/
+build/
+coverage/
+.vercel/
+.netlify/
+.wrangler/
+
+# Astro, Vite & TypeScript caches
+.astro/
+.cache/
+.temp/
+.tmp/
+*.tsbuildinfo
+vite.config.*.timestamp-*
+
+# Skills & AI agent files
+.agents/
+skills/
+skills-lock.json
+.claude/
+.cursor/
+.gemini/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS metadata
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Editor configurations & swap files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

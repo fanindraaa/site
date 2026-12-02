@@ -1,0 +1,65 @@
+---
+layout: ../../../layouts/CaseStudyLayout.astro
+title: "Onboarding"
+subtitle: "Context-aware workspace activation & team ramp architecture"
+overview: "60% of new teams abandoned blank workspaces within 48 hours. We replaced blocking setup wizards with living role-based templates and a quiet activation dock that adapts as users work."
+coverImage: "/images/projects/ps4.jpg"
+collaborators: "Fanindra Maharana, Growth PM, Frontend Team"
+role: "Lead Product Designer"
+deliverables: "Activation Dock, Living Templates, Milestone Physics"
+timeline: "March 2026"
+status: "Shipped"
+caseStudyType: "featured"
+order: 4
+scope: "Product Design, Growth Systems, Motion"
+parentTitle: "Hopr"
+parentHref: "/projects/hopr/"
+---
+
+import ImageBlock from '../../../components/case-study/ImageBlock.astro';
+import MediaGrid from '../../../components/case-study/MediaGrid.astro';
+import PullQuote from '../../../components/case-study/PullQuote.astro';
+
+<section id="framework">
+  <span class="section-kicker">Activation Architecture</span>
+  <h2>Momentum over interrogation in the first five minutes</h2>
+  <p>
+    Rather than trapping new users inside mandatory modal tours, a non-blocking dock sits quietly in the viewport corner—checking off milestones automatically as teams create canvases and invite peers.
+  </p>
+
+  <ImageBlock
+    src="/images/case-studies/onboarding-dock.svg"
+    alt="Non-blocking contextual activation dock inside live workspace"
+    aspect="aspect-[16/9]"
+    caption="Milestones complete organically during real work without interrupting flow."
+  />
+</section>
+
+<section id="craft">
+  <span class="section-kicker">Craft & Outcomes</span>
+  <h2>Living templates paired with tactile feedback</h2>
+  <p>
+    Each role lands in an interactive starter canvas rather than a barren empty state. Critically-damped spring progress fills and soft acoustic chimes celebrate milestones—driving +34% Day-7 retention and cutting time-to-first-edit from 22m to 3.8m.
+  </p>
+
+  <MediaGrid
+    items={[
+      {
+        label: "Role-Adaptive Canvases",
+        description: "Workspaces pre-populate for Designers, PMs, or Engineers on signup.",
+        src: "/images/case-studies/onboarding-templates.svg",
+        alt: "Role-adaptive living templates for Designer, PM, and Engineer",
+      },
+      {
+        label: "Tactile Milestones & Lift",
+        description: "140ms spring completions paired with +34% retention and 2.4x team invites.",
+        src: "/images/case-studies/onboarding-milestones.svg",
+        alt: "Milestone celebration card and retention impact metrics",
+      },
+    ]}
+  />
+
+  <PullQuote
+    quote="A blank screen communicates paralysis. Great onboarding provides momentum."
+  />
+</section>

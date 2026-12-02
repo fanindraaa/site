@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%" fill="none">
+  <rect width="800" height="500" fill="#F4F4F8"/>
+  <text x="56" y="68" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#84848E" letter-spacing="1.2">ACTIVE RIDE SAFETY CENTER</text>
+  <text x="56" y="102" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#101012">Immediate help &amp; post-report blocking</text>
+
+  <rect x="56" y="138" width="328" height="304" rx="22" fill="#FFFFFF" stroke="#E4E4EA" stroke-width="2"/>
+  <circle cx="110" cy="196" r="24" fill="#FEE2E2"/>
+  <circle cx="110" cy="196" r="10" fill="#EF4444"/>
+  <text x="150" y="202" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#101012">SOS Assistance</text>
+  <text x="86" y="256" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">One-tap emergency call &amp; live</text>
+  <text x="86" y="280" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">trip coordinates shared with</text>
+  <text x="86" y="304" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">Hopr Trust &amp; Safety desk.</text>
+  <rect x="86" y="352" width="268" height="54" rx="27" fill="#EF4444"/>
+  <text x="220" y="385" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Trigger SOS</text>
+
+  <rect x="416" y="138" width="328" height="304" rx="22" fill="#FFFFFF" stroke="#E4E4EA" stroke-width="2"/>
+  <circle cx="470" cy="196" r="24" fill="#FEF3C7"/>
+  <circle cx="470" cy="196" r="10" fill="#F59E0B"/>
+  <text x="510" y="202" font-family="system-ui, sans-serif" font-size="22" font-weight="600" fill="#101012">Report &amp; Block</text>
+  <text x="446" y="256" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">Log non-emergency conduct</text>
+  <text x="446" y="280" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">issues and prevent future</text>
+  <text x="446" y="304" font-family="system-ui, sans-serif" font-size="15" fill="#5C5C64">carpool pairings permanently.</text>
+  <rect x="446" y="352" width="268" height="54" rx="27" fill="#111114"/>
+  <text x="580" y="385" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Block Rider</text>
+</svg>

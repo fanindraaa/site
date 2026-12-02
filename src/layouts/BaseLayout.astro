@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+import 'lenis/dist/lenis.css';
+import { CustomCursor } from '../components/interactions/CustomCursor';
+import GradualBlur from '../components/interactions/GradualBlur';
+import Noise from '../components/interactions/Noise';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  ogType?: 'website' | 'article';
+  currentPath?: string;
+  isDetailPage?: boolean;
+  detailType?: 'case-study';
+  fullBleed?: boolean;
+  hideFooter?: boolean;
+  meta?: {
+    timeline?: string;
+    scope?: string;
+    collaborators?: string;
+    category?: string;
+    date?: string;
+    author?: string;
+    subject?: string;
+  };
+}
+
+const {
+  title = 'Fanindra Maharana · Product Designer',
+  description = 'Fanindra Maharana is a Product Designer based in India, currently designing Hopr by Rapido. He enjoys building consumer products in fast-paced environments',
+  image = '/og.jpg',
+  imageAlt = 'Fanindra Maharana · Product Designer',
+  ogType,
+  currentPath = Astro.url.pathname,
+  isDetailPage = false,
+  fullBleed = false,
+  hideFooter = false,
+  meta = {},
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://fanindra.me');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = new URL(image, siteUrl).toString();
+const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
+---
+
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Fanindra Maharana" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Light & Dark Mode Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/light.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/dark.svg" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph / LinkedIn -->
+    <meta property="og:type" content={resolvedOgType} />
+    <meta property="og:site_name" content="Fanindra Maharana" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@fanindraaa" />
+    <meta name="twitter:creator" content="@fanindraaa" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <link rel="preload" href="/fonts/AlloVariableFriendly.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="bg-[var(--bg-page)] text-[var(--text-default)] min-h-screen flex flex-col antialiased selection:bg-[var(--accent-subtle)] selection:text-[var(--text-emphasis)] relative">
+    <div
+      class="pointer-events-none fixed inset-x-0 top-0 h-[380px] -z-10"
+      style="background: radial-gradient(60% 100% at 50% 0%, rgba(36, 91, 255, 0.08) 0%, rgba(36, 91, 255, 0) 100%);"
+      aria-hidden="true"
+    ></div>
+
+    <CustomCursor client:load />
+
+    <Noise
+      client:load
+      fixed={true}
+      zIndex={99990}
+      opacity={0.018}
+      size={1}
+      fps={6}
+      blendMode="normal"
+      contrast={0.5}
+      colored={false}
+      dust={0}
+      scratches={0}
+      scanlines={0}
+      flicker={0}
+    />
+
+    <GradualBlur
+      client:load
+      target="page"
+      position="bottom"
+      height="5.5rem"
+      strength={1.75}
+      layers={8}
+      curve="linear"
+      exponential={true}
+      tint="rgba(255, 255, 255, 0.3)"
+      autoHide={true}
+      hoverIntensity={0}
+      zIndex={99980}
+    />
+
+    <!-- Sticky Centered Top Navbar -->
+    <Navbar currentPath={currentPath} />
+
+    <!-- Main Content Column + Footer -->
+    <div id="page-content" class="flex-1 min-w-0 flex flex-col justify-between overflow-visible">
+      <main
+        class={`w-full flex-1 overflow-visible ${
+          fullBleed ? 'px-0 py-0 flex flex-col' : 'px-4 sm:px-8 md:px-12 lg:px-[100px] py-8 sm:py-12'
+        }`}
+      >
+        <div class={`w-full overflow-visible relative ${fullBleed ? 'flex-1 flex flex-col' : ''}`}>
+          {isDetailPage && (
+            <div class="mb-8 sm:mb-10 flex flex-wrap items-left gap-2">
+              <a
+                href="/"
+                class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
+              >
+                <span class="relative z-10 inline-flex gap-1.5">
+                  <span>&larr;</span>
+                  <span>Back to Work</span>
+                </span>
+              </a>
+            </div>
+          )}
+
+          <slot />
+        </div>
+      </main>
+
+      {!hideFooter && <Footer />}
+    </div>
+
+    <script>
+      import { destroySmoothScroll, initSmoothScroll } from '../utils/smoothScroll';
+
+      initSmoothScroll();
+      document.addEventListener('astro:page-load', initSmoothScroll);
+      document.addEventListener('astro:before-swap', destroySmoothScroll);
+    </script>
+  </body>
+</html>

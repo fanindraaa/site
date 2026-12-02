@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  alt?: string;
+  className?: string;
+}
+
+const {
+  title,
+  description,
+  image,
+  alt = title,
+  className = '',
+} = Astro.props;
+---
+
+<div class={`y2k-surface-card rounded-[24px] p-3 flex flex-col space-y-3.5 overflow-visible ${className}`}>
+  <div
+    class="w-full aspect-[3/4] bg-[var(--bg-card-inner)] rounded-[16px] overflow-hidden border border-[var(--border-subtle)]"
+  >
+    {image ? (
+      <img
+        src={image}
+        alt={alt}
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
+    ) : (
+      <div class="w-full h-full bg-[var(--bg-card-inner)] flex items-center justify-center">
+        <span class="text-sm text-[var(--text-tertiary)] font-medium">Photo / Visual</span>
+      </div>
+    )}
+  </div>
+
+  <!-- Label and Paragraph -->
+  <div class="px-1 pb-1 space-y-2 text-center">
+    <h3 class="text-base font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+      {title}
+    </h3>
+    <p class="text-sm text-[var(--text-secondary)] font-medium">
+      {description}
+    </p>
+  </div>
+</div>

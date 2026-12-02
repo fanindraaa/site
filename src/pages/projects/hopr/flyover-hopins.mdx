@@ -1,0 +1,78 @@
+---
+layout: ../../../layouts/CaseStudyLayout.astro
+title: "Flyover Hopins"
+subtitle: "Designing around a physical problem the map couldn't understand"
+overview: "Riders were cancelling trips right after confirmation because pickup pins appeared on elevated flyovers with zero pedestrian access. Working with backend engineers, we turned elevation geometry into an asymmetric Host and Guest UX."
+coverImage: "/images/projects/ps3.jpg"
+collaborators: "Fanindra Maharana, Backend Lead, Mobile Eng"
+role: "Lead Product Designer"
+deliverables: "Flyover Detection UX, Asymmetric Host & Guest Flows"
+timeline: "March 2026"
+status: "Shipped"
+caseStudyType: "featured"
+order: 3
+scope: "Product Design, Geolocation Systems, Asymmetric UX"
+parentTitle: "Hopr"
+parentHref: "/projects/hopr/"
+---
+
+import ImageBlock from '../../../components/case-study/ImageBlock.astro';
+import MediaGrid from '../../../components/case-study/MediaGrid.astro';
+import MediaSplit from '../../../components/case-study/MediaSplit.astro';
+import PullQuote from '../../../components/case-study/PullQuote.astro';
+
+<section id="discovery">
+  <span class="section-kicker">The Physical Blindspot</span>
+  <h2>A valid map pin can still be physically unreachable</h2>
+  <p>
+    On a 2D map, a Host driving across an elevated flyover and a Guest waiting on the service road below occupied the exact same coordinates—separated by 12 meters of solid concrete and zero staircases.
+  </p>
+
+  <ImageBlock
+    src="/images/case-studies/flyover-elevation.svg"
+    alt="Comparison of 2D map coordinates matching vs 3D 12-meter vertical elevation barrier"
+    aspect="aspect-[16/9]"
+    caption="Both parties acted rationally given what the map showed—yet couldn't physically meet."
+  />
+</section>
+
+<section id="asymmetric-ux">
+  <span class="section-kicker">Asymmetric Design</span>
+  <h2>Give the Host flexibility. Reduce the Guest's burden.</h2>
+  <p>
+    Instead of forcing identical interfaces on both sides, we tailored each flow to who had physical agency: Hosts choose their route upfront before offering, while Guests default to the closest accessible ramp edge.
+  </p>
+
+  <MediaGrid
+    items={[
+      {
+        label: "Host Offer Flow",
+        description: "Hosts decide upfront between staying on the flyover or dropping to the service road below.",
+        src: "/images/case-studies/flyover-host.svg",
+        alt: "Host routing prompt with options for flyover or service road below",
+      },
+      {
+        label: "Guest Request Flow",
+        description: "Pickups snap silently to the accessible ramp edge, with a one-tap option to request pickup below.",
+        src: "/images/case-studies/flyover-guest.svg",
+        alt: "Guest screen showing pickup snapped to accessible ramp edge",
+      },
+    ]}
+  />
+</section>
+
+<section id="architecture">
+  <MediaSplit
+    label="Engineering Signal Pipeline"
+    title="From road vectors to coordination"
+    description="Together with backend engineering, we used Google Maps road classifications and a 40m flyover envelope to detect elevated pins automatically—resolving post-confirmation cancellations without asking users to diagnose map coordinates."
+    src="/images/case-studies/flyover-pipeline.svg"
+    alt="Three-stage pipeline from Google Maps vectors to 40m flyover buffer detection and asymmetric UX"
+    imagePosition="left"
+    aspect="aspect-[4/3]"
+  />
+
+  <PullQuote
+    quote="The best two-sided experience isn't always symmetrical."
+  />
+</section>

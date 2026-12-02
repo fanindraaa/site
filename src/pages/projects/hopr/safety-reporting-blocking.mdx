@@ -1,0 +1,66 @@
+---
+layout: ../../../layouts/CaseStudyLayout.astro
+title: "Safety, Reporting & Blocking"
+subtitle: "Designing safety into every stage of the carpooling journey"
+overview: "As Hopr scaled beyond early adopters, trust could no longer rely on assumptions about riders. We built an integrated safety architecture spanning pre-ride chat, active rides, and post-ride ratings."
+coverImage: "/images/projects/ps2.jpg"
+collaborators: "Fanindra Maharana, Mobile Eng, Trust & Safety Ops"
+role: "Lead Product Designer"
+deliverables: "Safety Center, Pre-Ride Reporting, Post-Ride Chips"
+timeline: "September 2026"
+status: "Shipped"
+caseStudyType: "featured"
+order: 2
+scope: "Product Design, Trust & Safety, Carpooling"
+parentTitle: "Hopr"
+parentHref: "/projects/hopr/"
+---
+
+import ImageBlock from '../../../components/case-study/ImageBlock.astro';
+import MediaGrid from '../../../components/case-study/MediaGrid.astro';
+import PullQuote from '../../../components/case-study/PullQuote.astro';
+
+<section id="moments">
+  <span class="section-kicker">The Framework</span>
+  <h2>Safety shouldn't live in one hidden menu</h2>
+  <p>
+    Benchmarking ride-hailing platforms revealed that users need distinct safety tools depending on where they are in the trip. We designed clear intervention points before, during, and after every shared ride.
+  </p>
+
+  <MediaGrid
+    items={[
+      {
+        label: "Before the Ride",
+        description: "Reporting is available directly inside match chat with quick context tags—no waiting for pickup.",
+        src: "/images/case-studies/safety-preride.svg",
+        alt: "Pre-ride chat reporting sheet with selectable reasons",
+      },
+      {
+        label: "During the Active Ride",
+        description: "An in-ride Safety Center separates urgent SOS calls from non-emergency reporting and user blocking.",
+        src: "/images/case-studies/safety-center.svg",
+        alt: "Active ride Safety Center featuring SOS trigger and Report & Block flow",
+      },
+    ]}
+  />
+</section>
+
+<section id="post-ride">
+  <span class="section-kicker">Post-Ride Signal</span>
+  <h2>Turning low ratings into human follow-up</h2>
+  <p>
+    Not every discomfort feels urgent in the moment. When riders leave a 1–2 star rating, selectable safety chips capture what went wrong in one tap and automatically route a human callback from the Hopr team.
+  </p>
+
+  <ImageBlock
+    src="/images/case-studies/safety-postride.svg"
+    alt="Post-ride escalation loop from low rating to safety chips and human callback"
+    aspect="aspect-[16/9]"
+    caption="Low ratings surface lightweight safety chips that trigger immediate Trust & Safety follow-up."
+  />
+
+  <PullQuote
+    quote="Trust cannot depend only on assumptions about users. It needs to be supported by the product."
+    author="Hopr Retrospective"
+  />
+</section>

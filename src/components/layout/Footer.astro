@@ -1,0 +1,65 @@
+---
+interface Props {
+  className?: string;
+}
+
+const { className = '' } = Astro.props;
+---
+
+<footer
+  class={`w-full mt-auto border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/80 ${className}`}
+  role="contentinfo"
+  aria-label="Site Footer"
+>
+  <div
+    class="w-full px-4 sm:px-8 md:px-12 lg:px-[100px] py-10 sm:py-12 text-center space-y-8"
+  >
+
+
+    <!-- Centered Connect Pills -->
+    <div class="pt-6 flex flex-wrap items-center justify-center gap-2.5 text-sm">
+      <a
+        href="mailto:imfanindra@gmail.com"
+        class="y2k-pill-accent px-4 py-2 text-sm min-h-[40px]"
+      >
+        <span class="relative z-10">Email</span>
+      </a>
+      <a
+        href="https://linkedin.com/in/fanindramaharana"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
+      >
+        <span class="relative z-10">LinkedIn</span>
+      </a>
+      <a
+        href="https://x.com/fanindraaa"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="X (Twitter)"
+        class="y2k-pill-glass w-[40px] h-[40px] !p-0 text-sm"
+      >
+        <span class="relative z-10">X</span>
+      </a>
+      <a
+        href="https://cal.com/fanindraaa"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
+      >
+        <span class="relative z-10">Book a call</span>
+      </a>
+      <a
+        href="https://github.com/fanindraaa"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
+      >
+        <span class="relative z-10">GitHub</span>
+      </a>
+    </div>
+          <p class="text-base font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+        fanindra.me: made with 🧠 + 🤖 (Dec 2026)
+      </p>
+  </div>
+</footer>

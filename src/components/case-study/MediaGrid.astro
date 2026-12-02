@@ -1,0 +1,56 @@
+---
+import { resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
+
+interface MediaCard {
+  src: string;
+  alt: string;
+  caption?: string;
+  label?: string;
+  description?: string;
+  aspect?: string;
+  maxWidth?: MaxWidthProp;
+}
+
+interface Props {
+  items: MediaCard[];
+  maxWidth?: MaxWidthProp;
+}
+
+const { items, maxWidth = false } = Astro.props;
+---
+
+<div class="media-wide my-10 sm:my-14 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+  {items.map((item) => {
+    const resolved = resolveMaxWidth(item.maxWidth ?? maxWidth);
+    const hasCaption = Boolean(item.caption || item.label || item.description);
+
+    return (
+      <figure class="m-0 w-full">
+        <img
+          src={item.src}
+          alt={item.alt}
+          class:list={['w-full h-auto block', resolved.className]}
+          style={resolved.style}
+          decoding="async"
+        />
+
+        {hasCaption && (
+          <figcaption class="mt-3 text-center text-sm text-[var(--text-secondary)] font-medium max-w-2xl mx-auto">
+            {item.caption ? (
+              item.caption
+            ) : (
+              <>
+                {item.label && (
+                  <strong class="text-[var(--text-emphasis)] font-semibold">
+                    {item.label}{item.description ? ' — ' : ''}
+                  </strong>
+                )}
+                {item.description}
+              </>
+            )}
+          </figcaption>
+        )}
+      </figure>
+    );
+  })}
+</div>

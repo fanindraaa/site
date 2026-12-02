@@ -1,0 +1,166 @@
+@font-face {
+  font-family: 'Allo';
+  src: url('/fonts/AlloVariableFriendly.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html, body {
+    font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-default);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text-emphasis);
+    line-height: 1.12;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+  }
+
+  h2 {
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  }
+
+  h3 {
+    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+  }
+
+  h4 {
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+  }
+
+  p, li, span, a, label, input, textarea, button, td, th, figcaption, blockquote {
+    font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  }
+
+  strong, b {
+    font-weight: 600;
+  }
+}
+
+.editorial-prose {
+  font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-default);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.editorial-prose > section {
+  margin-bottom: 4.5rem;
+}
+
+.editorial-prose > section:last-child {
+  margin-bottom: 0;
+}
+
+/* Center all narrative text blocks on the page while allowing .media-wide visuals to span full width */
+.editorial-prose > section > :not(.media-wide):not(figure) {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.editorial-prose p {
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.editorial-prose h1,
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4 {
+  font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--text-emphasis);
+  font-weight: 600;
+}
+
+.editorial-prose h1 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.editorial-prose h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  line-height: 1.18;
+}
+
+.editorial-prose h3 {
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.editorial-prose strong,
+.editorial-prose b {
+  font-weight: 600;
+  color: var(--text-emphasis);
+}
+
+.editorial-prose blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
+  color: var(--text-secondary);
+}
+
+.editorial-prose .not-prose blockquote {
+  border-left: none;
+  padding-left: 0;
+  margin: 0;
+  color: var(--text-emphasis);
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.editorial-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  padding: 0.2em 0.45em;
+  background-color: var(--bg-deep);
+  border-radius: 6px;
+}
+
+.editorial-prose pre {
+  background-color: var(--bg-dark);
+  color: var(--text-inverse);
+  padding: 1.25rem;
+  border-radius: 16px;
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  box-shadow: var(--shadow-none);
+}

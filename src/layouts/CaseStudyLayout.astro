@@ -1,0 +1,66 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import CaseStudyHero from '../components/case-study/CaseStudyHero.astro';
+import RelatedCaseStudies from '../components/case-study/RelatedCaseStudies.astro';
+
+const frontmatter = Astro.props.frontmatter || {};
+
+const title = frontmatter.title || Astro.props.title || 'Case Study';
+const subtitle = frontmatter.subtitle || Astro.props.subtitle || '';
+const overview = frontmatter.overview || Astro.props.overview || '';
+const collaborators = frontmatter.collaborators || Astro.props.collaborators;
+const role = frontmatter.role || Astro.props.role;
+const deliverables = frontmatter.deliverables || Astro.props.deliverables;
+const timeline = frontmatter.timeline || Astro.props.timeline;
+const scope = frontmatter.scope || Astro.props.scope;
+const parentTitle = frontmatter.parentTitle || Astro.props.parentTitle || 'Work';
+const parentHref = frontmatter.parentHref || Astro.props.parentHref || '/';
+const coverImage = frontmatter.coverImage || Astro.props.coverImage;
+const coverAlt = frontmatter.coverAlt || Astro.props.coverAlt;
+const coverCaption = frontmatter.coverCaption || Astro.props.coverCaption;
+const coverMaxWidth = frontmatter.coverMaxWidth ?? Astro.props.coverMaxWidth;
+
+const currentPath = Astro.url.pathname;
+const isHopr = currentPath.includes('/hopr');
+const docTitle = `${isHopr ? 'Hopr: ' : ''}${title} | Fanindra Maharana`;
+const docDescription = subtitle || overview || undefined;
+---
+
+<BaseLayout
+  title={docTitle}
+  description={docDescription}
+  currentPath={currentPath}
+  isDetailPage={true}
+  detailType="case-study"
+  meta={{
+    timeline,
+    scope,
+    collaborators,
+    category: scope?.split(',')[0]?.trim() || (isHopr ? 'Hopr' : 'Product Design'),
+  }}
+>
+  <article class="w-full space-y-10">
+    <CaseStudyHero
+      parentTitle={parentTitle}
+      parentHref={parentHref}
+      title={title}
+      subtitle={subtitle}
+      overview={overview}
+      collaborators={collaborators}
+      role={role}
+      deliverables={deliverables}
+      timeline={timeline}
+      scope={scope}
+      coverImage={coverImage}
+      coverAlt={coverAlt}
+      coverCaption={coverCaption}
+      coverMaxWidth={coverMaxWidth}
+    />
+
+    <div class="editorial-prose">
+      <slot />
+    </div>
+
+    <RelatedCaseStudies currentSlug={currentPath} />
+  </article>
+</BaseLayout>
