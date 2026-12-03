@@ -1,0 +1,61 @@
+---
+import type { Project } from '../../types/project';
+import { splitCommaList } from '../../utils/media';
+import { partitionProjectsByFeatured } from '../../utils/projects';
+import ProjectCard from '../cards/ProjectCard.astro';
+import ExplorationLinkCard from '../cards/ExplorationLinkCard.astro';
+
+interface Props {
+  projects: Project[];
+  prefixTitle?: boolean;
+}
+
+const { projects, prefixTitle = false } = Astro.props;
+const { featured, others } = partitionProjectsByFeatured(projects);
+---
+
+{featured.length > 0 && (
+  <div class="flex flex-col overflow-visible">
+    {featured.map((project, idx) => (
+      <ProjectCard
+        variant="featured"
+        title={prefixTitle ? `Hopr: ${project.title}` : project.title}
+        description={project.subtitle}
+        tags={splitCommaList(project.scope, 2)}
+        date={project.timeline}
+        status={project.status}
+        href={project.href}
+        coverImage={project.coverImage}
+        coverAlt={project.coverAlt}
+        eager={idx === 0}
+      />
+    ))}
+  </div>
+)}
+
+<div class="space-y-6 pt-8 sm:pt-10 border-t border-[var(--border-default)]">
+  <h3 class="text-base font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+    More from Hopr
+  </h3>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 overflow-visible">
+    {others.map((project) => (
+      <ProjectCard
+        variant="minimal"
+        title={project.title}
+        date={project.timeline || project.year}
+        href={project.href}
+        coverImage={project.coverImage}
+        coverAlt={project.coverAlt}
+      />
+    ))}
+    <ExplorationLinkCard
+      title="See more of my Hopr explorations here →"
+      badge="Explorations"
+      href="/projects/hopr/explorations/"
+      coverImage="/images/hopr_exp.webp"
+      coverAlt="Hopr Explorations"
+      cursorText="View explorations"
+    />
+  </div>
+</div>

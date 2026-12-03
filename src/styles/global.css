@@ -16,34 +16,9 @@
   --text-xs: 0.875rem;
   --text-sm: 0.875rem;
 
-  --color-bg-surface: var(--bg-surface);
-  --color-bg-subtle: var(--bg-subtle);
-  --color-bg-deep: var(--bg-deep);
-  --color-bg-container: var(--bg-container);
-  --color-bg-card: var(--bg-card);
-  --color-bg-card-inner: var(--bg-card-inner);
-  --color-bg-card-hover: var(--bg-card-hover);
-  --color-bg-muted: var(--bg-muted);
-  --color-bg-raised: var(--bg-raised);
-  --color-bg-dark: var(--bg-dark);
-  --color-bg-footer: var(--bg-footer);
-
-  --color-border-default: var(--border-default);
-  --color-border-subtle: var(--border-subtle);
-  --color-border-strong: var(--border-strong);
-
-  --color-text-emphasis: var(--text-emphasis);
-  --color-text-default: var(--text-default);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-tertiary: var(--text-tertiary);
-  --color-text-muted: var(--text-muted);
-  --color-text-inverse: var(--text-inverse);
-
   --color-accent: var(--accent);
-  --color-accent-subtle: var(--accent-subtle);
 }
 
-/* Global Reset & Base */
 html {
   font-size: 16px;
   font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
@@ -66,12 +41,6 @@ body {
   min-height: 100vh;
   background-color: var(--bg-page);
   overflow-x: hidden;
-  user-select: text;
-  -webkit-user-select: text;
-}
-
-* {
-  user-select: auto;
 }
 
 /* Custom Scrollbar */
@@ -93,11 +62,6 @@ body {
   background: var(--accent);
 }
 
-/* ==========================================================================
-   Y2K Glassy Rounded UI Primitives (Minimal + Electric Blue Accents)
-   ========================================================================== */
-
-/* Neutral Y2K Glassy Pill Button */
 .y2k-pill-glass {
   position: relative;
   overflow: hidden;
@@ -139,7 +103,6 @@ body {
       0 4px 12px -4px rgba(36, 91, 255, 0.14),
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 -1.5px 3px rgba(17, 17, 20, 0.05);
-    transform: translateY(-1px);
   }
 }
 
@@ -183,7 +146,6 @@ body {
 @media (hover: hover) and (pointer: fine) {
   .y2k-pill-accent:hover {
     filter: brightness(1.05);
-    transform: translateY(-1px);
     box-shadow:
       0 8px 22px -4px rgba(36, 91, 255, 0.50),
       0 2px 6px rgba(23, 65, 204, 0.24),
@@ -200,7 +162,6 @@ body {
     inset 0 2px 5px rgba(10, 28, 108, 0.38);
 }
 
-/* Minimal Glassy Surface Card */
 .y2k-surface-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 250, 252, 0.86) 100%);
   backdrop-filter: blur(12px);
@@ -231,8 +192,36 @@ body {
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-tertiary);
   margin-bottom: 0.65rem;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.explorations-fade-mask {
+  --fade-left: 24px;
+  --fade-right: 64px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 var(--fade-left),
+    #000 calc(100% - var(--fade-right)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 var(--fade-left),
+    #000 calc(100% - var(--fade-right)),
+    transparent 100%
+  );
 }

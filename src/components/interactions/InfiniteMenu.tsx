@@ -938,7 +938,19 @@ const InfiniteMenu = ({
 
   useEffect(() => {
     engineRef.current?.wake();
-  });
+  }, [
+    settings.count,
+    settings.tileSize,
+    settings.roundness,
+    settings.zoom,
+    settings.pullBack,
+    settings.stretch,
+    settings.inertia,
+    settings.autoplay,
+    settings.grayscale,
+    settings.dim,
+    settings.theme
+  ]);
 
   const current = items.length ? items[active % items.length] : null;
   const ink = settings.theme === 'light' ? '#120f17' : '#ffffff';

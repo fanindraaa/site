@@ -1,5 +1,5 @@
 ---
-import { resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
+import { resolveAspect, resolveMaxWidth, splitCaptionParts, type MaxWidthProp } from '../../utils/media';
 
 interface MediaCard {
   src: string;
@@ -12,16 +12,82 @@ interface MediaCard {
 }
 
 interface Props {
-  items: MediaCard[];
+  items?: MediaCard[];
+  aspect?: string;
   maxWidth?: MaxWidthProp;
+  columns?: 1 | 2 | 3;
 }
 
-const { items, maxWidth = false } = Astro.props;
+const DESKTOP_COLS_CLASS: Record<1 | 2 | 3, string> = {
+  1: 'md:grid-cols-1',
+  2: 'md:grid-cols-2',
+  3: 'md:grid-cols-3',
+};
+
+function decodeHtmlEntities(str: string): string {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
+function getAttr(attrs: string, name: string): string | undefined {
+  const match = attrs.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'));
+  if (!match) return undefined;
+  return decodeHtmlEntities((match[1] ?? match[2] ?? '').trim());
+}
+
+function parseSlotImages(html: string): MediaCard[] {
+  const cards: MediaCard[] = [];
+  const imgRegex = /<img\b([^>]*?)\/?\s*>/gi;
+  let match: RegExpExecArray | null;
+
+  while ((match = imgRegex.exec(html)) !== null) {
+    const attrs = match[1] || '';
+    const src = getAttr(attrs, 'src');
+    if (!src) continue;
+
+    const alt = getAttr(attrs, 'alt') ?? '';
+    const title = getAttr(attrs, 'title');
+    const card: MediaCard = { src, alt };
+
+    if (title) {
+      const parts = splitCaptionParts(title);
+      if (parts) {
+        card.label = parts.label;
+        if (parts.description) card.description = parts.description;
+      } else {
+        card.caption = title;
+      }
+    }
+
+    cards.push(card);
+  }
+
+  return cards;
+}
+
+const { items = [], aspect, maxWidth = false, columns } = Astro.props;
+
+let resolvedItems = items;
+if (resolvedItems.length === 0 && Astro.slots.has('default')) {
+  const slotHtml = await Astro.slots.render('default');
+  resolvedItems = parseSlotImages(slotHtml);
+}
+
+const count = resolvedItems.length;
+const resolvedCols: 1 | 2 | 3 =
+  columns ?? (count <= 1 ? 1 : count === 2 || count === 4 ? 2 : 3);
+const desktopColsClass = DESKTOP_COLS_CLASS[resolvedCols];
 ---
 
-<div class="media-wide my-10 sm:my-14 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-  {items.map((item) => {
+<div class:list={['media-wide my-10 sm:my-14 grid grid-cols-1 gap-6 sm:gap-8', desktopColsClass]}>
+  {resolvedItems.map((item) => {
     const resolved = resolveMaxWidth(item.maxWidth ?? maxWidth);
+    const resolvedAspect = resolveAspect(item.aspect ?? aspect);
+    const imgStyle = [resolved.style, resolvedAspect.style].filter(Boolean).join('; ') || undefined;
     const hasCaption = Boolean(item.caption || item.label || item.description);
 
     return (
@@ -29,8 +95,13 @@ const { items, maxWidth = false } = Astro.props;
         <img
           src={item.src}
           alt={item.alt}
-          class:list={['w-full h-auto block', resolved.className]}
-          style={resolved.style}
+          class:list={[
+            'w-full block',
+            resolvedAspect.hasAspect ? `${resolvedAspect.className} object-cover` : 'h-auto',
+            resolved.className,
+          ]}
+          style={imgStyle}
+          loading="lazy"
           decoding="async"
         />
 
@@ -42,7 +113,7 @@ const { items, maxWidth = false } = Astro.props;
               <>
                 {item.label && (
                   <strong class="text-[var(--text-emphasis)] font-semibold">
-                    {item.label}{item.description ? ' — ' : ''}
+                    {item.label}{item.description ? ' - ' : ''}
                   </strong>
                 )}
                 {item.description}

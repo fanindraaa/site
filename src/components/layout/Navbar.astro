@@ -7,15 +7,14 @@ const { currentPath = '/' } = Astro.props;
 
 const isWorkActive =
   currentPath === '/' ||
-  currentPath.startsWith('/projects') ||
-  currentPath.startsWith('/hopr');
+  currentPath.startsWith('/projects');
 const isPlayActive = currentPath.startsWith('/play');
 const isAboutActive = currentPath.startsWith('/about');
 
 const navItems = [
   { label: 'Work', href: '/', active: isWorkActive },
-  { label: 'Playground', href: '/play', active: isPlayActive },
-  { label: 'About', href: '/about', active: isAboutActive },
+  { label: 'Play', href: '/play', active: isPlayActive },
+  { label: 'Me', href: '/about', active: isAboutActive },
 ];
 ---
 
@@ -28,19 +27,18 @@ const navItems = [
   >
     <a
       href="/"
-      class="pressable inline-flex items-center text-sm sm:text-base font-semibold text-[var(--text-emphasis)] tracking-[-0.02em] whitespace-nowrap hover:text-[var(--accent-text)] transition-colors justify-self-start shrink-0"
+      class="inline-flex items-center text-sm sm:text-base font-semibold text-[var(--text-emphasis)] tracking-[-0.02em] whitespace-nowrap hover:text-[var(--accent-text)] transition-colors justify-self-start shrink-0"
       aria-label="Fanindra Maharana | Home"
     >
       Fanindra Maharana
     </a>
 
-    <!-- Centered Navigation -->
     <nav class="flex items-center gap-0.5 sm:gap-1.5 md:justify-self-center" aria-label="Main Navigation">
       {navItems.map((item) => (
         <a
           href={item.href}
           aria-current={item.active ? 'page' : undefined}
-          class={`pressable px-2.5 sm:px-4 py-1.5 min-h-[36px] inline-flex items-center justify-center rounded-full text-sm transition-all ${
+          class={`px-2.5 sm:px-4 py-1.5 min-h-[36px] inline-flex items-center justify-center rounded-full text-sm transition-all ${
             item.active
               ? 'y2k-pill-accent font-semibold'
               : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-emphasis)] hover:bg-black/[0.04]'
@@ -51,19 +49,7 @@ const navItems = [
       ))}
     </nav>
 
-    <!-- Right Social Actions (Desktop) -->
     <div class="hidden md:flex items-center gap-1.5 justify-self-end shrink-0">
-      <a
-        href="mailto:imfanindra@gmail.com"
-        aria-label="Send an email"
-        title="Email"
-        class="y2k-pill-glass w-9 h-9 !p-0 text-[var(--text-secondary)]"
-      >
-        <svg class="w-3.5 h-3.5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="20" height="16" x="2" y="4" rx="2" />
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        </svg>
-      </a>
 
       <a
         href="https://x.com/fanindraaa"

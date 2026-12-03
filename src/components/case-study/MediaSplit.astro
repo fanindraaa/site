@@ -1,5 +1,5 @@
 ---
-import { resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
+import { resolveAspect, resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
 
 interface Props {
   src: string;
@@ -21,10 +21,13 @@ const {
   title,
   description,
   imagePosition = 'left',
+  aspect,
   maxWidth = false,
 } = Astro.props;
 
 const { className: maxWidthClass, style: maxWidthStyle } = resolveMaxWidth(maxWidth);
+const resolvedAspect = resolveAspect(aspect);
+const imgStyle = [maxWidthStyle, resolvedAspect.style].filter(Boolean).join('; ') || undefined;
 ---
 
 <div class="media-wide my-10 sm:my-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
@@ -32,8 +35,13 @@ const { className: maxWidthClass, style: maxWidthStyle } = resolveMaxWidth(maxWi
     <img
       src={src}
       alt={alt}
-      class:list={['w-full h-auto block', maxWidthClass]}
-      style={maxWidthStyle}
+      class:list={[
+        'w-full block',
+        resolvedAspect.hasAspect ? `${resolvedAspect.className} object-cover` : 'h-auto',
+        maxWidthClass,
+      ]}
+      style={imgStyle}
+      loading="lazy"
       decoding="async"
     />
 

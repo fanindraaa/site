@@ -17,13 +17,15 @@ const ExternalArrowIcon = () => (
 export const PlaygroundSphere: React.FC = () => {
   const items: InfiniteMenuItem[] = useMemo(
     () =>
-      funItems.map((item) => ({
-        image: item.coverImage || '/placeholder.png',
-        title: item.title,
-        description: item.subtext,
-        link: item.href,
-        actionText: item.actionText,
-      })),
+      funItems
+        .filter((item) => Boolean(item.coverImage))
+        .map((item) => ({
+          image: item.coverImage as string,
+          title: item.title,
+          description: item.subtext,
+          link: item.href,
+          actionText: item.actionText,
+        })),
     []
   );
 
@@ -37,7 +39,7 @@ export const PlaygroundSphere: React.FC = () => {
           items={items}
           count={160}
           tileSize={0.63}
-          roundness={0.1}
+          roundness={0}
           zoom={1.25}
           pullBack={1}
           stretch={0.6}

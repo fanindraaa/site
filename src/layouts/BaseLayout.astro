@@ -15,18 +15,9 @@ interface Props {
   ogType?: 'website' | 'article';
   currentPath?: string;
   isDetailPage?: boolean;
-  detailType?: 'case-study';
+  backHref?: string;
   fullBleed?: boolean;
   hideFooter?: boolean;
-  meta?: {
-    timeline?: string;
-    scope?: string;
-    collaborators?: string;
-    category?: string;
-    date?: string;
-    author?: string;
-    subject?: string;
-  };
 }
 
 const {
@@ -37,9 +28,9 @@ const {
   ogType,
   currentPath = Astro.url.pathname,
   isDetailPage = false,
+  backHref = '/',
   fullBleed = false,
   hideFooter = false,
-  meta = {},
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://fanindra.me');
@@ -96,10 +87,10 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
       aria-hidden="true"
     ></div>
 
-    <CustomCursor client:load />
+    <CustomCursor client:idle />
 
     <Noise
-      client:load
+      client:idle
       fixed={true}
       zIndex={99990}
       opacity={0.018}
@@ -115,7 +106,7 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
     />
 
     <GradualBlur
-      client:load
+      client:idle
       target="page"
       position="bottom"
       height="5.5rem"
@@ -141,14 +132,14 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
       >
         <div class={`w-full overflow-visible relative ${fullBleed ? 'flex-1 flex flex-col' : ''}`}>
           {isDetailPage && (
-            <div class="mb-8 sm:mb-10 flex flex-wrap items-left gap-2">
+            <div class={`mb-8 sm:mb-10 flex flex-wrap items-start gap-2 ${fullBleed ? 'px-4 sm:px-8 md:px-12 lg:px-[100px] pt-8 sm:pt-12' : ''}`}>
               <a
-                href="/"
+                href={backHref}
                 class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
               >
                 <span class="relative z-10 inline-flex gap-1.5">
                   <span>&larr;</span>
-                  <span>Back to Work</span>
+                  <span>Back</span>
                 </span>
               </a>
             </div>

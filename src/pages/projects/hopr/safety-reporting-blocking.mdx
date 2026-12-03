@@ -1,66 +1,223 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
 title: "Safety, Reporting & Blocking"
-subtitle: "Designing safety into every stage of the carpooling journey"
-overview: "As Hopr scaled beyond early adopters, trust could no longer rely on assumptions about riders. We built an integrated safety architecture spanning pre-ride chat, active rides, and post-ride ratings."
-coverImage: "/images/projects/ps2.jpg"
-collaborators: "Fanindra Maharana, Mobile Eng, Trust & Safety Ops"
-role: "Lead Product Designer"
-deliverables: "Safety Center, Pre-Ride Reporting, Post-Ride Chips"
+subtitle: "Designing for safer, more confident carpooling"
+overview: "Carpooling is built on trust between everyday commuters. We complemented user verification with an integrated safety experience on Hopr"
+coverImage: "/images/case-studies/hopr.webp"
+role: "Product Designer"
 timeline: "September 2026"
 status: "Shipped"
-caseStudyType: "featured"
+caseStudyType: "default"
 order: 2
 scope: "Product Design, Trust & Safety, Carpooling"
 parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-import ImageBlock from '../../../components/case-study/ImageBlock.astro';
-import MediaGrid from '../../../components/case-study/MediaGrid.astro';
-import PullQuote from '../../../components/case-study/PullQuote.astro';
+> Full case study coming soon
 
-<section id="moments">
-  <span class="section-kicker">The Framework</span>
-  <h2>Safety shouldn't live in one hidden menu</h2>
-  <p>
-    Benchmarking ride-hailing platforms revealed that users need distinct safety tools depending on where they are in the trip. We designed clear intervention points before, during, and after every shared ride.
-  </p>
 
-  <MediaGrid
-    items={[
-      {
-        label: "Before the Ride",
-        description: "Reporting is available directly inside match chat with quick context tags—no waiting for pickup.",
-        src: "/images/case-studies/safety-preride.svg",
-        alt: "Pre-ride chat reporting sheet with selectable reasons",
-      },
-      {
-        label: "During the Active Ride",
-        description: "An in-ride Safety Center separates urgent SOS calls from non-emergency reporting and user blocking.",
-        src: "/images/case-studies/safety-center.svg",
-        alt: "Active ride Safety Center featuring SOS trigger and Report & Block flow",
-      },
-    ]}
-  />
+{/* <section id="overview">
+  <span class="section-kicker">01. Overview</span>
+
+  ## Sustaining trust across every shared commute
+
+  Carpooling is fundamentally built on trust. Unlike conventional ride-hailing, Hopr brings together everyday commuters who share their vehicles, journeys, and commute expenses.
+
+  While user verification establishes a foundation of trust, the objective was to complement it with a comprehensive safety experience—giving users greater confidence, visibility, and control across every stage of their journey.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[260px]"
+    role="region"
+    aria-label="Safety experience overview placeholder"
+  >
+    <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">Image Placeholder · Overview</span>
+    <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">End-to-end safety touchpoints across the Hopr carpooling flow</span>
+  </div>
 </section>
 
-<section id="post-ride">
-  <span class="section-kicker">Post-Ride Signal</span>
-  <h2>Turning low ratings into human follow-up</h2>
-  <p>
-    Not every discomfort feels urgent in the moment. When riders leave a 1–2 star rating, selectable safety chips capture what went wrong in one tap and automatically route a human callback from the Hopr team.
-  </p>
+<section id="opportunity">
+  <span class="section-kicker">02. The Opportunity</span>
 
-  <ImageBlock
-    src="/images/case-studies/safety-postride.svg"
-    alt="Post-ride escalation loop from low rating to safety chips and human callback"
-    aspect="aspect-[16/9]"
-    caption="Low ratings surface lightweight safety chips that trigger immediate Trust & Safety follow-up."
-  />
+  ## Strengthening safety as the platform scaled
 
-  <PullQuote
-    quote="Trust cannot depend only on assumptions about users. It needs to be supported by the product."
-    author="Hopr Retrospective"
-  />
+  As Hopr's user base grew, strengthening trust and safety across different moments of the commute became a natural next step. Reports of uncomfortable interactions, unwanted personal questions, and inappropriate behaviour reinforced the importance of clear, accessible safety interventions.
+
+  <div class="media-wide my-8 max-w-4xl mx-auto not-prose grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="rounded-[18px] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-5">
+      <span class="block text-sm font-semibold text-[var(--text-emphasis)]">Accessibility</span>
+      <p class="mt-1.5 mb-0 text-sm text-[var(--text-secondary)] leading-relaxed">Make assistance available whenever users need it.</p>
+    </div>
+    <div class="rounded-[18px] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-5">
+      <span class="block text-sm font-semibold text-[var(--text-emphasis)]">Control</span>
+      <p class="mt-1.5 mb-0 text-sm text-[var(--text-secondary)] leading-relaxed">Allow users to report and prevent unwanted interactions.</p>
+    </div>
+    <div class="rounded-[18px] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-5">
+      <span class="block text-sm font-semibold text-[var(--text-emphasis)]">Reassurance</span>
+      <p class="mt-1.5 mb-0 text-sm text-[var(--text-secondary)] leading-relaxed">Provide greater journey visibility to users and their loved ones.</p>
+    </div>
+  </div>
 </section>
+
+<section id="benchmarking">
+  <span class="section-kicker">03. Benchmarking</span>
+
+  ## Placing safety tools at moments of need
+
+  We studied safety, reporting, blocking, and feedback experiences across ride-hailing and consumer platforms—with **Uber** and **Rapido** serving as useful references for active-ride safety flows.
+
+  The primary takeaway was clear: safety tools should be contextually available at moments of need, rather than expecting users to search for them.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose grid grid-cols-1 md:grid-cols-2 gap-5"
+    role="region"
+    aria-label="Benchmarking screenshot placeholders"
+  >
+    <div class="rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[220px]">
+      <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">Image Placeholder · Benchmarking</span>
+      <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Uber active-ride safety toolkit &amp; live sharing references</span>
+    </div>
+    <div class="rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[220px]">
+      <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">Image Placeholder · Benchmarking</span>
+      <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Rapido SOS, reporting &amp; post-ride safety patterns</span>
+    </div>
+  </div>
+</section>
+
+<section id="journey-design">
+  <span class="section-kicker">04. Designing Safety Across the Journey</span>
+
+  ## Contextual protection before, during, and after the ride
+
+  Rather than introducing disconnected safety features, we anchored each intervention to the exact moment a Host or Guest might need it.
+
+  ### Before the ride — Greater control over interactions
+
+  Safety begins as soon as Hosts and Guests start coordinating. Contextual reporting is available directly from pre-ride interactions—using structured reporting reasons with optional descriptions—so users can raise concerns immediately without waiting for a trip to begin or end. Users can also block reported profiles to prevent future interactions, with the flexibility to unblock them later.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose grid grid-cols-1 md:grid-cols-2 gap-5"
+    role="region"
+    aria-label="Before the ride UI placeholders"
+  >
+    <div class="rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px]">
+      <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">Image Placeholder · Pre-Ride</span>
+      <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Contextual report entry, structured reasons &amp; optional description</span>
+    </div>
+    <div class="rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px]">
+      <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">Image Placeholder · Pre-Ride</span>
+      <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Block user confirmation &amp; manage blocked users flow</span>
+    </div>
+  </div>
+
+  ### During the ride — Help within reach
+
+  A dedicated **Safety Centre** sits directly inside the active ride experience, clearly separating urgent escalation from non-emergency actions:
+
+  - **SOS:** Immediate access to emergency assistance when urgent help is needed.
+  - **Reporting:** Quick reporting for inappropriate behaviour or uncomfortable interactions that do not constitute an emergency.
+  - **Blocking:** Direct control to prevent unwanted future matches and interactions.
+
+  Alongside the Safety Centre, Guests can share a **live ride tracking link** with friends and family to follow the commute in real time—extending reassurance beyond the app.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose grid grid-cols-1 md:grid-cols-2 gap-5"
+    role="region"
+    aria-label="During the ride UI placeholders"
+  >
+    <div class="rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px]">
+      <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">Image Placeholder · Active Ride</span>
+      <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">In-ride Safety Centre with SOS, Report &amp; Block actions</span>
+    </div>
+    <div class="rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px]">
+      <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">Image Placeholder · Active Ride</span>
+      <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Guest live ride tracking link sharing &amp; web view</span>
+    </div>
+  </div>
+
+  ### After the ride — Turning feedback into action
+
+  Not every concern is raised mid-trip. We extended the post-ride rating flow so low ratings surface contextual feedback chips. Selecting a safety-related chip automatically generates a report and notifies the user that the Hopr team will reach out—connecting everyday product feedback directly with human intervention.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[260px]"
+    role="region"
+    aria-label="After the ride UI placeholder"
+  >
+    <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">Image Placeholder · Post-Ride</span>
+    <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Low-rating safety chips, automated report trigger &amp; human follow-up confirmation</span>
+  </div>
+</section>
+
+<section id="ecosystem">
+  <span class="section-kicker">05. One System, Three Moments</span>
+
+  ## A connected safety ecosystem, not isolated features
+
+  The value of this initiative lies in linking pre-ride prevention, in-ride assistance, and post-ride escalation into a single continuous system.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose grid grid-cols-1 md:grid-cols-3 gap-4"
+    role="region"
+    aria-label="Safety ecosystem across the carpooling journey"
+  >
+    <div class="rounded-[18px] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-5 flex flex-col justify-between gap-4">
+      <div>
+        <span class="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">01 · Before the ride</span>
+        <span class="mt-1.5 block text-base font-semibold text-[var(--text-emphasis)]">Control interactions early</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)]">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">Before the ride</span>
+        <span aria-hidden="true" class="text-[var(--text-tertiary)]">&rarr;</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">Report</span>
+        <span aria-hidden="true" class="text-[var(--text-tertiary)]">&rarr;</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">Block</span>
+      </div>
+    </div>
+
+    <div class="rounded-[18px] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-5 flex flex-col justify-between gap-4">
+      <div>
+        <span class="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">02 · During the ride</span>
+        <span class="mt-1.5 block text-base font-semibold text-[var(--text-emphasis)]">Help within reach</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)]">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">Safety Centre</span>
+        <span aria-hidden="true" class="text-[var(--text-tertiary)]">&rarr;</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">SOS / Report / Block / Live Ride Sharing</span>
+      </div>
+    </div>
+
+    <div class="rounded-[18px] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-5 flex flex-col justify-between gap-4">
+      <div>
+        <span class="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">03 · After the ride</span>
+        <span class="mt-1.5 block text-base font-semibold text-[var(--text-emphasis)]">Feedback to follow-up</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)]">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">Rating</span>
+        <span aria-hidden="true" class="text-[var(--text-tertiary)]">&rarr;</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">Safety Feedback</span>
+        <span aria-hidden="true" class="text-[var(--text-tertiary)]">&rarr;</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">Automated Report</span>
+        <span aria-hidden="true" class="text-[var(--text-tertiary)]">&rarr;</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)]">Human Follow-up</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="outcome">
+  <span class="section-kicker">06. Outcome &amp; Impact</span>
+
+  ## Stronger capabilities for rider confidence
+
+  Together, these changes strengthened Hopr's qualitative safety experience by introducing:
+
+  - **More accessible safety interventions** surfaced directly within active trip and interaction flows.
+  - **Greater control over personal interactions** through contextual reporting and reversible user blocking.
+  - **Reduced friction in reporting concerns** across pre-ride, in-ride, and post-ride touchpoints.
+  - **Greater journey visibility** for friends and family via shareable live ride tracking links.
+  - **More structured safety signals** for the support team to act on through automated post-ride reporting.
+  - **A stronger foundation for trust and confidence** in everyday carpooling.
+
+  > Verification helps establish trust. Safety tools help sustain it.
+</section> */}

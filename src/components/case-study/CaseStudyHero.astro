@@ -1,16 +1,12 @@
 ---
-import { DEFAULT_COVER_IMAGE } from "../../types/project";
-import { resolveMaxWidth, type MaxWidthProp } from "../../utils/media";
+import { resolveMaxWidth, splitCommaList, type MaxWidthProp } from '../../utils/media';
 
 interface Props {
   parentTitle?: string;
-  parentHref?: string;
   title: string;
   subtitle: string;
   overview?: string;
-  collaborators?: string;
   role?: string;
-  deliverables?: string;
   timeline?: string;
   scope?: string;
   coverImage?: string;
@@ -20,15 +16,13 @@ interface Props {
 }
 
 const {
-  parentTitle = "Work",
+  parentTitle = 'Work',
   title,
   subtitle,
   overview,
-  collaborators = "Fanindra Maharana",
   role,
-  deliverables,
-  timeline = "2026",
-  scope = "Product Design, Systems",
+  timeline = '2026',
+  scope = 'Product Design, Systems',
   coverImage,
   coverAlt,
   coverCaption,
@@ -38,46 +32,35 @@ const {
 const { className: coverMaxWidthClass, style: coverMaxWidthStyle } =
   resolveMaxWidth(coverMaxWidth);
 
-const hasCustomCover = Boolean(
-  coverImage && coverImage !== DEFAULT_COVER_IMAGE,
-);
-
-function splitLines(raw?: string): string[] {
-  if (!raw) return [];
-  return raw
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-const roleItems = splitLines(role || scope).slice(0, 2);
-const teamItems = splitLines(collaborators);
-const deliverableItems = splitLines(deliverables || scope).slice(0, 3);
+const roleItems = splitCommaList(role || scope, 2);
 const displayTitle =
   parentTitle &&
-  parentTitle.toLowerCase() !== "work" &&
+  parentTitle.toLowerCase() !== 'work' &&
   !title.toLowerCase().includes(parentTitle.toLowerCase())
     ? `${parentTitle}: ${title}`
     : title;
 ---
 
 <header class="mb-14 sm:mb-20">
-  <figure class="m-0 w-full overflow-hidden">
-    <img
-      src={coverImage}
-      alt={coverAlt || `${title} cover image`}
-      class:list={["w-full h-auto block", coverMaxWidthClass]}
-      style={coverMaxWidthStyle}
-      loading="eager"
-    />
-    {coverCaption && (
-      <figcaption class="mt-3 text-center text-sm text-[var(--text-secondary)] font-medium max-w-2xl mx-auto">
-        {coverCaption}
-      </figcaption>
-    )}
-  </figure>
+  {coverImage && (
+    <figure class="m-0 w-full overflow-hidden">
+      <img
+        src={coverImage}
+        alt={coverAlt || `${title} cover image`}
+        class:list={['w-full h-auto block', coverMaxWidthClass]}
+        style={coverMaxWidthStyle}
+        loading="eager"
+        decoding="async"
+      />
+      {coverCaption && (
+        <figcaption class="mt-3 text-center text-sm text-[var(--text-secondary)] font-medium max-w-2xl mx-auto">
+          {coverCaption}
+        </figcaption>
+      )}
+    </figure>
+  )}
 
-  <div class="max-w-2xl mx-auto pt-12 sm:pt-16 space-y-8">
+  <div class="max-w-2xl mx-auto pt-12 space-y-8">
     <h1 class="font-semibold tracking-[-0.025em] text-xl max-w-2xl">
       {displayTitle}
     </h1>
@@ -94,7 +77,7 @@ const displayTitle =
       )}
     </div>
 
-    <div class="grid grid-cols-2 gap-6 pt-6] text-sm">
+    <div class="grid grid-cols-2 gap-6 pt-6 text-sm">
       <div class="space-y-1.5">
         <span class="block text-sm font-semibold text-[var(--text-tertiary)]">
           My Role

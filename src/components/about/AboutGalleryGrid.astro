@@ -1,0 +1,103 @@
+---
+import type { GallerySection } from '../../types/about';
+
+interface Props {
+  sections: GallerySection[];
+  className?: string;
+}
+
+const { sections = [], className = '' } = Astro.props;
+
+const OUTER_SPAN_CLASSES: Record<1 | 2 | 3 | 4, string> = {
+  1: 'col-span-1',
+  2: 'col-span-1 sm:col-span-2 lg:col-span-2',
+  3: 'col-span-1 sm:col-span-2 lg:col-span-3',
+  4: 'col-span-1 sm:col-span-2 lg:col-span-4',
+};
+
+const INNER_GRID_CLASSES: Record<1 | 2 | 3 | 4, string> = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-1 sm:grid-cols-2',
+  3: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+  4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+};
+
+let autoCounter = 0;
+const resolvedSections = sections
+  .filter((section) => section.photos && section.photos.length > 0)
+  .map((section) => {
+    const colCount = (section.columns ?? Math.min(section.photos.length, 4)) as 1 | 2 | 3 | 4;
+    const displayNumber = section.hideTitle
+      ? null
+      : (section.numberLabel ?? String(++autoCounter).padStart(2, '0'));
+
+    return {
+      ...section,
+      colCount,
+      displayNumber,
+      outerClass: OUTER_SPAN_CLASSES[colCount],
+      innerClass: INNER_GRID_CLASSES[colCount],
+    };
+  });
+---
+
+<section
+  class={`w-full px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 ${className}`}
+  aria-label="Personal photography and life outside work"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-5 lg:gap-x-6 gap-y-8 sm:gap-y-10 items-start grid-flow-row-dense">
+    {resolvedSections.map((section, sectionIdx) => (
+      <div class={`${section.outerClass} space-y-2.5 min-w-0`}>
+        {section.hideTitle ? (
+          <div class="hidden lg:block h-5" aria-hidden="true"></div>
+        ) : (
+          <div class="text-sm font-medium text-[var(--text-emphasis)] h-5 flex items-center">
+            <span>
+              {section.displayNumber} <span class="mx-1">/</span> {section.title}
+            </span>
+          </div>
+        )}
+
+        <div class={`grid ${section.innerClass} gap-4 sm:gap-5 lg:gap-6 items-start`}>
+          {section.photos.map((photo, photoIdx) => {
+            const hasFixedRatio = Boolean(photo.aspectRatio && photo.aspectRatio !== 'auto');
+            const loadingMode = sectionIdx === 0 && photoIdx === 0 ? 'eager' : 'lazy';
+            const figureContent = (
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                style={hasFixedRatio ? `aspect-ratio: ${photo.aspectRatio};` : undefined}
+                class={`w-full ${hasFixedRatio ? 'object-cover' : 'h-auto object-cover'} block transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]`}
+                loading={loadingMode}
+                decoding="async"
+              />
+            );
+
+            return photo.href ? (
+              <a
+                href={photo.href}
+                target={photo.href.startsWith('http') ? '_blank' : undefined}
+                rel={photo.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="group relative block w-full overflow-hidden bg-[var(--bg-card-inner)]"
+                data-cursor-interactive="true"
+                data-cursor-text={photo.cursorText}
+                data-cursor-icon={photo.cursorIcon}
+              >
+                {figureContent}
+              </a>
+            ) : (
+              <figure
+                class="group relative w-full overflow-hidden bg-[var(--bg-card-inner)]"
+                data-cursor-interactive="true"
+                data-cursor-text={photo.cursorText}
+                data-cursor-icon={photo.cursorIcon}
+              >
+                {figureContent}
+              </figure>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

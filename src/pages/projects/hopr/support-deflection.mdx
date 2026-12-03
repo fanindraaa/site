@@ -1,79 +1,279 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
 title: "Support Deflection"
-subtitle: "Answering questions before they become tickets in consumer mobility"
-overview: "Riders were flooding customer support to ask about refunds that had already cleared. Instead of hiding contact buttons behind chatbots, we surfaced transaction state, geofence consequences, and instant recovery directly inside the ride lifecycle."
-coverImage: "/images/projects/ps1.jpg"
-collaborators: "Fanindra Maharana, Product Manager, CS Ops Lead, Mobile Eng"
-role: "Lead Product Designer"
-deliverables: "Money Movement Ledger, Contextual Help, Geofence HUD"
-timeline: "October 2026"
+subtitle: "Answering questions before they become tickets."
+overview: "Redesigning how Hopr communicates information, manages expectations and enables users to resolve issues independently, significantly reducing dependency on customer support. Following implementation, approximately 50 days of observation revealed a 78% reduction in daily support tickets, an 87.5% reduction in contact ratio and a significant improvement in support response and resolution times"
+coverImage: "/images/case-studies/support.webp"
+role: "Product Designer"
+timeline: "Sept - Oct 2026"
 status: "Shipped"
 caseStudyType: "featured"
 order: 1
-scope: "Product Design, Service Design, Consumer Mobility"
+scope: "UX Research, Benchmarking, Product Thinking, UI/UX Design"
 parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-import ImageBlock from '../../../components/case-study/ImageBlock.astro';
-import MediaGrid from '../../../components/case-study/MediaGrid.astro';
-import MediaSplit from '../../../components/case-study/MediaSplit.astro';
-import PullQuote from '../../../components/case-study/PullQuote.astro';
+> Full case study coming soon
 
-<section id="clarity">
+{/* <section id="overview">
+  <span class="section-kicker">Overview</span>
+
+  ## Making the product answer for itself
+
+  As Hopr scaled, thousands of users reached out to support every day, often seeking answers that the product itself could provide.
+
+  Working closely with Product and Support Operations, I identified recurring gaps in the product experience and designed solutions focused on proactive communication, process transparency and contextual self-service.
+
+  > What if users didn't need to contact Support in the first place?
+</section>
+
+<section id="problem">
   <span class="section-kicker">The Problem</span>
-  <h2>The money had arrived. The uncertainty had not.</h2>
-  <p>
-    44% of inbound tickets came from riders tracking pending deposits and refunds that Hopr had already released. When the interface fails to communicate state changes, customer support becomes the default interface for comprehension.
-  </p>
 
-  <ImageBlock
-    src="/images/case-studies/deflection-ledger.svg"
-    alt="Three-stage money movement ledger showing Authorized, Released by Hopr, and Settled by Bank"
-    aspect="aspect-[16/9]"
-    caption="A 3-stage settlement ledger replaced technical payment codes with plain-language banking timelines."
-  />
+  ## Support was filling gaps in the product experience.
+
+  Hopr was receiving approximately **2,250 support tickets every day**, with a 12% weekly contact ratio. That volume drove long response and resolution times, delaying help for users dealing with urgent issues.
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 my-8 max-w-4xl mx-auto not-prose gap-3">
+    <div class="bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-4">
+      <span class="block text-xs font-medium text-[var(--text-tertiary)]">Daily tickets</span>
+      <span class="mt-1 block text-base sm:text-lg font-semibold text-[var(--text-emphasis)] tabular-nums">Approx. 2,250</span>
+    </div>
+    <div class="bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-4">
+      <span class="block text-xs font-medium text-[var(--text-tertiary)]">Weekly contact ratio</span>
+      <span class="mt-1 block text-base sm:text-lg font-semibold text-[var(--text-emphasis)] tabular-nums">12%</span>
+    </div>
+    <div class="bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-4">
+      <span class="block text-xs font-medium text-[var(--text-tertiary)]">First response time</span>
+      <span class="mt-1 block text-base sm:text-lg font-semibold text-[var(--text-emphasis)] tabular-nums">400 - 500 min</span>
+    </div>
+    <div class="bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-4">
+      <span class="block text-xs font-medium text-[var(--text-tertiary)]">Avg. handling time</span>
+      <span class="mt-1 block text-base sm:text-lg font-semibold text-[var(--text-emphasis)] tabular-nums">120 - 180 min</span>
+    </div>
+    <div class="bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-4">
+      <span class="block text-xs font-medium text-[var(--text-tertiary)]">CSAT</span>
+      <span class="mt-1 block text-base sm:text-lg font-semibold text-[var(--text-emphasis)] tabular-nums">35 - 45%</span>
+    </div>
+    <div class="bg-[var(--bg-subtle)] border border-[var(--border-subtle)] p-4">
+      <span class="block text-xs font-medium text-[var(--text-tertiary)]">Play &amp; App Store ratings</span>
+      <span class="mt-1 block text-base sm:text-lg font-semibold text-[var(--text-emphasis)] tabular-nums">3.9</span>
+    </div>
+  </div>
+
+  ### Understanding the problem
+
+  Analysing existing support tickets alongside Support Operations uncovered a recurring pattern across the Host and Guest ticket breakdowns:
+
+  - **945 Host tickets** were about payouts that had already been sent, where hosts were unaware or unable to locate them.
+  - **1,050 Guest tickets** were about refunds or rewards that had already been credited, where guests were unaware or unable to locate them.
+
+  Similar patterns showed up across referral eligibility, verification, withdrawal timelines, and ride-related queries. In most cases, the underlying process hadn't failed, the product simply suffered from low visibility, unclear expectations, or insufficient communication.
+
+    <MediaGrid>
+    ![Pre-ride chat reporting sheet with selectable reasons](/images/case-studies/safety-preride.svg "Placeholder - Anonymized support conversations")
+    ![Active ride Safety Center featuring SOS trigger and Report & Block flow](/images/case-studies/safety-center.svg "Placeholder - Host & Guest ticket analysis breakdown")
+  </MediaGrid>
+
 </section>
 
-<section id="interventions">
-  <span class="section-kicker">System Interventions</span>
-  <h2>Embedding answers inside the ride lifecycle</h2>
-  <p>
-    Rather than rebuilding a static FAQ, we moved help directly into receipts, active trips, and parking zones—attaching ride telemetry automatically and warning riders before fees occurred.
-  </p>
+<section id="root-causes">
+  <span class="section-kicker">Identifying the Root Causes</span>
 
-  <MediaGrid
-    items={[
-      {
-        label: "Contextual 3-Ride Selector",
-        description: "Support entries silently bundle GPS pins, vehicle IDs, and timestamps from recent trips.",
-        src: "/images/case-studies/deflection-ride-selector.svg",
-        alt: "Contextual 3-ride selector automatically attaching trip telemetry",
-      },
-      {
-        label: "Proactive Boundary HUD",
-        description: "Riders approaching restricted zones see live $25 penalty alerts and nearest corral navigation.",
-        src: "/images/case-studies/deflection-geofence.svg",
-        alt: "Proactive geofence HUD warning riders of no-parking zones",
-      },
-    ]}
-  />
+  ## Five hypotheses behind avoidable tickets
+
+  From ticket reviews and working sessions with the Product Manager and Support Operations, we framed five research-informed hypotheses as potential root causes:
+
+  - **Lack of visibility:** Users couldn't tell the current status of ongoing processes or transactions.
+  - **Unclear expectations:** Processing timelines, eligibility, and requirements weren't communicated clearly upfront.
+  - **Information at the wrong time:** Users discovered key conditions and consequences only after acting.
+  - **Limited self-service:** Users had to ask agents for answers the product could surface directly.
+  - **Lack of contextual support:** Users had to manually explain which ride or transaction they meant before getting help.
+
+  ### Our hypothesis
+
+  If we communicated the right information at the right moment, made ongoing processes transparent, and enabled users to resolve common questions independently, we could substantially reduce avoidable tickets. The intent wasn't to hide Support—it was to make reaching out less necessary.
 </section>
 
-<section id="impact">
-  <MediaSplit
-    label="Self-Healing Flows & Impact"
-    title="Instant abort for faulty vehicles"
-    description="Trips ending under 120 seconds and 50 meters automatically waive unlock fees and issue a 1-tap swap credit. Across 480k active riders, overall support contacts dropped 46% while CSAT climbed to 91.4%."
-    src="/images/case-studies/deflection-impact.svg"
-    alt="120-second instant abort UI and 60-day impact metrics showing 46 percent support drop"
-    imagePosition="left"
-    aspect="aspect-[4/3]"
-  />
+<section id="benchmarking">
+  <span class="section-kicker">04. Benchmarking &amp; Research</span>
 
-  <PullQuote
-    quote="The standard for success was never fewer conversations—it was fewer unresolved human needs."
-    author="Fanindra Maharana"
-  />
+  ## Looking beyond mobility for solutions.
+
+  We studied products across mobility, delivery, e-commerce, fintech, logistics, travel, and digital services to see how they prevent confusion, communicate in-flight processes, enable self-service, and structure escalation.
+
+  The exercise was organised around five inquiry clusters:
+
+  - Money movement and transaction tracking
+  - Ride and service lifecycle
+  - Verification and account policies
+  - Rewards and incentives
+  - Help Centre and support architecture
 </section>
+
+<section id="solutions">
+  <span class="section-kicker">05. Solutions</span>
+
+  ## Five interventions across the product
+
+  Together with Product Management and Support Operations, we brainstormed, designed, and shipped five coordinated interventions—each targeting a specific gap surfaced in ticket analysis.
+
+  ### Solution 01 — Prevent confusion before users take action
+
+  **Problem:** Users routinely triggered eligibility issues or unexpected penalties because critical rules lived inside lengthy Terms & Conditions.
+
+  **What we changed & why:** We surfaced rules, eligibility criteria, processing timelines, and action consequences directly at key decision-making touchpoints, with deeper details expandable when needed—preventing misunderstandings upfront rather than resolving them after the fact.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[220px]"
+    role="region"
+    aria-label="Solution 01 UI placeholder"
+  >
+    <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">UI Placeholder · Solution 01</span>
+    <span class="mt-1.5 text-sm font-semibold text-[var(--text-secondary)]">Decision-touchpoint rules, before-and-after comparison &amp; design iterations</span>
+  </div>
+
+  ### Solution 02 — Make ongoing processes transparent
+
+  **Problem:** Completed or in-flight withdrawals, refunds, and referral rewards felt invisible, prompting hundreds of "where is my money?" tickets.
+
+  **What we changed & why:** We introduced dedicated status experiences for withdrawals, refunds, and rewards—clearly distinguishing completed, pending, delayed, failed, and action-required states so users could see what had happened, where their money was, when it would settle, and whether anything was needed from them.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[220px]"
+    role="region"
+    aria-label="Solution 02 UI placeholder"
+  >
+    <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">UI Placeholder · Solution 02</span>
+    <span class="mt-1.5 text-sm font-semibold text-[var(--text-secondary)]">Withdrawals, refunds &amp; rewards status screens, before/after &amp; iterations</span>
+  </div>
+
+  ### Solution 03 — Make Support contextual
+
+  **Problem:** Generic support entry points forced users to describe their ride, payout, or issue from scratch before any meaningful help could begin.
+
+  **What we changed & why:** When users entered Support from a specific ride or transaction, we carried that context automatically. When they entered from a general Help & Support surface, we helped them select the relevant ride, transaction, or issue first—keeping access predictable without blocking edge cases.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[220px]"
+    role="region"
+    aria-label="Solution 03 UI placeholder"
+  >
+    <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">UI Placeholder · Solution 03</span>
+    <span class="mt-1.5 text-sm font-semibold text-[var(--text-secondary)]">Contextual entry flows, ride/transaction picker &amp; design iterations</span>
+  </div>
+
+  ### Solution 04 — Enable self-service before escalation
+
+  **Problem:** Users scrolled through generic FAQ lists or opened live chats for routine questions that depended on their own account or trip state.
+
+  **What we changed & why:** Before starting a conversation, we surfaced situational answers, live status details, and direct recovery actions tailored to the user's context—separating routine informational queries from issues that genuinely required an agent.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[220px]"
+    role="region"
+    aria-label="Solution 04 UI placeholder"
+  >
+    <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">UI Placeholder · Solution 04</span>
+    <span class="mt-1.5 text-sm font-semibold text-[var(--text-secondary)]">Contextual self-service &amp; recovery actions, before/after &amp; iterations</span>
+  </div>
+
+  ### Solution 05 — Improve the human support experience
+
+  **Problem:** Even when escalation was necessary, missing context created repetitive back-and-forth, slow handling times, and unclear ticket resolution.
+
+  **What we changed & why:** Escalated conversations now carry ride, transaction, and issue context straight to the agent, alongside clear case status tracking and an option for users to flag unresolved issues. Urgent safety concerns and genuine exceptions retain direct human access—reserving agent capacity for where it creates real value.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[220px]"
+    role="region"
+    aria-label="Solution 05 UI placeholder"
+  >
+    <span class="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">UI Placeholder · Solution 05</span>
+    <span class="mt-1.5 text-sm font-semibold text-[var(--text-secondary)]">Context-aware escalation, case tracking UI &amp; design iterations</span>
+  </div>
+</section>
+
+<section id="results">
+  <span class="section-kicker">06. Results &amp; Impact</span>
+
+  ## Fewer tickets. Faster responses. Reduced dependency on Support.
+
+  <div class="media-wide my-10 sm:my-12 not-prose space-y-4">
+    <p class="!mb-0 text-xs sm:text-sm text-center font-medium text-[var(--text-tertiary)]">October 15 - November 30, 2026 · ~50 days of observation</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <div class="bg-[var(--bg-deep)] border border-[var(--border-subtle)] p-6 flex flex-col justify-between">
+        <span class="text-xs font-medium text-[var(--color-accent)]">~78% reduction</span>
+        <div class="my-5">
+          <div class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-emphasis)] tabular-nums leading-none">&lt;500</div>
+          <div class="mt-1.5 text-xs sm:text-sm font-medium text-[var(--text-tertiary)] tabular-nums">from ~2,250</div>
+        </div>
+        <div class="text-sm font-semibold text-[var(--text-secondary)]">
+          Daily Support Tickets <span class="text-[var(--text-tertiary)]">(TT)</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--bg-deep)] border border-[var(--border-subtle)] p-6 flex flex-col justify-between">
+        <span class="text-xs font-medium text-[var(--color-accent)]">87.5% reduction</span>
+        <div class="my-5">
+          <div class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-emphasis)] tabular-nums leading-none">1.5%</div>
+          <div class="mt-1.5 text-xs sm:text-sm font-medium text-[var(--text-tertiary)] tabular-nums">from 12%</div>
+        </div>
+        <div class="text-sm font-semibold text-[var(--text-secondary)]">
+          Contact Ratio <span class="text-[var(--text-tertiary)]">(CR)</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--bg-deep)] border border-[var(--border-subtle)] p-6 flex flex-col justify-between">
+        <span class="text-xs font-medium text-[var(--color-accent)]">&gt;97% reduction</span>
+        <div class="my-5">
+          <div class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-emphasis)] tabular-nums leading-none">&lt;10 mins</div>
+          <div class="mt-1.5 text-xs sm:text-sm font-medium text-[var(--text-tertiary)] tabular-nums">from 400 - 500 mins</div>
+        </div>
+        <div class="text-sm font-semibold text-[var(--text-secondary)]">
+          First Response Time <span class="text-[var(--text-tertiary)]">(FRT)</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--bg-deep)] border border-[var(--border-subtle)] p-6 flex flex-col justify-between">
+        <span class="text-xs font-medium text-[var(--color-accent)]">75 - 83% reduction</span>
+        <div class="my-5">
+          <div class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-emphasis)] tabular-nums leading-none">30 mins</div>
+          <div class="mt-1.5 text-xs sm:text-sm font-medium text-[var(--text-tertiary)] tabular-nums">from 120 - 180 mins</div>
+        </div>
+        <div class="text-sm font-semibold text-[var(--text-secondary)]">
+          Average Handling Time <span class="text-[var(--text-tertiary)]">(AHT)</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--bg-deep)] border border-[var(--border-subtle)] p-6 flex flex-col justify-between">
+        <span class="text-xs font-medium text-[var(--text-tertiary)]">Marginal improvement</span>
+        <div class="my-5">
+          <div class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-emphasis)] tabular-nums leading-none">35 - 50%</div>
+          <div class="mt-1.5 text-xs sm:text-sm font-medium text-[var(--text-tertiary)] tabular-nums">from 35 - 45%</div>
+        </div>
+        <div class="text-sm font-semibold text-[var(--text-secondary)]">
+          Customer Satisfaction <span class="text-[var(--text-tertiary)]">(CSAT)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ### Interpreting the results
+
+  Support volume, contact ratio and response times improved substantially following implementation. Customer satisfaction, however, showed only marginal progress, highlighting an opportunity to improve the quality of resolution beyond operational efficiency.
+</section>
+
+<section id="reflection">
+  <span class="section-kicker">07. Reflection</span>
+
+  ## Designing clarity instead of deflecting demand
+
+  Support deflection is rarely a Help Centre redesign problem. It is an exercise in finding the places where a product leaves users uncertain and closing those gaps before they turn into tickets.
+
+  Working side by side with Product Management and Support Operations kept every decision anchored in real ticket patterns—focusing on transparency, timing, and resolution rather than suppressing contact volume for its own sake.
+
+  > The goal wasn't to create fewer ways to ask for help. It was to create fewer situations where asking for help was necessary.
+</section> */}

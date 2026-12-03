@@ -141,6 +141,7 @@ export const Noise = ({
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
+  const hasOverlayCanvas = settings.dust > 0 || settings.scratches > 0;
   const blend = BLENDS.includes(blendMode) ? blendMode : 'normal';
 
   useEffect(() => {
@@ -164,8 +165,8 @@ export const Noise = ({
     const root = rootRef.current;
     const grain = grainRef.current;
     const canvas = dustRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!root || !grain || !canvas || !ctx) return undefined;
+    const ctx = canvas?.getContext('2d') ?? null;
+    if (!root || !grain) return undefined;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const scratchList: { x: number; age: number; life: number; weight: number; light: boolean; phase: number }[] = [];
     let raf = 0;
@@ -177,6 +178,7 @@ export const Noise = ({
     let height = 1;
 
     const paintDust = (s: typeof settings, step: number) => {
+      if (!canvas || !ctx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -235,11 +237,13 @@ export const Noise = ({
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, root.clientWidth);
       height = Math.max(1, root.clientHeight);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      if (canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+      }
       paintDust(settingsRef.current, 0);
     };
 
@@ -291,7 +295,7 @@ export const Noise = ({
 
   useEffect(() => {
     wakeRef.current?.();
-  });
+  }, [settings.fps, settings.dust, settings.scratches, settings.flicker]);
 
   return (
     <div
@@ -309,7 +313,7 @@ export const Noise = ({
           backgroundSize: `${TILE * settings.size}px ${TILE * settings.size}px`
         }}
       />
-      <canvas ref={dustRef} className={DUST} />
+      {hasOverlayCanvas && <canvas ref={dustRef} className={DUST} />}
       {scanlines > 0 && (
         <div ref={linesRef} className={LINES} style={{ opacity: clamp(scanlines, 0, 1), mixBlendMode: blend }} />
       )}

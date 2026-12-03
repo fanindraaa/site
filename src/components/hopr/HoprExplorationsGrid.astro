@@ -1,0 +1,175 @@
+---
+import type { HoprExplorationSection } from '../../types/hopr';
+import { resolveAspect } from '../../utils/media';
+
+interface Props {
+  sections: HoprExplorationSection[];
+  className?: string;
+}
+
+const { sections = [], className = '' } = Astro.props;
+const visibleSections = sections.filter((section) => section.images && section.images.length > 0);
+---
+
+<div class={`w-full space-y-14 sm:space-y-16 lg:space-y-20 pb-16 sm:pb-24 ${className}`}>
+  {visibleSections.map((section, sectionIdx) => {
+    const metaLine = [section.date, section.status].filter(Boolean).join(' / ');
+
+    return (
+      <section
+        class="w-full flex flex-col md:flex-row md:items-start gap-5 md:gap-8 lg:gap-12"
+        aria-label={section.title}
+      >
+        <div class="w-full px-4 sm:px-8 md:px-0 md:pl-12 lg:pl-[100px] md:w-[270px] lg:w-[340px] shrink-0 space-y-2.5">
+          <h2 class="text-base sm:text-[17px] font-semibold tracking-[-0.02em] text-[var(--text-emphasis)] leading-snug">
+            {section.title}
+          </h2>
+
+          {section.description && (
+            <p class="text-sm text-[var(--text-secondary)] font-medium leading-relaxed">
+              {section.description}
+            </p>
+          )}
+
+          {metaLine && (
+            <span class="block pt-0.5 text-xs sm:text-sm font-medium text-[var(--text-tertiary)]">
+              {metaLine}
+            </span>
+          )}
+        </div>
+
+        <div class="relative flex-1 min-w-0">
+          <div
+            data-explorations-gallery
+            tabindex="0"
+            role="region"
+            aria-label={`${section.title} image gallery`}
+            class="explorations-fade-mask no-scrollbar flex overflow-x-auto pl-4 sm:pl-8 md:pl-6 pr-10 sm:pr-14 lg:pr-[100px] select-none focus:outline-none"
+          >
+            <div class="inline-grid grid-flow-col auto-cols-[66vw] sm:auto-cols-[320px] md:auto-cols-[340px] lg:auto-cols-[400px] grid-rows-[1fr_auto] gap-x-4 sm:gap-x-5 lg:gap-x-6 gap-y-2.5 shrink-0">
+              {section.images.map((item, itemIdx) => {
+                const resolvedAspect = resolveAspect(item.aspectRatio);
+                const loadingMode = sectionIdx === 0 && itemIdx === 0 ? 'eager' : 'lazy';
+
+                return (
+                  <figure
+                    class="group row-span-2 grid grid-rows-subgrid m-0"
+                    data-cursor-interactive={item.cursorText ? 'true' : undefined}
+                    data-cursor-text={item.cursorText}
+                    data-cursor-icon={item.cursorIcon}
+                  >
+                    <div
+                      class={`self-end w-full overflow-hidden bg-[var(--bg-card-inner)] ${
+                        item.src
+                          ? resolvedAspect.className
+                          : resolvedAspect.hasAspect
+                            ? resolvedAspect.className
+                            : 'aspect-[16/10]'
+                      }`}
+                      style={resolvedAspect.style}
+                    >
+                      {item.src ? (
+                        <img
+                          src={item.src}
+                          alt={item.alt}
+                          draggable="false"
+                          class={`w-full ${
+                            resolvedAspect.hasAspect ? 'h-full object-cover' : 'h-auto'
+                          } block transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]`}
+                          loading={loadingMode}
+                          decoding="async"
+                        />
+                      ) : (
+                        <div class="w-full h-full bg-[var(--bg-card-inner)]" aria-label={item.alt} />
+                      )}
+                    </div>
+
+                    {item.caption && (
+                      <figcaption class="self-start text-xs sm:text-sm font-medium text-[var(--text-secondary)] leading-snug">
+                        {item.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</div>
+
+<script>
+  function initExplorationsGalleries() {
+    const galleries = document.querySelectorAll<HTMLElement>('[data-explorations-gallery]');
+
+    galleries.forEach((gallery) => {
+      if (gallery.dataset.galleryBound === 'true') return;
+      gallery.dataset.galleryBound = 'true';
+
+      const updateFades = () => {
+        const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+        if (maxScroll <= 2) {
+          gallery.style.setProperty('--fade-left', '0px');
+          gallery.style.setProperty('--fade-right', '0px');
+          return;
+        }
+
+        const atStart = gallery.scrollLeft <= 4;
+        const atEnd = gallery.scrollLeft >= maxScroll - 4;
+        const baseLeft = window.innerWidth >= 768 ? 24 : 16;
+
+        gallery.style.setProperty('--fade-left', atStart ? `${baseLeft}px` : '48px');
+        gallery.style.setProperty('--fade-right', atEnd ? '0px' : '64px');
+      };
+
+      updateFades();
+      gallery.addEventListener('scroll', updateFades, { passive: true });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(updateFades);
+        ro.observe(gallery);
+      } else {
+        window.addEventListener('resize', updateFades, { passive: true });
+      }
+
+      // Drag-to-scroll support for mouse users on desktop
+      if (window.matchMedia('(pointer: fine)').matches) {
+        let isDragging = false;
+        let startX = 0;
+        let startScrollLeft = 0;
+
+        gallery.style.cursor = 'grab';
+
+        const onMouseMove = (e: MouseEvent) => {
+          if (!isDragging) return;
+          gallery.scrollLeft = startScrollLeft - (e.pageX - startX);
+        };
+
+        const stopDragging = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          gallery.style.cursor = 'grab';
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', stopDragging);
+          window.removeEventListener('blur', stopDragging);
+        };
+
+        gallery.addEventListener('mousedown', (e) => {
+          if (e.button !== 0) return;
+          isDragging = true;
+          startX = e.pageX;
+          startScrollLeft = gallery.scrollLeft;
+          gallery.style.cursor = 'grabbing';
+          window.addEventListener('mousemove', onMouseMove);
+          window.addEventListener('mouseup', stopDragging);
+          window.addEventListener('blur', stopDragging);
+        });
+      }
+    });
+  }
+
+  initExplorationsGalleries();
+  document.addEventListener('astro:page-load', initExplorationsGalleries);
+</script>

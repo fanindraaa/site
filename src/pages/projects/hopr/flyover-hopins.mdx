@@ -1,78 +1,228 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
-title: "Flyover Hopins"
-subtitle: "Designing around a physical problem the map couldn't understand"
-overview: "Riders were cancelling trips right after confirmation because pickup pins appeared on elevated flyovers with zero pedestrian access. Working with backend engineers, we turned elevation geometry into an asymmetric Host and Guest UX."
-coverImage: "/images/projects/ps3.jpg"
-collaborators: "Fanindra Maharana, Backend Lead, Mobile Eng"
-role: "Lead Product Designer"
-deliverables: "Flyover Detection UX, Asymmetric Host & Guest Flows"
+title: "Flyover Hop-Ins"
+subtitle: "When a valid map pin becomes an impossible pickup"
+overview: "Designing for the physical complexities of urban mobility at Hopr."
+coverImage: "/images/case-studies/flyover.webp"
+role: "Product Designer"
 timeline: "March 2026"
 status: "Shipped"
 caseStudyType: "featured"
 order: 3
-scope: "Product Design, Geolocation Systems, Asymmetric UX"
+scope: "Product Design, Urban Mobility, Systems Thinking"
 parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-import ImageBlock from '../../../components/case-study/ImageBlock.astro';
-import MediaGrid from '../../../components/case-study/MediaGrid.astro';
-import MediaSplit from '../../../components/case-study/MediaSplit.astro';
-import PullQuote from '../../../components/case-study/PullQuote.astro';
+> Full case study coming soon
 
-<section id="discovery">
-  <span class="section-kicker">The Physical Blindspot</span>
-  <h2>A valid map pin can still be physically unreachable</h2>
-  <p>
-    On a 2D map, a Host driving across an elevated flyover and a Guest waiting on the service road below occupied the exact same coordinates—separated by 12 meters of solid concrete and zero staircases.
-  </p>
+{/* <section id="overview">
+  <span class="section-kicker">01. Overview</span>
 
-  <ImageBlock
-    src="/images/case-studies/flyover-elevation.svg"
-    alt="Comparison of 2D map coordinates matching vs 3D 12-meter vertical elevation barrier"
-    aspect="aspect-[16/9]"
-    caption="Both parties acted rationally given what the map showed—yet couldn't physically meet."
-  />
+  ## Accurate on the map. Unreachable on the street.
+
+  A pickup location can be geographically accurate and still be practically inaccessible.
+
+  At Hopr, pickup points generated on flyovers were creating confusion between Hosts and Guests—leading to coordination breakdowns and post-confirmation ride cancellations.
+
+  Working closely with backend engineers, I used location and routing signals to surface these scenarios early and designed two distinct experiences for Hosts and Guests, shaped around their different levels of control over the ride.
 </section>
 
-<section id="asymmetric-ux">
-  <span class="section-kicker">Asymmetric Design</span>
-  <h2>Give the Host flexibility. Reduce the Guest's burden.</h2>
-  <p>
-    Instead of forcing identical interfaces on both sides, we tailored each flow to who had physical agency: Hosts choose their route upfront before offering, while Guests default to the closest accessible ramp edge.
-  </p>
+<section id="problem">
+  <span class="section-kicker">02. The Problem</span>
 
-  <MediaGrid
-    items={[
-      {
-        label: "Host Offer Flow",
-        description: "Hosts decide upfront between staying on the flyover or dropping to the service road below.",
-        src: "/images/case-studies/flyover-host.svg",
-        alt: "Host routing prompt with options for flyover or service road below",
-      },
-      {
-        label: "Guest Request Flow",
-        description: "Pickups snap silently to the accessible ramp edge, with a one-tap option to request pickup below.",
-        src: "/images/case-studies/flyover-guest.svg",
-        alt: "Guest screen showing pickup snapped to accessible ramp edge",
-      },
-    ]}
-  />
+  ## When better location selection wasn't enough
+
+  A recurring pattern of post-confirmation cancellations pointed to a specific friction: users were agreeing to rides with pickup locations that looked valid on the map, yet proved difficult or impossible to reach in person.
+
+  Initially, we hypothesised that users were struggling to pick accurate locations through search and explored two directions:
+
+  - Map-based location selection for greater precision.
+  - Detour warnings to help users make more informed decisions.
+
+  Neither meaningfully reduced these cancellations—though detour warnings remained a highly requested feature. Digging deeper into cancellation reasons and speaking with users revealed the real issue: **some Hop-In points were being generated directly on flyovers.**
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px]"
+    role="region"
+    aria-label="Original problematic Hop-In point on a flyover visual placeholder"
+  >
+    <span class="text-xs font-semibold text-[var(--text-tertiary)]">Visual Placeholder · The Problem</span>
+    <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Original problematic Hop-In point placed directly on a flyover</span>
+  </div>
 </section>
 
-<section id="architecture">
-  <MediaSplit
-    label="Engineering Signal Pipeline"
-    title="From road vectors to coordination"
-    description="Together with backend engineering, we used Google Maps road classifications and a 40m flyover envelope to detect elevated pins automatically—resolving post-confirmation cancellations without asking users to diagnose map coordinates."
-    src="/images/case-studies/flyover-pipeline.svg"
-    alt="Three-stage pipeline from Google Maps vectors to 40m flyover buffer detection and asymmetric UX"
-    imagePosition="left"
-    aspect="aspect-[4/3]"
-  />
+<section id="physical-gap">
+  <span class="section-kicker">03. The Physical Gap</span>
 
-  <PullQuote
-    quote="The best two-sided experience isn't always symmetrical."
-  />
+  ## The map was correct. The pickup wasn't.
+
+  In a typical flyover scenario, a Guest stood directly underneath their designated Hop-In point while the Host approached the exact same coordinates from above.
+
+  From the map's perspective, the location was valid. In reality, the two users were separated by layers of road infrastructure. The Guest couldn't reach the Host on the elevated road, and the Host couldn't understand why the Guest wasn't waiting at the pin.
+
+  **Both users were acting rationally based on the information available to them, yet they couldn't meet.** This was no longer a location selection problem—it was a physical accessibility problem the product wasn't accounting for.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[260px]"
+    role="region"
+    aria-label="Cross-section of a flyover visual placeholder"
+  >
+    <span class="text-xs font-semibold text-[var(--text-tertiary)]">Visual Placeholder · Flyover Geometry</span>
+    <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Cross-section of a flyover showing the Host above and Guest below at a geographically similar location</span>
+  </div>
 </section>
+
+<section id="system-awareness">
+  <span class="section-kicker">04. System Awareness</span>
+
+  ## Making the system aware of the problem
+
+  Rather than expecting users to spot elevated pickup points themselves, we wanted the system to detect them proactively. I collaborated with backend engineers to explore what signals from Google Maps and routing data could identify Hop-In points located on or around flyovers.
+
+  Once we could detect these scenarios reliably, we could intervene before they turned into coordination failures. Our objective was to:
+
+  - Detect potentially inaccessible Hop-In points.
+  - Avoid placing pickup points directly on flyovers.
+  - Identify accessible alternatives along the route.
+  - Communicate the adjustment clearly to both users.
+
+  This shifted the focus from helping users pick locations to improving how the product generated and communicated them.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[220px]"
+    role="region"
+    aria-label="Flyover detection pipeline visual placeholder"
+  >
+    <span class="text-xs font-semibold text-[var(--text-tertiary)]">Visual Placeholder · System Pipeline</span>
+    <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Location data &rarr; Flyover detection &rarr; Accessible Hop-In point</span>
+  </div>
+</section>
+
+<section id="asymmetric-design">
+  <span class="section-kicker">05. Designing for Asymmetry</span>
+
+  ## Who should decide where the pickup happens?
+
+  Detecting the flyover was only half the solution. Hosts and Guests hold fundamentally different levels of control over a carpooling journey.
+
+  The Host drives the vehicle and can choose between staying on the flyover or taking the road underneath it. The Guest reaches the pickup on foot, often without knowing the nuances of the Host's route. Giving both users the same decision flow would ignore that reality.
+
+  > Give the Host flexibility. Reduce the Guest's burden.
+</section>
+
+<section id="solutions">
+  <span class="section-kicker">06. Solutions</span>
+
+  ## Two distinct flows around one principle
+
+  ### Solution 01: When a Host offers a ride
+
+  When a Host's offer involves a flyover Hop-In point, the scenario is surfaced before they send the offer with two clear options:
+
+  - **I'll take the flyover:** The system moves the Hop-In point to the closest accessible start or end of the flyover, allowing the Host to stay on their intended route.
+  - **I can go below:** If the Host is willing to take the road underneath, the system identifies an accessible Hop-In point below the flyover.
+
+  The Host keeps control over their route while the system handles the complexity of finding a reachable pickup point.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px]"
+    role="region"
+    aria-label="Host-side flow visual placeholder"
+  >
+    <span class="text-xs font-semibold text-[var(--text-tertiary)]">UI Placeholder · Solution 01</span>
+    <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Complete Host-side flow, including both options and their resulting Hop-In locations</span>
+  </div>
+
+  ### Solution 02: When a Guest requests a ride
+
+  Asking Guests to make a routing decision before sending a request would introduce unnecessary friction and require route context they may not have.
+
+  Instead, the system assumes the Host will stay on the flyover and automatically adjusts the Hop-In point to its closest accessible edge. After sending the request, the Guest is informed of the adjustment and given two choices:
+
+  - Continue with the existing Hop-In point.
+  - Request a pickup below the flyover.
+
+  This creates an accessible default without removing the Guest's ability to express a preference or overriding the Host's control over their route.
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px]"
+    role="region"
+    aria-label="Guest-side flow visual placeholder"
+  >
+    <span class="text-xs font-semibold text-[var(--text-tertiary)]">UI Placeholder · Solution 02</span>
+    <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Complete Guest-side flow, including the adjusted Hop-In point and the option to request pickup below</span>
+  </div>
+</section>
+
+<section id="comparison">
+  <span class="section-kicker">07. Intentional Asymmetry</span>
+
+  ## Same problem. Two different experiences.
+
+  Rather than enforcing consistency at the interface level, we prioritised consistency in the outcome: a pickup location both users could physically reach and understand.
+
+  <div class="media-wide my-8 max-w-4xl mx-auto not-prose overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+    <table class="w-full border-collapse text-left text-sm">
+      <thead>
+        <tr class="border-b border-[var(--border-subtle)] bg-[var(--bg-deep)]">
+          <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">Dimension</th>
+          <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">Host</th>
+          <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">Guest</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[var(--border-subtle)]">
+        <tr>
+          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Default behaviour</td>
+          <td class="px-5 py-3.5 text-[var(--text-secondary)]">Choose between two routes</td>
+          <td class="px-5 py-3.5 text-[var(--text-secondary)]">Automatically adjusted Hop-In</td>
+        </tr>
+        <tr>
+          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Decision timing</td>
+          <td class="px-5 py-3.5 text-[var(--text-secondary)]">Before sending an offer</td>
+          <td class="px-5 py-3.5 text-[var(--text-secondary)]">After sending a request</td>
+        </tr>
+        <tr>
+          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Flexibility</td>
+          <td class="px-5 py-3.5 text-[var(--text-secondary)]">Choose to travel below the flyover</td>
+          <td class="px-5 py-3.5 text-[var(--text-secondary)]">Request a pickup below</td>
+        </tr>
+        <tr>
+          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Design objective</td>
+          <td class="px-5 py-3.5 text-[var(--text-secondary)]">Preserve route control</td>
+          <td class="px-5 py-3.5 text-[var(--text-secondary)]">Reduce decision-making burden</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div
+    class="media-wide my-8 max-w-4xl mx-auto not-prose rounded-[22px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px]"
+    role="region"
+    aria-label="Side-by-side comparison of final Host and Guest experiences visual placeholder"
+  >
+    <span class="text-xs font-semibold text-[var(--text-tertiary)]">UI Placeholder · Comparison</span>
+    <span class="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">Side-by-side comparison of the final Host and Guest experiences</span>
+  </div>
+</section>
+
+<section id="outcome">
+  <span class="section-kicker">08. Outcome &amp; Reflection</span>
+
+  ## From geographic coordinates to physical accessibility
+
+  By accounting for the physical realities of road infrastructure, the product addressed the flyover failure scenario earlier in the journey—replacing last-minute calls, chats, and cancellations with proactive guidance:
+
+  - Preventing Hop-In points from being placed directly on flyovers in detected cases.
+  - Proactively communicating potentially confusing pickup situations.
+  - Preserving the Host's control over their route.
+  - Reducing the cognitive and coordination burden on Guests.
+
+  ### Reflection
+
+  Not every user experience problem can be solved at the interface level. What first looked like a location selection issue required rethinking the underlying product logic alongside engineering and designing around the physical environment the product operates in.
+
+  It also reinforced that good design doesn't always mean giving everyone the same experience. Distributing decisions based on each user's context, capabilities, and control is often what makes a two-sided system work.
+
+  > Geographic accuracy does not guarantee physical accessibility.
+</section> */}

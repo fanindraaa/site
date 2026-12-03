@@ -85,7 +85,7 @@
 .editorial-prose h3,
 .editorial-prose h4 {
   font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--text-emphasis);
   font-weight: 600;
 }
@@ -116,16 +116,38 @@
 }
 
 .editorial-prose blockquote {
-  border-left: 3px solid var(--accent);
-  padding-left: 1.25rem;
-  margin: 1.75rem 0;
-  color: var(--text-secondary);
+  background-color: var(--bg-deep);
+  padding: 1.5rem;
+  margin: 2.5rem auto;
+  max-width: 42rem;
+  color: var(--text-emphasis);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .editorial-prose blockquote {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+}
+
+.editorial-prose blockquote p {
+  margin-bottom: 0;
+  color: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.editorial-prose blockquote p + p {
+  margin-top: 0.75rem;
 }
 
 .editorial-prose .not-prose blockquote {
-  border-left: none;
-  padding-left: 0;
+  background-color: transparent;
+  padding: 0;
   margin: 0;
+  max-width: none;
   color: var(--text-emphasis);
 }
 

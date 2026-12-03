@@ -1,0 +1,87 @@
+---
+import type { CursorIconName } from '../interactions/CustomCursor';
+import { resolveAspect } from '../../utils/media';
+
+interface Props {
+  title: string;
+  badge?: string;
+  href: string;
+  coverImage?: string;
+  coverAlt?: string;
+  cursorText?: string;
+  cursorIcon?: CursorIconName;
+  aspect?: string;
+  className?: string;
+}
+
+const {
+  title,
+  badge = 'Explorations',
+  href,
+  coverImage,
+  coverAlt = title,
+  cursorText = 'Explore',
+  cursorIcon = 'arrow-up-right',
+  aspect,
+  className = '',
+} = Astro.props;
+
+const resolvedAspect = resolveAspect(aspect);
+const fallbackAspectClass = resolvedAspect.hasAspect ? resolvedAspect.className : 'aspect-[16/10]';
+---
+
+<a
+  href={href}
+  data-cursor-interactive="true"
+  data-cursor-text={cursorText}
+  data-cursor-icon={cursorIcon}
+  class={`group flex flex-col gap-3 cursor-pointer overflow-visible ${className}`}
+>
+  {coverImage ? (
+    <img
+      src={coverImage}
+      alt={coverAlt}
+      style={resolvedAspect.style}
+      class={`w-full ${
+        resolvedAspect.hasAspect ? `${resolvedAspect.className} object-cover` : 'h-auto'
+      } block`}
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <div
+      style={resolvedAspect.style}
+      class={`relative w-full ${fallbackAspectClass} bg-[var(--bg-subtle)] border border-[var(--border-default)] group-hover:border-[var(--accent)]/35 overflow-hidden flex flex-col justify-between p-5 sm:p-6 transition-colors duration-300 ease-[var(--ease-out)]`}
+    >
+      <div
+        class="pointer-events-none absolute inset-0 opacity-50"
+        style="background-image: radial-gradient(rgba(17, 17, 20, 0.08) 1px, transparent 1px); background-size: 16px 16px;"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 flex items-center justify-between">
+        <span class="inline-flex items-center px-2.5 py-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)]">
+          {badge}
+        </span>
+        <span
+          class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--bg-surface)] border border-[var(--border-default)] text-sm text-[var(--text-emphasis)]"
+          aria-hidden="true"
+        >
+          &rarr;
+        </span>
+      </div>
+
+      <div class="relative z-10 flex items-end gap-2 pt-4">
+        <span class="h-12 flex-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] opacity-80"></span>
+        <span class="h-16 flex-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] opacity-90"></span>
+        <span class="h-10 flex-1 bg-[var(--bg-surface)] border border-[var(--border-subtle)] opacity-70"></span>
+      </div>
+    </div>
+  )}
+
+  <div class="min-w-0">
+    <h3 class="text-base sm:text-[17px] font-semibold tracking-[-0.02em] text-[var(--text-emphasis)] leading-snug group-hover:text-[var(--accent-text)] transition-colors">
+      {title}
+    </h3>
+  </div>
+</a>

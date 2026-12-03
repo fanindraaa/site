@@ -1,9 +1,9 @@
 import {
-  DEFAULT_COVER_IMAGE,
   type CaseStudyType,
   type Project,
   type ProjectFrontmatter,
 } from '../types/project';
+import { splitCommaList } from './media';
 
 interface ProjectModule {
   frontmatter?: ProjectFrontmatter;
@@ -128,12 +128,12 @@ function toProject(filePath: string, mod: ProjectModule): Project {
   const year = fm.year?.trim() || extractLatestYear(timeline);
   const status = fm.status?.trim() || 'Shipped';
   const scope = fm.scope?.trim() || '';
-  const role = fm.role?.trim() || scope.split(',').slice(0, 2).map((s) => s.trim()).filter(Boolean).join(', ');
+  const role = fm.role?.trim() || splitCommaList(scope, 2).join(', ');
   const deliverables = fm.deliverables?.trim() || '';
-  const category = fm.category?.trim() || scope.split(',')[0]?.trim() || '';
+  const category = fm.category?.trim() || splitCommaList(scope, 1)[0] || '';
   const parentTitle = fm.parentTitle?.trim() || inferredParent.parentTitle;
   const parentHref = fm.parentHref?.trim() || inferredParent.parentHref;
-  const coverImage = fm.coverImage?.trim() || DEFAULT_COVER_IMAGE;
+  const coverImage = fm.coverImage?.trim() || undefined;
   const coverAlt = fm.coverAlt?.trim() || `${title} cover image`;
   const caseStudyType: CaseStudyType =
     fm.caseStudyType === 'featured' || fm.featured === true ? 'featured' : 'default';
@@ -160,7 +160,6 @@ function toProject(filePath: string, mod: ProjectModule): Project {
     featured,
     order: typeof fm.order === 'number' ? fm.order : undefined,
     draft: Boolean(fm.draft),
-    showOnHome: fm.showOnHome !== false,
   };
 }
 
@@ -197,13 +196,25 @@ export function getAllProjects(): Project[] {
     .sort(compareProjects);
 }
 
-export function getHomeProjects(): Project[] {
-  return getAllProjects().filter((project) => project.showOnHome);
-}
-
 export function getProjectsByParent(parentTitle: string): Project[] {
   const normalized = parentTitle.trim().toLowerCase();
   return getAllProjects().filter(
     (project) => project.parentTitle.trim().toLowerCase() === normalized
   );
+}
+
+/**
+ * Splits a list of projects into featured and non-featured collections.
+ */
+export function partitionProjectsByFeatured(projects: Project[]): {
+  featured: Project[];
+  others: Project[];
+} {
+  const featured: Project[] = [];
+  const others: Project[] = [];
+  for (const project of projects) {
+    if (project.caseStudyType === 'featured') featured.push(project);
+    else others.push(project);
+  }
+  return { featured, others };
 }

@@ -39,24 +39,27 @@ export function SilkyRibbon({
     if (!ctx) return;
 
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
     let pts: Point[] = [];
     let mx = -100;
     let my = -100;
     let hx = -100;
     let hy = -100;
     let animId = 0;
+    let lastTime = 0;
     let isRunning = false;
     let isInitialized = false;
     let idleCounter = 0;
 
     const fit = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      cv.width = Math.floor(w * dpr);
-      cv.height = Math.floor(h * dpr);
-      cv.style.width = `${w}px`;
-      cv.style.height = `${h}px`;
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      cv.width = Math.floor(vw * dpr);
+      cv.height = Math.floor(vh * dpr);
+      cv.style.width = `${vw}px`;
+      cv.style.height = `${vh}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
@@ -64,6 +67,7 @@ export function SilkyRibbon({
       if (!isRunning) {
         isRunning = true;
         idleCounter = 0;
+        lastTime = 0;
         animId = requestAnimationFrame(loop);
       }
     };
@@ -73,7 +77,7 @@ export function SilkyRibbon({
         cancelAnimationFrame(animId);
         isRunning = false;
       }
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.clearRect(0, 0, vw, vh);
     };
 
     const move = (e: PointerEvent) => {
@@ -120,14 +124,18 @@ export function SilkyRibbon({
       return `rgba(${color}, ${effectiveAlpha})`;
     };
 
-    const loop = () => {
-      // Lerp head towards target mouse position
-      hx += (mx - hx) * smooth;
-      hy += (my - hy) * smooth;
+    const loop = (now: number) => {
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      const factor = 1 - Math.pow(1 - smooth, dt * 60);
+
+      // Frame-rate independent lerp head towards target mouse position
+      hx += (mx - hx) * factor;
+      hy += (my - hy) * factor;
       pts.push({ x: hx, y: hy });
       if (pts.length > length) pts.shift();
 
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.clearRect(0, 0, vw, vh);
 
       if (pts.length >= 4) {
         const left: [number, number][] = [];

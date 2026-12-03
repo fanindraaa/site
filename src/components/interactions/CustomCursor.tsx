@@ -223,6 +223,7 @@ export const CustomCursor: React.FC = () => {
   const currentRef = useRef({ x: -200, y: -200 });
   const hasPositionedRef = useRef(false);
   const visibleRef = useRef(false);
+  const lastTargetRef = useRef<HTMLElement | null>(null);
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -312,7 +313,11 @@ export const CustomCursor: React.FC = () => {
         hasPositionedRef.current = true;
       }
 
-      inspectTarget(e.target as HTMLElement | null);
+      const target = e.target as HTMLElement | null;
+      if (target !== lastTargetRef.current) {
+        lastTargetRef.current = target;
+        inspectTarget(target);
+      }
 
       if (visibleRef.current) {
         startRaf();
@@ -322,12 +327,16 @@ export const CustomCursor: React.FC = () => {
     const onScroll = () => {
       if (!visibleRef.current) return;
       const el = document.elementFromPoint(pointerRef.current.x, pointerRef.current.y) as HTMLElement | null;
-      inspectTarget(el);
+      if (el !== lastTargetRef.current) {
+        lastTargetRef.current = el;
+        inspectTarget(el);
+      }
     };
 
     const onMouseLeave = () => {
       visibleRef.current = false;
       hasPositionedRef.current = false;
+      lastTargetRef.current = null;
       setCursorState((prev) => (prev.visible ? { ...prev, visible: false } : prev));
     };
 
