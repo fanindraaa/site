@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import { CustomCursor } from '../components/interactions/CustomCursor';
 import GradualBlur from '../components/interactions/GradualBlur';
 import Noise from '../components/interactions/Noise';
@@ -93,9 +95,9 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
       client:idle
       fixed={true}
       zIndex={99990}
-      opacity={0.018}
+      opacity={0.025}
       size={1}
-      fps={6}
+      fps={12}
       blendMode="normal"
       contrast={0.5}
       colored={false}
@@ -159,5 +161,8 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
       document.addEventListener('astro:page-load', initSmoothScroll);
       document.addEventListener('astro:before-swap', destroySmoothScroll);
     </script>
+
+    <Analytics />
+    <SpeedInsights />
   </body>
 </html>
