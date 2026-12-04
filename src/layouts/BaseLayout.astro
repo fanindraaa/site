@@ -19,7 +19,9 @@ interface Props {
   isDetailPage?: boolean;
   backHref?: string;
   fullBleed?: boolean;
+  hideNavbar?: boolean;
   hideFooter?: boolean;
+  noIndex?: boolean;
 }
 
 const {
@@ -32,7 +34,9 @@ const {
   isDetailPage = false,
   backHref = '/',
   fullBleed = false,
+  hideNavbar = false,
   hideFooter = false,
+  noIndex = false,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://fanindra.me');
@@ -49,7 +53,7 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Fanindra Maharana" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Light & Dark Mode Favicons -->
@@ -123,7 +127,7 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
     />
 
     <!-- Sticky Centered Top Navbar -->
-    <Navbar currentPath={currentPath} />
+    {!hideNavbar && <Navbar currentPath={currentPath} />}
 
     <!-- Main Content Column + Footer -->
     <div id="page-content" class="flex-1 min-w-0 flex flex-col justify-between overflow-visible">

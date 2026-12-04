@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 · Page Not Found | Fanindra Maharana"
+  description="This page could not be found or may have been removed."
+  currentPath="/404"
+  fullBleed={true}
+  hideNavbar={true}
+  hideFooter={true}
+  noIndex={true}
+>
+  <section
+    class="flex-1 w-full px-4 sm:px-8 flex flex-col items-center justify-center text-center"
+    aria-labelledby="heading-404"
+  >
+    <div class="max-w-md space-y-6">
+      <div class="space-y-2.5">
+        <span class="block text-sm font-semibold text-[var(--text-tertiary)]">
+          404
+        </span>
+        <h1
+          id="heading-404"
+          class="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]"
+        >
+          Oops! Page not found
+        </h1>
+        <p class="text-sm sm:text-base max-w-sm text-[var(--text-secondary)] font-medium text-balance">
+          This page could not be found or might have been removed
+        </p>
+      </div>
+
+      <div>
+        <a
+          href="/"
+          class="y2k-pill-accent px-5 py-2.5 text-sm min-h-[42px]"
+        >
+          <span class="relative z-10">Go to Home</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
