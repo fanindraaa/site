@@ -7,11 +7,87 @@ button:active {
   transform: scale(0.97);
 }
 
+.hero-avatar-badge {
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-avatar-badge:hover {
+    transform: scale(1.1) rotate(-4deg);
+    box-shadow: 0 6px 14px -4px rgba(17, 17, 20, 0.16);
+  }
+}
+
+/*
+ * Home entrance.
+ *
+ * Every line of the hero rises from the same baseline: one direction, one curve,
+ * with the gaps tightening as the sentence builds (100ms -> 80ms -> 70ms).
+ * The fade is shorter than the rise, so type becomes legible early and then
+ * settles, instead of drifting around as a ghost.
+ *
+ * The `home-enter` class is set on <html> by an inline head script only when the
+ * entrance should run (first visit in a tab, or a hard reload). Without it the
+ * page renders in its resting state, so returning to the page is instant.
+ */
+@keyframes heroLineRise {
+  from {
+    transform: translate3d(0, var(--hero-rise, 14px), 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroLineFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes homeFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-reveal-block {
+  display: block;
+}
+
+.home-enter .hero-reveal-block {
+  animation-name: heroLineRise, heroLineFade;
+  animation-duration: var(--reveal-duration, 800ms), var(--reveal-fade-duration, 480ms);
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.home-enter .home-fade-in {
+  animation: homeFadeIn var(--fade-duration, 750ms) var(--ease-out) 1 both;
+  animation-delay: var(--fade-delay, 1180ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Keep a short, still fade rather than the full rise. */
+  .home-enter .hero-reveal-block,
+  .home-enter .home-fade-in {
+    animation-name: homeFadeIn !important;
+    animation-duration: 280ms !important;
+    animation-delay: 0ms !important;
   }
 }

@@ -4,14 +4,9 @@
   --bg-surface: #FFFFFF;
   --bg-subtle: #FAFAFC;
   --bg-deep: #EEEEF2;
-  --bg-container: #F2F2F5;
   --bg-card: #FFFFFF;
   --bg-card-inner: #F3F3F7;
-  --bg-card-hover: #FAFAFC;
-  --bg-muted: #F3F3F6;
-  --bg-raised: #FFFFFF;
   --bg-dark: #111114;
-  --bg-footer: #111114;
 
   --border-default: rgba(17, 17, 20, 0.10);
   --border-subtle: rgba(17, 17, 20, 0.06);
@@ -21,7 +16,6 @@
   --text-default: #222226;
   --text-secondary: #5C5C64;
   --text-tertiary: #6E6E78;
-  --text-muted: #8E8E98;
   --text-inverse: #FFFFFF;
 
   --accent: #245BFF;
@@ -36,4 +30,5 @@
 
   /* Animation */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }

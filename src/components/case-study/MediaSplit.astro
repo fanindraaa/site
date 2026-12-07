@@ -1,15 +1,17 @@
 ---
 import { resolveAspect, resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
 
+type MediaSplitSize = 'full' | 'medium';
+
 interface Props {
   src: string;
   alt: string;
   caption?: string;
-  label?: string;
   title?: string;
   description: string;
   imagePosition?: 'left' | 'right';
   aspect?: string;
+  size?: MediaSplitSize;
   maxWidth?: MaxWidthProp;
 }
 
@@ -17,30 +19,36 @@ const {
   src,
   alt,
   caption,
-  label,
   title,
   description,
   imagePosition = 'left',
   aspect,
-  maxWidth = false,
+  size = 'full',
+  maxWidth,
 } = Astro.props;
 
-const { className: maxWidthClass, style: maxWidthStyle } = resolveMaxWidth(maxWidth);
+const { className: maxWidthClass, style: maxWidthStyle } = resolveMaxWidth(
+  maxWidth !== undefined ? maxWidth : size
+);
 const resolvedAspect = resolveAspect(aspect);
-const imgStyle = [maxWidthStyle, resolvedAspect.style].filter(Boolean).join('; ') || undefined;
 ---
 
-<div class="media-wide my-10 sm:my-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
-  <figure class={`m-0 md:col-span-7 ${imagePosition === 'right' ? 'md:order-2' : ''}`}>
+<div
+  class:list={[
+    'media-wide w-full my-10 sm:my-14 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center',
+    maxWidthClass,
+  ]}
+  style={maxWidthStyle}
+>
+  <figure class:list={['m-0 md:col-span-7', imagePosition === 'right' && 'md:order-2']}>
     <img
       src={src}
       alt={alt}
       class:list={[
         'w-full block',
         resolvedAspect.hasAspect ? `${resolvedAspect.className} object-cover` : 'h-auto',
-        maxWidthClass,
       ]}
-      style={imgStyle}
+      style={resolvedAspect.style}
       loading="lazy"
       decoding="async"
     />
@@ -52,12 +60,7 @@ const imgStyle = [maxWidthStyle, resolvedAspect.style].filter(Boolean).join('; '
     )}
   </figure>
 
-  <div class={`md:col-span-5 space-y-3 ${imagePosition === 'right' ? 'md:order-1' : ''}`}>
-    {label && (
-      <span class="block text-sm font-semibold uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
-        {label}
-      </span>
-    )}
+  <div class:list={['md:col-span-5 space-y-3', imagePosition === 'right' && 'md:order-1']}>
     {title && (
       <h3 class="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[var(--text-emphasis)] !mt-0 !mb-1">
         {title}

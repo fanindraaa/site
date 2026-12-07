@@ -186,3 +186,16 @@
   margin: 1.75rem 0;
   box-shadow: var(--shadow-none);
 }
+
+.editorial-prose img {
+  cursor: zoom-in;
+}
+
+.editorial-prose a img {
+  cursor: pointer;
+}
+
+.editorial-prose img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

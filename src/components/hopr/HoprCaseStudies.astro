@@ -38,24 +38,28 @@ const { featured, others } = partitionProjectsByFeatured(projects);
     More from Hopr
   </h3>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 overflow-visible">
+  <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 sm:gap-8 overflow-visible">
     {others.map((project) => (
-      <ProjectCard
-        variant="minimal"
-        title={project.title}
-        date={project.timeline || project.year}
-        href={project.href}
-        coverImage={project.coverImage}
-        coverAlt={project.coverAlt}
-      />
+      <div class="break-inside-avoid mb-6 sm:mb-8">
+        <ProjectCard
+          variant="minimal"
+          title={project.subtitle || project.title}
+          date={project.timeline || project.year}
+          href={project.href}
+          coverImage={project.coverImage}
+          coverAlt={project.coverAlt}
+        />
+      </div>
     ))}
-    <ExplorationLinkCard
-      title="See more of my Hopr explorations here →"
-      badge="Explorations"
-      href="/projects/hopr/explorations/"
-      coverImage="/images/hopr_exp.webp"
-      coverAlt="Hopr Explorations"
-      cursorText="View explorations"
-    />
+    <div class="break-inside-avoid mb-6 sm:mb-8">
+      <ExplorationLinkCard
+        title="See more of my Hopr explorations here →"
+        badge="Explorations"
+        href="/projects/hopr/explorations/"
+        coverImage="/images/hopr_exp.webp"
+        coverAlt="Hopr Explorations"
+        cursorText="View explorations"
+      />
+    </div>
   </div>
 </div>

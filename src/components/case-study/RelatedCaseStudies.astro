@@ -24,16 +24,18 @@ const filtered = list.filter((item) => {
     </h3>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+  <div class="columns-1 sm:columns-2 gap-6 sm:gap-8">
     {filtered.slice(0, 2).map((item) => (
-      <ProjectCard
-        variant="minimal"
-        title={item.title}
-        date={item.timeline || item.year}
-        href={item.href}
-        coverImage={item.coverImage}
-        coverAlt={item.coverAlt}
-      />
+      <div class="break-inside-avoid mb-6 sm:mb-8">
+        <ProjectCard
+          variant="minimal"
+          title={isHopr ? item.subtitle || item.title : item.title}
+          date={item.timeline || item.year}
+          href={item.href}
+          coverImage={item.coverImage}
+          coverAlt={item.coverAlt}
+        />
+      </div>
     ))}
   </div>
 </section>

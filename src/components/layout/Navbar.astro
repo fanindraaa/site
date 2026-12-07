@@ -4,6 +4,7 @@ interface Props {
 }
 
 const { currentPath = '/' } = Astro.props;
+const isHome = currentPath === '/';
 
 const isWorkActive =
   currentPath === '/' ||
@@ -20,7 +21,8 @@ const navItems = [
 
 <header
   id="top-navbar"
-  class="sticky top-0 z-40 w-full bg-[var(--bg-page)]/80 backdrop-blur-md border-b border-[var(--border-subtle)]"
+  class={`sticky top-0 z-40 w-full bg-[var(--bg-page)]/80 backdrop-blur-md border-b border-[var(--border-subtle)] ${isHome ? 'home-fade-in' : ''}`}
+  style={isHome ? '--fade-delay: 1080ms; --fade-duration: 600ms;' : undefined}
 >
   <div
     class="w-full px-4 sm:px-8 md:px-12 lg:px-[100px] py-3 sm:py-3.5 flex flex-wrap items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4"

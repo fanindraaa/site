@@ -56,6 +56,47 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
     <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonicalUrl} />
 
+    {currentPath === '/' && (
+      <script is:inline>
+        // The home entrance plays once per tab session, and again on any reload.
+        (() => {
+          const KEY = 'fanindra:home-entrance';
+          const html = document.documentElement;
+          let shouldPlay = true;
+
+          try {
+            const navigation = performance.getEntriesByType('navigation')[0];
+            const navigationType = navigation ? navigation.type : 'navigate';
+            const hasPlayed = sessionStorage.getItem(KEY) === '1';
+
+            // Back/forward restores should never replay. A reload always does.
+            shouldPlay =
+              navigationType !== 'back_forward' &&
+              (navigationType === 'reload' || !hasPlayed);
+
+            if (shouldPlay) sessionStorage.setItem(KEY, '1');
+          } catch {
+            // Storage unavailable: fall back to one entrance for this document.
+            shouldPlay = true;
+          }
+
+          if (!shouldPlay) return;
+
+          html.classList.add('home-enter');
+
+          // A bfcache restore keeps the old document alive; drop the gate so the
+          // animation can never restart on Back/Forward.
+          window.addEventListener('pageshow', (event) => {
+            if (event.persisted) html.classList.remove('home-enter');
+          });
+
+          window.setTimeout(() => {
+            html.classList.remove('home-enter');
+          }, 3200);
+        })();
+      </script>
+    )}
+
     <!-- Light & Dark Mode Favicons -->
     <link rel="icon" type="image/svg+xml" href="/light.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/dark.svg" media="(prefers-color-scheme: dark)" />
@@ -155,7 +196,11 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
         </div>
       </main>
 
-      {!hideFooter && <Footer />}
+      {!hideFooter && (
+        <Footer
+          className={currentPath === '/' ? 'home-fade-in' : ''}
+        />
+      )}
     </div>
 
     <script>

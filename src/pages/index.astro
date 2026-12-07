@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/cards/ProjectCard.astro';
 import ExplorationLinkCard from '../components/cards/ExplorationLinkCard.astro';
 import HoprCaseStudies from '../components/hopr/HoprCaseStudies.astro';
+import { HeroText } from '../components/hero/HeroText';
 import { getAllProjects } from '../utils/projects';
 
 const allProjects = getAllProjects();
@@ -17,13 +18,11 @@ const archiveProjects = allProjects.filter(
 
 <BaseLayout title="Fanindra Maharana" currentPath="/">
   <div class="space-y-12 sm:space-y-16">
-    <section class="max-w-2xl py-16 space-y-5" aria-label="Introduction">
-      <h1 class="text-[clamp(1.45rem,2.4vw,1.9rem)] text-[var(--text-emphasis)] leading-snug tracking-[-0.02em]">
-        Product Designer obsessed with building consumer products in fast-paced environments
-      </h1>
+    <section class="w-full max-w-5xl mx-auto min-h-[40vh] flex flex-col items-center justify-center overflow-visible" aria-label="Introduction">
+      <HeroText client:load />
     </section>
 
-    <section class="space-y-7 sm:space-y-8" aria-labelledby="heading-hopr">
+    <section class="space-y-7 sm:space-y-8 home-fade-in" style="--fade-delay: 1140ms; --fade-duration: 800ms;" aria-labelledby="heading-hopr">
       <div class="flex flex-col gap-2">
         <h2
           id="heading-hopr"
@@ -33,10 +32,10 @@ const archiveProjects = allProjects.filter(
         </h2>
       </div>
 
-      <HoprCaseStudies projects={hoprProjects} prefixTitle={true} />
+      <HoprCaseStudies projects={hoprProjects} />
     </section>
 
-    <section class="space-y-7 sm:space-y-8 pt-8 sm:pt-10 border-t border-[var(--border-subtle)]" aria-labelledby="heading-archive">
+    <section class="space-y-7 sm:space-y-8 pt-8 sm:pt-10 border-t border-[var(--border-subtle)] home-fade-in" style="--fade-delay: 1220ms; --fade-duration: 800ms;" aria-labelledby="heading-archive">
       <div class="flex flex-col gap-2">
         <h2
           id="heading-archive"
@@ -46,25 +45,29 @@ const archiveProjects = allProjects.filter(
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 overflow-visible">
+      <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 sm:gap-8 overflow-visible">
         {archiveProjects.map((project) => (
-          <ProjectCard
-            variant="minimal"
-            title={project.title}
-            date={project.timeline || project.year}
-            href={project.href}
-            coverImage={project.coverImage}
-            coverAlt={project.coverAlt}
-          />
+          <div class="break-inside-avoid mb-6 sm:mb-8">
+            <ProjectCard
+              variant="minimal"
+              title={project.title}
+              date={project.timeline || project.year}
+              href={project.href}
+              coverImage={project.coverImage}
+              coverAlt={project.coverAlt}
+            />
+          </div>
         ))}
-        <ExplorationLinkCard
-          title="See more of my work, explorations here →"
-          badge="Playground"
-          href="/play"
-          coverImage="/images/play.webp"
-          coverAlt="Playground"
-          cursorText="Visit playground"
-        />
+        <div class="break-inside-avoid mb-6 sm:mb-8">
+          <ExplorationLinkCard
+            title="See more of my work, explorations here →"
+            badge="Playground"
+            href="/play"
+            coverImage="/images/play/play.webp"
+            coverAlt="Playground"
+            cursorText="Visit playground"
+          />
+        </div>
       </div>
     </section>
   </div>

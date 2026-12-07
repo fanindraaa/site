@@ -46,17 +46,17 @@ const loadingMode = eager ? 'eager' : 'lazy';
     data-cursor-text="Read case study"
     class={`group block w-full border-t border-[var(--border-default)] pt-8 sm:pt-10 pb-8 sm:pb-10 cursor-pointer overflow-visible ${className}`}
   >
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-12 items-stretch">
       <div class="lg:col-span-5 flex flex-col justify-between gap-8 min-w-0">
         <div class="space-y-4">
-          <h3 class="text-2xl sm:text-[30px] font-semibold tracking-[-0.01em] text-[var(--text-emphasis)] leading-[1.15] group-hover:text-[var(--accent-text)] transition-colors">
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] font-medium leading-relaxed max-w-md">
             {title}
-          </h3>
+          </p>
 
           {description && (
-            <p class="text-sm sm:text-base text-[var(--text-secondary)] font-medium leading-relaxed max-w-md">
+            <h3 class="text-2xl text-balance sm:text-[30px] font-semibold tracking-[-0.01em] text-[var(--text-emphasis)] leading-[1.15] group-hover:text-[var(--accent-text)] transition-colors">
               {description}
-            </p>
+            </h3>
           )}
 
           <div class="pt-1">

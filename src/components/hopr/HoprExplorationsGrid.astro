@@ -1,6 +1,6 @@
 ---
 import type { HoprExplorationSection } from '../../types/hopr';
-import { resolveAspect } from '../../utils/media';
+import { isVideoSource, resolveAspect } from '../../utils/media';
 
 interface Props {
   sections: HoprExplorationSection[];
@@ -50,6 +50,7 @@ const visibleSections = sections.filter((section) => section.images && section.i
               {section.images.map((item, itemIdx) => {
                 const resolvedAspect = resolveAspect(item.aspectRatio);
                 const loadingMode = sectionIdx === 0 && itemIdx === 0 ? 'eager' : 'lazy';
+                const isVideo = isVideoSource(item.src);
 
                 return (
                   <figure
@@ -60,25 +61,39 @@ const visibleSections = sections.filter((section) => section.images && section.i
                   >
                     <div
                       class={`self-end w-full overflow-hidden bg-[var(--bg-card-inner)] ${
-                        item.src
-                          ? resolvedAspect.className
-                          : resolvedAspect.hasAspect
-                            ? resolvedAspect.className
-                            : 'aspect-[16/10]'
+                        resolvedAspect.className || (item.src ? '' : 'aspect-[16/10]')
                       }`}
                       style={resolvedAspect.style}
                     >
                       {item.src ? (
-                        <img
-                          src={item.src}
-                          alt={item.alt}
-                          draggable="false"
-                          class={`w-full ${
-                            resolvedAspect.hasAspect ? 'h-full object-cover' : 'h-auto'
-                          } block transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]`}
-                          loading={loadingMode}
-                          decoding="async"
-                        />
+                        isVideo ? (
+                          <video
+                            src={item.src}
+                            role="img"
+                            aria-label={item.alt}
+                            draggable="false"
+                            class={`w-full ${
+                              resolvedAspect.hasAspect ? 'h-full object-cover' : 'h-auto'
+                            } block transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]`}
+                            autoplay
+                            loop
+                            muted
+                            playsinline
+                            preload="metadata"
+                            data-exploration-video="true"
+                          />
+                        ) : (
+                          <img
+                            src={item.src}
+                            alt={item.alt}
+                            draggable="false"
+                            class={`w-full ${
+                              resolvedAspect.hasAspect ? 'h-full object-cover' : 'h-auto'
+                            } block transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]`}
+                            loading={loadingMode}
+                            decoding="async"
+                          />
+                        )
                       ) : (
                         <div class="w-full h-full bg-[var(--bg-card-inner)]" aria-label={item.alt} />
                       )}
@@ -132,6 +147,36 @@ const visibleSections = sections.filter((section) => section.images && section.i
         ro.observe(gallery);
       } else {
         window.addEventListener('resize', updateFades, { passive: true });
+      }
+
+      // Only play videos that are visible in the carousel.
+      const videos = gallery.querySelectorAll<HTMLVideoElement>('video[data-exploration-video]');
+      if (videos.length) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reduceMotion) {
+          videos.forEach((video) => {
+            video.autoplay = false;
+            video.pause();
+          });
+        } else if (typeof IntersectionObserver !== 'undefined') {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const video = entry.target as HTMLVideoElement;
+                if (entry.isIntersecting) {
+                  const playback = video.play();
+                  if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+                } else {
+                  video.pause();
+                }
+              });
+            },
+            { root: gallery, threshold: 0.25 }
+          );
+
+          videos.forEach((video) => observer.observe(video));
+        }
       }
 
       // Drag-to-scroll support for mouse users on desktop

@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type RefObject } from 'react';
 
 export type GradualBlurPosition = 'top' | 'bottom' | 'left' | 'right';

@@ -1,13 +1,53 @@
-export type MaxWidthProp = string | number | boolean | undefined;
+export type MaxWidthPreset = 'full' | 'medium' | 'small';
+export type MaxWidthProp = MaxWidthPreset | string | number | boolean | undefined;
+
+/** Video formats rendered with a `<video>` element in galleries/cards. */
+export const VIDEO_EXTENSIONS = ['mp4', 'webm'] as const;
+
+/** Still-image formats rendered with an `<img>` element in galleries/cards. */
+export const IMAGE_EXTENSIONS = ['png', 'jpeg', 'jpg', 'webp', 'gif', 'avif'] as const;
+
+const extensionOf = (src: string) => {
+  const clean = src.split(/[?#]/, 1)[0];
+  const dot = clean.lastIndexOf('.');
+  return dot >= 0 ? clean.slice(dot + 1).toLowerCase() : '';
+};
+
+/** Detects whether a media source should be rendered as a video. */
+export function isVideoSource(src?: string | null): boolean {
+  if (!src) return false;
+  if (/^data:video\//i.test(src)) return true;
+  return (VIDEO_EXTENSIONS as readonly string[]).includes(extensionOf(src));
+}
+
+/** Detects whether a media source is one of the supported still-image formats. */
+export function isImageSource(src?: string | null): boolean {
+  if (!src) return false;
+  if (/^data:image\//i.test(src)) return true;
+  return (IMAGE_EXTENSIONS as readonly string[]).includes(extensionOf(src));
+}
 
 export interface ResolvedMaxWidth {
   className: string;
   style?: string;
+  /** Raw CSS max-width value when the input resolves to an inline constraint. */
+  maxWidth?: string;
 }
 
+const MAX_WIDTH_PRESETS: Record<string, MaxWidthProp> = {
+  full: false,
+  'full-width': false,
+  'full width': false,
+  medium: 'max-w-4xl',
+  md: 'max-w-4xl',
+  small: 'max-w-2xl',
+  sm: 'max-w-2xl',
+};
+
 /**
- * Resolves an optional `maxWidth` prop into Tailwind utility classes and/or an inline CSS `max-width`.
- * Disabled (`{ className: '' }`) when omitted, `false`, empty, or `'none'`.
+ * Resolves an optional `maxWidth` prop (named preset, Tailwind `max-w-*` class, number, or CSS length)
+ * into Tailwind utility classes and/or an inline CSS `max-width`.
+ * Disabled (`{ className: '' }`) when omitted, `false`, empty, `'none'`, or `'full'`.
  */
 export function resolveMaxWidth(maxWidth?: MaxWidthProp): ResolvedMaxWidth {
   if (maxWidth === undefined || maxWidth === false || maxWidth === null) {
@@ -19,10 +59,17 @@ export function resolveMaxWidth(maxWidth?: MaxWidthProp): ResolvedMaxWidth {
   }
 
   if (typeof maxWidth === 'number') {
+    const value = `${maxWidth}px`;
     return {
       className: 'mx-auto',
-      style: `max-width: ${maxWidth}px`,
+      style: `max-width: ${value}`,
+      maxWidth: value,
     };
+  }
+
+  const normalizedKey = maxWidth.trim().toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(MAX_WIDTH_PRESETS, normalizedKey)) {
+    return resolveMaxWidth(MAX_WIDTH_PRESETS[normalizedKey]);
   }
 
   const trimmed = maxWidth.trim();
@@ -38,6 +85,7 @@ export function resolveMaxWidth(maxWidth?: MaxWidthProp): ResolvedMaxWidth {
   return {
     className: 'mx-auto',
     style: `max-width: ${normalized}`,
+    maxWidth: normalized,
   };
 }
 

@@ -1,6 +1,7 @@
 import type { CursorIconName } from '../components/interactions/CustomCursor';
 
 export interface HoprExplorationImage {
+  /** Path to an image (png/jpeg/jpg/webp/gif/avif) or video (mp4/webm). */
   src?: string;
   alt: string;
   caption?: string;

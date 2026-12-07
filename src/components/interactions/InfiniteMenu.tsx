@@ -1,6 +1,5 @@
-'use client';
-
 import React, { useEffect, useRef, useState } from 'react';
+import { isVideoSource } from '../../utils/media';
 
 export interface InfiniteMenuItem {
   image: string;
@@ -390,6 +389,76 @@ const InfiniteMenu = ({
     let visible = true;
     let alive = true;
 
+    const atlasCtx = atlas.canvas.getContext('2d');
+
+    // Video sources are decoded offscreen and their current frame is painted
+    // into the atlas, so tiles can show mp4/webm as well as still images.
+    const videoLayer = document.createElement('div');
+    videoLayer.setAttribute('aria-hidden', 'true');
+    videoLayer.style.cssText =
+      'position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;';
+    root.appendChild(videoLayer);
+    let videos: { el: HTMLVideoElement; index: number }[] = [];
+    const videoClock = { last: 0 };
+
+    const playVideos = () => {
+      videos.forEach(({ el }) => {
+        const playback = el.play();
+        if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+      });
+    };
+
+    const clearVideos = () => {
+      videos.forEach(({ el }) => {
+        el.pause();
+        el.removeAttribute('src');
+        el.load();
+        el.remove();
+      });
+      videos = [];
+    };
+
+    const paintFrame = (
+      source: CanvasImageSource,
+      index: number,
+      width: number,
+      height: number,
+      request: number
+    ) => {
+      if (!alive || request !== atlas.request || !atlasCtx || !width || !height) return false;
+      const size = atlas.cell;
+      const aspect = width / height;
+      const nextX = aspect >= 1 ? 1 : aspect;
+      const nextY = aspect >= 1 ? 1 / aspect : 1;
+      const [prevX, prevY] = state.aspects[index] ?? [1, 1];
+      if (Math.abs(prevX - nextX) > 0.001 || Math.abs(prevY - nextY) > 0.001) {
+        state.aspects[index] = [nextX, nextY];
+        atlas.aspectsDirty = true;
+      }
+      const x = (index % atlas.cells) * size;
+      const y = Math.floor(index / atlas.cells) * size;
+      atlasCtx.save();
+      atlasCtx.beginPath();
+      atlasCtx.rect(x, y, size, size);
+      atlasCtx.clip();
+      atlasCtx.drawImage(source, x, y, size, size);
+      atlasCtx.restore();
+      atlas.dirty = true;
+      return true;
+    };
+
+    const drawVideos = (now: number) => {
+      if (!videos.length) return;
+      if (now - videoClock.last < 1000 / 30) return;
+      videoClock.last = now;
+      const request = atlas.request;
+      videos.forEach(({ el, index }) => {
+        if (el.readyState >= 2 && !el.paused && el.videoWidth && el.videoHeight) {
+          paintFrame(el, index, el.videoWidth, el.videoHeight, request);
+        }
+      });
+    };
+
     const uploadAspects = () => {
       atlas.aspectsDirty = false;
       if (!state.tiles.length) return;
@@ -454,13 +523,13 @@ const InfiniteMenu = ({
 
     const loadItems = (list: InfiniteMenuItem[]) => {
       const request = ++atlas.request;
+      clearVideos();
       const total = Math.max(1, list.length);
       atlas.cells = Math.ceil(Math.sqrt(total));
       atlas.cell = clamp(Math.floor(4096 / atlas.cells), 64, 512);
       atlas.canvas.width = atlas.cells * atlas.cell;
       atlas.canvas.height = atlas.cells * atlas.cell;
-      const ctx = atlas.canvas.getContext('2d');
-      ctx?.clearRect(0, 0, atlas.canvas.width, atlas.canvas.height);
+      atlasCtx?.clearRect(0, 0, atlas.canvas.width, atlas.canvas.height);
       uploadAtlas();
       state.aspects = list.map(() => [1, 1]);
       state.count = 0;
@@ -468,40 +537,77 @@ const InfiniteMenu = ({
       let pending = list.length;
       if (!pending) state.started = true;
       list.forEach((item, index) => {
-        const image = new Image();
-        image.crossOrigin = 'anonymous';
-        image.decoding = 'async';
+        const src = item?.image ?? '';
+        let settled = false;
         const done = () => {
+          if (settled) return;
+          settled = true;
           pending -= 1;
           if (pending <= 0) state.started = true;
           wake();
         };
+
+        if (isVideoSource(src)) {
+          const video = document.createElement('video');
+          video.crossOrigin = 'anonymous';
+          video.muted = true;
+          video.defaultMuted = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.preload = 'auto';
+          video.autoplay = true;
+          video.setAttribute('playsinline', '');
+          video.setAttribute('muted', '');
+          video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+
+          const paint = () => {
+            if (!alive || request !== atlas.request) return;
+            paintFrame(video, index, video.videoWidth, video.videoHeight, request);
+            wake();
+          };
+
+          const isCurrent = () => alive && request === atlas.request;
+          video.addEventListener('loadedmetadata', () => {
+            if (!isCurrent()) return;
+            paint();
+            done();
+          });
+          video.addEventListener('loadeddata', paint);
+          video.addEventListener('seeked', paint);
+          video.addEventListener('playing', paint);
+          video.addEventListener('canplay', () => {
+            if (!isCurrent()) return;
+            paint();
+            playVideos();
+          });
+          video.addEventListener('error', () => {
+            if (!isCurrent()) return;
+            done();
+          });
+          video.src = src;
+          videoLayer.appendChild(video);
+          videos.push({ el: video, index });
+          const playback = video.play();
+          if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+          return;
+        }
+
+        const image = new Image();
+        image.crossOrigin = 'anonymous';
+        image.decoding = 'async';
         image.onload = () => {
-          if (!alive || request !== atlas.request || !ctx) return;
+          if (!alive || request !== atlas.request) return;
           const size = atlas.cell;
           const nw = image.naturalWidth || image.width || size;
           const nh = image.naturalHeight || image.height || size;
-          const aspect = nw / nh;
-          const sx = aspect >= 1 ? 1 : aspect;
-          const sy = aspect >= 1 ? 1 / aspect : 1;
-          state.aspects[index] = [sx, sy];
-          atlas.aspectsDirty = true;
-          const x = (index % atlas.cells) * size;
-          const y = Math.floor(index / atlas.cells) * size;
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(x, y, size, size);
-          ctx.clip();
-          ctx.drawImage(image, x, y, size, size);
-          ctx.restore();
-          atlas.dirty = true;
+          paintFrame(image, index, nw, nh, request);
           done();
         };
         image.onerror = () => {
           if (!alive || request !== atlas.request) return;
           done();
         };
-        image.src = item?.image ?? '';
+        image.src = src;
       });
     };
 
@@ -640,6 +746,8 @@ const InfiniteMenu = ({
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       layout();
+      const videosPlaying = videos.some(({ el }) => !el.paused && el.readyState >= 2);
+      if (videosPlaying) drawVideos(now);
       if (atlas.dirty) uploadAtlas();
       if (atlas.aspectsDirty) uploadAspects();
       if (state.started) state.reveal = Math.min(1, state.reveal + dt / (reduce ? 0.01 : 0.7));
@@ -716,6 +824,7 @@ const InfiniteMenu = ({
 
       const busy =
         moving ||
+        videosPlaying ||
         Math.abs(target - state.camera) > 0.001 ||
         Math.abs(shiftTarget - state.shift) > 0.0005 ||
         Math.abs((moving ? 0 : 1) - state.settle) > 0.002 ||
@@ -801,6 +910,7 @@ const InfiniteMenu = ({
 
     const onPointerDown = (event: PointerEvent) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
+      playVideos();
       canvas.setPointerCapture?.(event.pointerId);
       drag.active = true;
       drag.id = event.pointerId;
@@ -909,6 +1019,8 @@ const InfiniteMenu = ({
       cancelAnimationFrame(raf);
       clearTimeout(timer);
       engineRef.current = null;
+      clearVideos();
+      videoLayer.remove();
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
@@ -1001,7 +1113,7 @@ const InfiniteMenu = ({
                   className={ACTION}
                   href={current.link}
                   target={current.link.startsWith('http') ? '_blank' : undefined}
-                  rel={current.link.startsWith('http') ? 'noreferrer' : undefined}
+                  rel={current.link.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={current.title ? `Open ${current.title}` : 'Open'}
                   onClick={handleAction}
                 >

@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import InfiniteMenu, { type InfiniteMenuItem } from './InfiniteMenu';
 import { funItems } from '../../data/funItems';
 
@@ -14,7 +15,143 @@ const ExternalArrowIcon = () => (
   </svg>
 );
 
+const RightArrowIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M5 12h14M13 6l6 6-6 6"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const CloseIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M6 6l12 12M18 6L6 18"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+interface PlayLightboxProps {
+  item: InfiniteMenuItem;
+  onClose: () => void;
+}
+
+const PlayLightbox: React.FC<PlayLightboxProps> = ({ item, onClose }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const previousHtmlOverflow = html.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      html.style.overflow = previousHtmlOverflow;
+      body.style.overflow = previousBodyOverflow;
+    };
+  }, [onClose]);
+
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
+    <div
+      className="lightbox-backdrop fixed inset-0 z-[100000] flex items-center justify-center bg-[rgba(10,10,12,0.82)] p-4 backdrop-blur-md sm:p-8"
+      data-lenis-prevent
+      onPointerDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={item.title || 'Play preview'}
+        className="pointer-events-none relative flex h-full w-full items-center justify-center"
+      >
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          aria-label="Close preview"
+          className="pointer-events-auto absolute right-0 top-0 z-10 inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-white/20 bg-white/10 text-white backdrop-blur-md transition-[background-color,transform] duration-200 ease-[var(--ease-out)] hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <CloseIcon />
+        </button>
+
+        <div className="lightbox-panel pointer-events-auto flex max-h-full w-full max-w-5xl flex-col items-center gap-4 sm:gap-5">
+          <img
+            src={item.image}
+            alt={item.title || ''}
+            draggable="false"
+            className="max-h-[72vh] w-auto max-w-full object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
+          />
+
+          {(item.title || item.description) && (
+            <div className="max-w-2xl text-center text-white">
+              {item.title && (
+                <h2 className="m-0 text-base font-semibold leading-snug tracking-[-0.02em] text-balance text-white sm:text-lg">
+                  {item.title}
+                </h2>
+              )}
+              {item.description && (
+                <p className="mt-1 text-sm font-medium text-white/65">{item.description}</p>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+};
+
 export const PlaygroundSphere: React.FC = () => {
+  const [lightboxItem, setLightboxItem] = useState<InfiniteMenuItem | null>(null);
+  const closeLightbox = useCallback(() => setLightboxItem(null), []);
+
   const items: InfiniteMenuItem[] = useMemo(
     () =>
       funItems
@@ -44,13 +181,16 @@ export const PlaygroundSphere: React.FC = () => {
           pullBack={1}
           stretch={0.6}
           inertia={0.6}
-          autoplay={3}
+          autoplay={lightboxItem ? 0 : 3}
           grayscale={true}
           dim={0.5}
           intro={true}
           showInfo={true}
           theme="light"
           accentColor="#120f17"
+          onItemClick={(item) => {
+            if (!item.link) setLightboxItem(item);
+          }}
           renderInfo={(item, _index, moving) => (
             <div
               className={`absolute left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md flex flex-col items-center gap-2.5 text-center transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -68,7 +208,7 @@ export const PlaygroundSphere: React.FC = () => {
               </h2>
             )}
 
-            {item.link && (
+            {item.link ? (
               <a
                 href={item.link}
                 target={item.link.startsWith('http') ? '_blank' : undefined}
@@ -87,6 +227,20 @@ export const PlaygroundSphere: React.FC = () => {
                   <ExternalArrowIcon />
                 </span>
               </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setLightboxItem(item)}
+                aria-label={item.title ? `View ${item.title}` : 'View item'}
+                className={`y2k-pill-glass px-4 py-2 text-sm min-h-[38px] ${
+                  moving ? 'pointer-events-none' : 'pointer-events-auto'
+                }`}
+              >
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <span>{item.actionText || 'View'}</span>
+                  <RightArrowIcon />
+                </span>
+              </button>
             )}
           </div>
         )}
@@ -96,6 +250,10 @@ export const PlaygroundSphere: React.FC = () => {
       <p className="pointer-events-none select-none absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 text-sm font-medium text-[var(--text-tertiary)] tracking-[-0.01em] whitespace-nowrap">
         Drag to explore
       </p>
+
+      {lightboxItem && (
+        <PlayLightbox item={lightboxItem} onClose={closeLightbox} />
+      )}
     </section>
   );
 };

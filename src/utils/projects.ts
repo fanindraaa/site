@@ -129,7 +129,6 @@ function toProject(filePath: string, mod: ProjectModule): Project {
   const status = fm.status?.trim() || 'Shipped';
   const scope = fm.scope?.trim() || '';
   const role = fm.role?.trim() || splitCommaList(scope, 2).join(', ');
-  const deliverables = fm.deliverables?.trim() || '';
   const category = fm.category?.trim() || splitCommaList(scope, 1)[0] || '';
   const parentTitle = fm.parentTitle?.trim() || inferredParent.parentTitle;
   const parentHref = fm.parentHref?.trim() || inferredParent.parentHref;
@@ -150,7 +149,6 @@ function toProject(filePath: string, mod: ProjectModule): Project {
     status,
     scope,
     role,
-    deliverables,
     category,
     parentTitle,
     parentHref,

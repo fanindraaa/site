@@ -6,10 +6,8 @@ export interface ProjectFrontmatter {
   title?: string;
   subtitle?: string;
   overview?: string;
-  collaborators?: string;
   role?: string;
   scope?: string;
-  deliverables?: string;
   timeline?: string;
   status?: string;
   parentTitle?: string;
@@ -37,7 +35,6 @@ export interface Project {
   status: string;
   scope: string;
   role: string;
-  deliverables: string;
   category: string;
   parentTitle: string;
   parentHref: string;
