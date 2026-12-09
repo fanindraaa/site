@@ -155,8 +155,8 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
     <GradualBlur
       client:idle
       target="page"
-      position="bottom"
-      height="5.5rem"
+      position="top"
+      height="7rem"
       strength={1.75}
       layers={8}
       curve="linear"
@@ -164,7 +164,7 @@ const resolvedOgType = ogType ?? (isDetailPage ? 'article' : 'website');
       tint="rgba(255, 255, 255, 0.3)"
       autoHide={true}
       hoverIntensity={0}
-      zIndex={99980}
+      zIndex={30}
     />
 
     <!-- Sticky Centered Top Navbar -->

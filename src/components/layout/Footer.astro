@@ -1,4 +1,6 @@
 ---
+import WatercolorPond from '../pond/WatercolorPond.astro';
+
 interface Props {
   className?: string;
 }
@@ -25,7 +27,7 @@ const { className = '' } = Astro.props;
         <span class="relative z-10">Email</span>
       </a>
       <a
-        href="https://linkedin.com/in/fanindramaharana"
+        href="https://linkedin.com/in/fanindra-m"
         target="_blank"
         rel="noopener noreferrer"
         class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
@@ -59,7 +61,16 @@ const { className = '' } = Astro.props;
       </a>
     </div>
 
-    <p class="text-base font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+
+  </div>
+
+  <WatercolorPond />
+
+  <div class="w-full max-w-xl mx-auto px-4 sm:px-8 pb-10 sm:pb-12 pt-2 text-center">
+    <p class="text-sm leading-relaxed font-medium text-[var(--text-tertiary)] text-balance">
+      Recently, I discovered how much I enjoy calm waters and how peaceful they make me feel. So, if you enjoy ponds and watching fish, here’s a little something to help you unwind. Feel free to feed the fish while you’re here. :)
+    </p>
+        <p class="text-base tracking-[-0.01em] text-[var(--text-secondary)] mt-8">
       fanindra.me: made with 🧠 + 🤖 (Dec 2026)
     </p>
   </div>

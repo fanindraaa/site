@@ -1,0 +1,265 @@
+---
+interface Props {
+  className?: string;
+}
+
+const { className = '' } = Astro.props;
+---
+
+<div
+  class={`pond-garden relative mx-auto flex w-full max-w-[920px] items-center justify-center px-2 pb-4 pt-3 sm:px-8 sm:pb-6 sm:pt-4 ${className}`}
+  data-pond-garden
+>
+  <div class="relative mx-auto w-[calc(100%-144px)] max-w-[660px] sm:w-[calc(100%-196px)]">
+    <div
+      class="pond-scene relative w-full aspect-[16/9] cursor-pointer"
+      data-pond-scene
+      tabindex="0"
+      role="button"
+      aria-label="Watercolor garden pond — click, tap, or press Enter to ripple the water, or sprinkle fish food when selected"
+    >
+      <img
+        src="/images/pond/pond-base.webp"
+        alt="Top-down watercolor painting of a garden pond with stones, moss, and soft turquoise water"
+        width="1120"
+        height="630"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+        class="pond-base-img pointer-events-none block h-full w-full select-none object-contain"
+      />
+      <canvas
+        class="pond-canvas pointer-events-auto absolute inset-0 block h-full w-full"
+        data-pond-canvas
+        aria-hidden="true"
+      ></canvas>
+    </div>
+
+    <div class="pond-tin-dock absolute bottom-1 left-[calc(100%-14px)] z-20 flex flex-col items-center sm:bottom-5 sm:left-[calc(100%-6px)]">
+      <div class="relative flex items-center justify-center">
+        <button
+          type="button"
+          class="pond-tin-btn relative z-10 flex h-[72px] w-[72px] items-center justify-center bg-transparent p-0 sm:h-[96px] sm:w-[96px]"
+          data-pond-tin
+          aria-pressed="false"
+          aria-label="Vintage fish food tin — drag over the pond to sprinkle food, tap to select, or press Enter to feed the fish"
+        >
+          <img
+            src="/images/pond/food-tin.webp"
+            alt=""
+            width="240"
+            height="240"
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+            class="pointer-events-none block h-full w-full select-none object-contain"
+          />
+        </button>
+        <div class="pond-tin-shadow z-0" data-pond-tin-shadow aria-hidden="true"></div>
+      </div>
+
+      <div class="pond-hint-wrap pointer-events-none relative mt-1 flex flex-col items-center select-none sm:mt-1.5" data-pond-hint>
+        <span class="pond-hint-label text-[13px] sm:text-sm font-medium text-[var(--text-secondary)] whitespace-nowrap">
+          Feed the fish
+        </span>
+        <span class="pond-armed-note whitespace-nowrap" aria-hidden="true">tap on the pond</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="sr-only" data-pond-status aria-live="polite"></span>
+</div>
+
+<style>
+  .pond-scene {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+
+  .pond-scene:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 9999px;
+  }
+
+  .pond-canvas {
+    touch-action: manipulation;
+  }
+
+  .pond-tin-btn {
+    cursor: grab;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transform-origin: center center;
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .pond-tin-btn.is-js-animating {
+    transition: none;
+  }
+
+  .pond-tin-btn.is-js-animating:active {
+    transform: none;
+  }
+
+  .pond-tin-btn.is-dragging {
+    cursor: grabbing;
+  }
+
+  .pond-tin-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 9999px;
+  }
+
+  .pond-tin-shadow {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 72%;
+    height: 20px;
+    margin-left: -36%;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(56, 46, 36, 0.34) 0%,
+      rgba(56, 46, 36, 0.14) 52%,
+      rgba(56, 46, 36, 0) 76%
+    );
+    opacity: 0.22;
+    transform: translate3d(2px, 3px, 0) scale(1);
+    transition:
+      transform 220ms var(--ease-out),
+      opacity 220ms var(--ease-out);
+  }
+
+  .pond-tin-btn.is-js-animating ~ .pond-tin-shadow,
+  .pond-tin-dock:has(.is-js-animating) .pond-tin-shadow {
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pond-tin-btn:not(.is-js-animating):hover {
+      transform: translate3d(0, -4px, 0) rotate(-6deg) scale(1.03);
+    }
+
+    .pond-tin-dock:has(.pond-tin-btn:not(.is-js-animating):hover) .pond-tin-shadow {
+      transform: translate3d(4px, 7px, 0) scale(1.08);
+      opacity: 0.15;
+    }
+  }
+
+  .pond-tin-btn:not(.is-js-animating):active {
+    transform: translate3d(0, -1px, 0) rotate(-3deg) scale(0.97);
+  }
+
+  .pond-hint-label {
+    transition: opacity 280ms var(--ease-out);
+  }
+
+  .pond-hint-wrap.is-discovered .pond-hint-label {
+    opacity: 0.72;
+  }
+
+  .pond-armed-note {
+    margin-top: 1px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text-tertiary);
+    opacity: 0;
+    transform: translateY(-2px);
+    transition:
+      opacity 180ms var(--ease-out),
+      transform 180ms var(--ease-out);
+  }
+
+  .pond-garden[data-food-armed] .pond-armed-note {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .pond-garden[data-food-armed] .pond-hint-label {
+    opacity: 0.48;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pond-tin-btn,
+    .pond-tin-shadow,
+    .pond-hint-label,
+    .pond-armed-note {
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<script>
+  import type { PondController } from './pondEngine';
+
+  const controllers = new WeakMap<HTMLElement, PondController>();
+
+  const mountAllPonds = () => {
+    const gardens = document.querySelectorAll<HTMLElement>('[data-pond-garden]');
+    gardens.forEach((garden) => {
+      if (garden.dataset.pondMounted === '1') return;
+      garden.dataset.pondMounted = '1';
+
+      const scene = garden.querySelector<HTMLElement>('[data-pond-scene]');
+      const canvas = garden.querySelector<HTMLCanvasElement>('[data-pond-canvas]');
+      const tinButton = garden.querySelector<HTMLButtonElement>('[data-pond-tin]');
+      const tinShadow = garden.querySelector<HTMLElement>('[data-pond-tin-shadow]');
+      const hintEl = garden.querySelector<HTMLElement>('[data-pond-hint]');
+      const statusEl = garden.querySelector<HTMLElement>('[data-pond-status]');
+
+      if (!scene || !canvas || !tinButton || !tinShadow) return;
+
+      let loaded = false;
+      const boot = async () => {
+        if (loaded || !garden.isConnected) return;
+        loaded = true;
+        observer.disconnect();
+        const { initWatercolorPond } = await import('./pondEngine');
+        if (!garden.isConnected) return;
+        const controller = initWatercolorPond({
+          garden,
+          scene,
+          canvas,
+          tinButton,
+          tinShadow,
+          hintEl,
+          statusEl,
+        });
+        controllers.set(garden, controller);
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            void boot();
+          }
+        },
+        { rootMargin: '280px 0px' }
+      );
+      observer.observe(garden);
+
+      // Clean up observer & engine before Astro client swaps
+      const cleanup = () => {
+        observer.disconnect();
+        controllers.get(garden)?.destroy();
+        controllers.delete(garden);
+        delete garden.dataset.pondMounted;
+      };
+      document.addEventListener('astro:before-swap', cleanup, { once: true });
+    });
+  };
+
+  mountAllPonds();
+  document.addEventListener('astro:page-load', mountAllPonds);
+</script>

@@ -20,7 +20,8 @@ const coverMaxWidth = frontmatter.coverMaxWidth ?? Astro.props.coverMaxWidth;
 
 const currentPath = Astro.url.pathname;
 const isHopr = currentPath.includes('/hopr');
-const docTitle = `${isHopr ? 'Hopr: ' : ''}${title} | Fanindra Maharana`;
+const hasHoprPrefix = title.toLowerCase().startsWith('hopr');
+const docTitle = `${isHopr && !hasHoprPrefix ? 'Hopr: ' : ''}${title} | Fanindra Maharana`;
 const docDescription = subtitle || overview || undefined;
 
 function stripTitleAttr(attrs: string): string {
