@@ -15,9 +15,8 @@ export const hoprExplorationSections: HoprExplorationSection[] = [
   status: 'About to be shipped',
   images: [
     {
-      src: '/images/work/hopr-more/auto-request.mp4',
-      alt: 'Auto Request',
-      caption: 'Auto Request',
+      alt: 'Some UI Here',
+      caption: 'Some UI Here',
     },
   ],
 }
