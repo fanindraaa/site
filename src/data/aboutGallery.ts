@@ -5,14 +5,14 @@ export const aboutMeta = {
 };
 
 export const bioParagraphs: string[] = [
-  "I'm Fanindra, a product designer who enjoys building consumer products, interaction craft, and AI systems. I started out in computer science, discovered design along the way, recently completed my M. Des in Interaction Design.",
-  "I still love to code for fun. Outside of work, I'm into cricket, movies, Formula 1, geo-politics and memorizing maps. You can probably speak to me about anything!",
+  "I'm Fanindra, a product designer who enjoys building consumer products, interaction craft, and AI systems. I started out in computer science, discovered design along the way, and recently completed my M.Des in Interaction Design.",
+  "I still love to code for fun. Outside of work, I'm into cricket, movies, Formula 1, geopolitics and memorizing maps. You can probably speak to me about anything!",
 ];
 
 export const experienceEntries: ExperienceEntry[] = [
   { period: 'Now', company: 'Rapido (Hopr)', role: 'Product Designer' },
   { period: 'Dec 2025 - May 2026', company: 'Rapido (Hopr)', role: 'Product Design Intern' },
-  { period: 'July 2025 - Nov 2025', company: 'Cardtree (now thedouble.ai)', role: 'Product Design Intern' },
+  { period: 'July 2025 - Nov 2025', company: 'Cardtree (now Double.ai)', role: 'Product Design Intern · Founding Designer' },
 ];
 
 export const gallerySections: GallerySection[] = [

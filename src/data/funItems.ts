@@ -16,14 +16,14 @@ export const funItems: FunItem[] = [
     actionText: 'Read publication',
   },
   {
-    title: 'Understanding Perception of X Users',
+    title: 'Understanding how people use X',
     subtext: 'Academic Project - Usability Study',
     coverImage: '/images/play/x.webp',
     href: 'https://heyzine.com/flip-book/db4e4a7431.html',
     actionText: 'Read Usability Study',
   },
   {
-    title: 'Helping people with their analysing Mental Health',
+    title: 'Helping people understand their mental health',
     subtext: 'Academic Project',
     coverImage: '/images/play/mental-health.webp',
     href: 'https://www.behance.net/gallery/222100555/Mental-Health-Design-Process-Case-Study',

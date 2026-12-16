@@ -38,13 +38,15 @@ export const HeroText: React.FC<HeroTextProps> = ({
 }) => {
   return (
     <h1
-      className={`text-center text-[clamp(1.35rem,2.3vw,1.85rem)] leading-[1.34] tracking-[-0.015em] text-[var(--text-secondary)] font-medium ${className}`}
+      className={`text-center text-hero leading-hero tracking-hero text-[var(--text-secondary)] font-medium ${className}`}
     >
       <span className="hero-reveal-block" style={lineReveal(60, 880, 540, 18)}>
         Hey, I&apos;m{' '}
-        <span className="hero-avatar-badge inline-flex items-center justify-center align-[-0.22em] mx-[0.08em] w-[1.22em] h-[1.22em] rounded-lg overflow-hidden bg-[var(--bg-card-inner)] ring-1 ring-black/10 shadow-[0_2px_8px_rgba(17,17,20,0.08)]">
+        <span className="hero-avatar-badge inline-flex items-center justify-center align-[-0.22em] mx-[0.08em] w-[1.22em] h-[1.22em] rounded-lg overflow-hidden bg-[var(--bg-card-inner)] ring-1 ring-[var(--border-default)] shadow-[var(--shadow-avatar)]">
           <img
             src={avatarSrc}
+            width={96}
+            height={96}
             alt={avatarAlt}
             aria-hidden={avatarAlt === '' ? true : undefined}
             className="w-full h-full object-cover block"
@@ -52,7 +54,7 @@ export const HeroText: React.FC<HeroTextProps> = ({
             decoding="async"
           />
         </span>{' '}
-        <FigmaFrameText href="/about" ariaLabel="About Fanindra Maharana">
+        <FigmaFrameText href="/about/" ariaLabel="About Fanindra Maharana">
           Fanindra.
         </FigmaFrameText>
       </span>

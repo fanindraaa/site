@@ -414,14 +414,14 @@ export const CustomCursor: React.FC = () => {
       >
         <div
           ref={labelRef}
-          className="inline-flex items-center gap-1.5 text-white"
+          className="inline-flex items-center gap-1.5 text-[var(--text-inverse)]"
           style={{
             opacity: cursorState.visible ? 1 : 0,
             transform: cursorState.visible
               ? 'scale(1) translateY(0px)'
               : 'scale(0.95) translateY(3px)',
             transition:
-              'opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1)',
+              'opacity var(--duration-cursor) var(--ease-out), transform var(--duration-cursor) var(--ease-out)',
           }}
         >
           {showIcon && (

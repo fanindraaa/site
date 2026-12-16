@@ -9,11 +9,11 @@ import {
 } from "../data/aboutGallery";
 ---
 
-<BaseLayout title={aboutMeta.title} currentPath="/about" fullBleed={true}>
+<BaseLayout title={aboutMeta.title} description="Meet Fanindra Maharana, a product designer at Hopr by Rapido. Explore his background in computer science and interaction design, work experience and photography." currentPath="/about" fullBleed={true}>
   <div class="w-full space-y-16 sm:space-y-24">
     <!-- Centered Narrative Bio & Experience -->
     <section
-      class="w-full px-4 sm:px-8 md:px-12 lg:px-[100px] pt-12 sm:pt-16 space-y-12 sm:space-y-14"
+      class="w-full px-4 sm:px-8 md:px-12 lg:px-gutter pt-12 sm:pt-16 space-y-12 sm:space-y-14"
       aria-labelledby="heading-about"
     >
       <h1 id="heading-about" class="sr-only">
@@ -22,7 +22,7 @@ import {
 
       <div class="max-w-2xl space-y-4">
         {bioParagraphs.map((paragraph) => (
-          <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] font-medium tracking-[-0.01em]">
+          <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] font-medium tracking-body">
             {paragraph}
           </p>
         ))}
@@ -47,7 +47,7 @@ import {
                 </span>{" "}
               </div>
 
-              <span class="text-base font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+              <span class="text-base font-semibold tracking-heading text-[var(--text-emphasis)]">
                 {item.company}
               </span>
               <p class="text-sm text-[var(--text-secondary)] font-medium">

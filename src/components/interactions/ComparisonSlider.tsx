@@ -15,12 +15,18 @@ function resolveSliderMaxWidth(maxWidth: ComparisonMaxWidth): {
   };
 }
 
+type ComparisonImage = Pick<React.ImgHTMLAttributes<HTMLImageElement>, 'width' | 'height' | 'sizes'> & {
+  srcset?: string;
+};
+
 export interface ComparisonSliderProps {
   before?: React.ReactNode;
   after?: React.ReactNode;
   beforeSrc?: string;
+  beforeImage?: ComparisonImage;
   beforeAlt?: string;
   afterSrc?: string;
+  afterImage?: ComparisonImage;
   afterAlt?: string;
   defaultPosition?: number;
   onPositionChange?: (percent: number) => void;
@@ -135,8 +141,10 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
   before,
   after,
   beforeSrc,
+  beforeImage,
   beforeAlt = 'Before comparison',
   afterSrc,
+  afterImage,
   afterAlt = 'After comparison',
   defaultPosition = 50,
   onPositionChange,
@@ -613,7 +621,7 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
         touchAction: 'pan-y',
         ...(inlineMaxWidth ? { maxWidth: inlineMaxWidth } : {}),
       }}
-      className={`group/slider relative w-full select-none overflow-hidden border border-[rgba(17,17,20,0.09)] bg-[var(--bg-card-inner)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 ${
+      className={`group/slider relative w-full select-none overflow-hidden border border-[var(--border-default)] bg-[var(--bg-card-inner)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 ${
         isDraggingUI ? 'cursor-grabbing' : 'cursor-ew-resize'
       } ${maxWidthClass} ${className}`}
     >
@@ -645,6 +653,12 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
             (beforeSrc ? (
               <img
                 ref={beforeImgRef}
+                width={beforeImage?.width}
+                height={beforeImage?.height}
+                sizes={beforeImage?.sizes}
+                srcSet={beforeImage?.srcset}
+                loading="lazy"
+                decoding="async"
                 src={beforeSrc}
                 alt={beforeAlt}
                 draggable={false}
@@ -659,7 +673,7 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
             ) : null)}
         </div>
         {showLabels && beforeLabel && (
-          <span className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-black/55 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">
+          <span className="pointer-events-none absolute bottom-3 left-3 z-10 rounded-full bg-[var(--overlay-label)] px-2.5 py-1 text-xs font-medium text-[var(--text-inverse)] backdrop-blur-md">
             {beforeLabel}
           </span>
         )}
@@ -677,6 +691,12 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
           {after ??
             (afterSrc ? (
               <img
+                width={afterImage?.width}
+                height={afterImage?.height}
+                sizes={afterImage?.sizes}
+                srcSet={afterImage?.srcset}
+                loading="lazy"
+                decoding="async"
                 src={afterSrc}
                 alt={afterAlt}
                 draggable={false}
@@ -686,7 +706,7 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
             ) : null)}
         </div>
         {showLabels && afterLabel && (
-          <span className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full bg-black/55 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md border border-white/15">
+          <span className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full bg-[var(--overlay-label)] px-2.5 py-1 text-xs font-medium text-[var(--text-inverse)] backdrop-blur-md border border-[var(--overlay-hover)]">
             {afterLabel}
           </span>
         )}
@@ -703,7 +723,7 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
           ref={dividerShadowPathRef}
           d=""
           fill="none"
-          stroke="rgba(10, 10, 14, 0.28)"
+          stroke="var(--slider-outline)"
           strokeWidth="5"
           strokeLinecap="round"
         />
@@ -711,7 +731,7 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
           ref={dividerPathRef}
           d=""
           fill="none"
-          stroke="rgba(255, 255, 255, 0.96)"
+          stroke="var(--slider-line)"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -729,7 +749,7 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
         className="pointer-events-none absolute z-30 will-change-transform"
       >
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#18181B] shadow-[0_6px_20px_-4px_rgba(0,0,0,0.32),0_2px_6px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,1)] transition-transform duration-150 ease-[var(--ease-out)] ${
+          className={`flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-emphasis)] shadow-[var(--shadow-slider)] transition-transform duration-150 ease-[var(--ease-out)] ${
             isDraggingUI
               ? 'scale-95'
               : '[@media(hover:hover)_and_(pointer:fine)]:group-hover/slider:scale-105'
@@ -740,7 +760,7 @@ export const ComparisonSlider: React.FC<ComparisonSliderProps> = ({
             height="16"
             viewBox="0 0 16 16"
             fill="none"
-            className="text-[#18181B]"
+            className="text-[var(--text-emphasis)]"
           >
             <path
               d="M5.75 4.75L2.75 8L5.75 11.25"

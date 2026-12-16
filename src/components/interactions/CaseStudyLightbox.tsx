@@ -47,7 +47,7 @@ const CaseStudyLightbox: React.FC = () => {
       const caption = figure?.querySelector('figcaption')?.textContent?.trim();
       triggerRef.current = img;
       setImage({
-        src: img.currentSrc || img.src,
+        src: img.src,
         alt: img.alt || '',
         caption: caption || img.alt || undefined,
       });
@@ -137,7 +137,7 @@ const CaseStudyLightbox: React.FC = () => {
 
   return createPortal(
     <div
-      className="lightbox-backdrop fixed inset-0 z-[100000] flex items-center justify-center bg-[rgba(10,10,12,0.82)] p-4 backdrop-blur-md sm:p-8"
+      className="lightbox-backdrop fixed inset-0 z-[100000] flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-md sm:p-8"
       data-lenis-prevent
       onPointerDown={(event) => {
         if (event.target === event.currentTarget) close();
@@ -155,7 +155,7 @@ const CaseStudyLightbox: React.FC = () => {
           type="button"
           onClick={close}
           aria-label="Close image preview"
-          className="pointer-events-auto absolute right-0 top-0 z-10 inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-white/20 bg-white/10 text-white backdrop-blur-md transition-[background-color,transform] duration-200 ease-[var(--ease-out)] hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="pointer-events-auto absolute right-0 top-0 z-10 inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--overlay-hover)] bg-[var(--overlay-control)] text-[var(--text-inverse)] backdrop-blur-md transition-[background-color,transform] duration-200 ease-[var(--ease-out)] hover:bg-[var(--overlay-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-inverse)]"
         >
           <CloseIcon />
         </button>
@@ -165,11 +165,11 @@ const CaseStudyLightbox: React.FC = () => {
             src={image.src}
             alt={image.alt}
             draggable="false"
-            className="max-h-[78vh] w-auto max-w-full object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
+            className="max-h-[78vh] w-auto max-w-full object-contain shadow-[var(--shadow-lightbox)]"
           />
 
           {image.caption && (
-            <p className="m-0 max-w-2xl text-center text-sm font-medium leading-snug text-white/70">
+            <p className="m-0 max-w-2xl text-center text-sm font-medium leading-snug text-[var(--overlay-caption)]">
               {image.caption}
             </p>
           )}

@@ -1,3 +1,4 @@
+import { film } from '../../styles/canvasTokens';
 import React, { useEffect, useRef } from 'react';
 
 export interface SilkyRibbonProps {
@@ -21,7 +22,7 @@ export function SilkyRibbon({
   width = 1,
   smooth = 0.1,
   alpha = 0.55,
-  color = '255, 255, 255',
+  color = film.ribbon,
   blendMode = 'difference',
   fadeTail = false,
   className = '',

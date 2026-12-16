@@ -1,134 +1,199 @@
 @font-face {
-  font-family: 'Allo';
-  src: url('/fonts/AlloVariableFriendly.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Timeless Sans';
+  src: url('/fonts/TimelessSans-SansMedium.woff2') format('woff2');
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Timeless Sans';
+  src: url('/fonts/TimelessSans-SansSemibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Timeless Sans';
+  src: url('/fonts/TimelessSans-SansMediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Timeless Sans';
+  src: url('/fonts/TimelessSans-SansSemiboldItalic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+
 @layer base {
   html, body {
-    font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--text-default);
-    -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss07", "ss03", "ss04", "ss06";
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-heading);
     color: var(--text-emphasis);
-    line-height: 1.12;
+    line-height: var(--leading-title);
   }
 
   h1 {
-    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-size: var(--type-h1);
   }
 
   h2 {
-    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    font-size: var(--type-h2);
   }
 
   h3 {
-    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+    font-size: var(--type-h3);
   }
 
   h4 {
-    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    font-size: var(--type-h4);
   }
 
-  p, li, span, a, label, input, textarea, button, td, th, figcaption, blockquote {
-    font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  .editorial-prose :where(p:not(.not-prose *)) {
+    margin-bottom: calc(var(--spacing) * 5);
   }
 
   strong, b {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
   }
 }
 
 .editorial-prose {
-  font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-body);
   color: var(--text-default);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: var(--text-base);
+  line-height: var(--leading-prose);
 }
 
 .editorial-prose > section {
-  margin-bottom: 4.5rem;
+  margin-bottom: var(--gutter-article);
 }
 
 .editorial-prose > section:last-child {
   margin-bottom: 0;
 }
 
-/* Center all narrative text blocks on the page while allowing .media-wide visuals to span full width */
 .editorial-prose > section > :not(.media-wide):not(figure) {
-  max-width: 42rem;
+  max-width: var(--container-2xl);
   margin-left: auto;
   margin-right: auto;
-}
-
-.editorial-prose p {
-  margin-bottom: 1.25rem;
-  color: var(--text-secondary);
-  font-weight: 500;
-  letter-spacing: -0.01em;
 }
 
 .editorial-prose h1,
 .editorial-prose h2,
 .editorial-prose h3,
 .editorial-prose h4 {
-  font-family: 'Allo', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-body);
   color: var(--text-emphasis);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .editorial-prose h1 {
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
-  margin-top: 2rem;
-  margin-bottom: 1.25rem;
+  font-size: var(--type-h1);
+  margin-top: calc(var(--spacing) * 8);
+  margin-bottom: calc(var(--spacing) * 5);
 }
 
 .editorial-prose h2 {
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-size: var(--type-h2);
   margin-top: 0;
-  margin-bottom: 1rem;
-  line-height: 1.18;
+  margin-bottom: calc(var(--spacing) * 4);
+  line-height: var(--leading-section);
+  text-wrap: balance;
 }
 
 .editorial-prose h3 {
-  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-  margin-top: 1.75rem;
-  margin-bottom: 0.75rem;
+  font-size: var(--type-h3);
+  margin-top: calc(var(--spacing) * 7);
+  margin-bottom: calc(var(--spacing) * 3);
+}
+
+.editorial-prose h4 {
+  font-size: var(--type-h4);
+  margin-top: calc(var(--spacing) * 6);
+  margin-bottom: calc(var(--spacing) * 2);
 }
 
 .editorial-prose strong,
 .editorial-prose b {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--text-emphasis);
+}
+
+/* Hand-drawn lime highlighter layer behind case study strong/bold text */
+.case-hl-host {
+  position: relative;
+  isolation: isolate;
+}
+
+.case-hl-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: visible;
+}
+
+.case-hl-stroke {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--hl-duration, 440ms) var(--ease-out) var(--hl-delay, 0ms);
+}
+
+.case-hl-stroke[data-hl-visible="true"] {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-hl-stroke {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+    transition: opacity 240ms var(--ease-out);
+  }
+
+  .case-hl-stroke[data-hl-visible="true"] {
+    opacity: 1;
+  }
+}
+
+@media (scripting: none) {
+  .editorial-prose strong:not(figcaption strong):not(.not-prose strong):not(h1 strong):not(h2 strong):not(h3 strong):not(h4 strong),
+  .editorial-prose b:not(figcaption b):not(.not-prose b):not(h1 b):not(h2 b):not(h3 b):not(h4 b) {
+    background: linear-gradient(104deg, transparent 0.5%, var(--highlight) 2.5%, var(--highlight) 97%, transparent 99.5%);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding-inline: var(--highlight-bleed);
+  }
 }
 
 .editorial-prose blockquote {
   background-color: var(--bg-deep);
-  padding: 1.5rem;
-  margin: 2.5rem auto;
-  max-width: 42rem;
+  padding: calc(var(--spacing) * 6);
+  margin: calc(var(--spacing) * 10) auto;
+  max-width: var(--container-2xl);
   color: var(--text-emphasis);
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-caption);
 }
 
 @media (min-width: 640px) {
   .editorial-prose blockquote {
-    margin-top: 3rem;
-    margin-bottom: 3rem;
+    margin-top: calc(var(--spacing) * 8);
+    margin-bottom: calc(var(--spacing) * 8);
   }
 }
 
@@ -140,7 +205,7 @@
 }
 
 .editorial-prose blockquote p + p {
-  margin-top: 0.75rem;
+  margin-top: calc(var(--spacing) * 3);
 }
 
 .editorial-prose .not-prose blockquote {
@@ -153,37 +218,37 @@
 
 .editorial-prose ul {
   list-style-type: disc;
-  padding-left: 1.5rem;
-  margin-bottom: 1.5rem;
+  padding-left: calc(var(--spacing) * 6);
+  margin-bottom: calc(var(--spacing) * 6);
 }
 
 .editorial-prose ol {
   list-style-type: decimal;
-  padding-left: 1.5rem;
-  margin-bottom: 1.5rem;
+  padding-left: calc(var(--spacing) * 6);
+  margin-bottom: calc(var(--spacing) * 6);
 }
 
 .editorial-prose li {
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  margin-bottom: calc(var(--spacing) * 2);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-body);
 }
 
 .editorial-prose code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.875em;
-  padding: 0.2em 0.45em;
+  font-family: var(--font-mono);
+  font-size: var(--type-code);
+  padding: var(--code-padding);
   background-color: var(--bg-deep);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
 }
 
 .editorial-prose pre {
   background-color: var(--bg-dark);
   color: var(--text-inverse);
-  padding: 1.25rem;
-  border-radius: 16px;
+  padding: calc(var(--spacing) * 5);
+  border-radius: var(--radius-2xl);
   overflow-x: auto;
-  margin: 1.75rem 0;
+  margin: calc(var(--spacing) * 7) 0;
   box-shadow: var(--shadow-none);
 }
 
@@ -198,4 +263,45 @@
 .editorial-prose img:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+.editorial-prose #results {
+  scroll-margin-top: calc(var(--spacing) * 20);
+}
+
+.editorial-prose #results > h2 {
+  border-top: 1px solid var(--border-default);
+  padding-top: calc(var(--spacing) * 8);
+}
+
+.case-metrics {
+  margin-block: calc(var(--spacing) * 6);
+  overflow-x: auto;
+}
+
+.case-metrics:has(+ .table-note) {
+  margin-bottom: var(--spacing-note);
+}
+
+.editorial-prose .table-note {
+  color: var(--text-tertiary);
+  font-size: var(--text-note);
+  line-height: var(--leading-note);
+}
+
+@media (max-width: 639px) {
+  .editorial-prose > section {
+    margin-bottom: var(--gutter-article-mobile);
+  }
+
+  .case-metrics :is(th, td) {
+    padding: calc(var(--spacing) * 3) var(--cell-inline);
+    font-size: var(--text-note);
+    line-height: var(--leading-caption);
+    overflow-wrap: anywhere;
+  }
+
+  .case-metrics th[scope="row"] {
+    width: 32%;
+  }
 }

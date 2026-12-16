@@ -121,10 +121,10 @@ export const FigmaFrameText: React.FC<FigmaFrameTextProps> = ({
       {/* Quiet resting affordance that fades cleanly when the selection frame appears */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 right-0 bottom-[0.06em] border-b border-dashed border-black/25"
+        className="pointer-events-none absolute left-0 right-0 bottom-[0.06em] border-b border-dashed border-[var(--border-guide)]"
         style={{
           opacity: active ? 0 : 1,
-          transition: 'opacity 140ms var(--ease-out)',
+          transition: 'opacity var(--duration-brief) var(--ease-out)',
         }}
       />
 
@@ -139,26 +139,26 @@ export const FigmaFrameText: React.FC<FigmaFrameTextProps> = ({
           pointerEvents: isLink && active ? 'auto' : 'none',
           transform: active ? 'scale(1)' : 'scale(0.96)',
           transition: active
-            ? 'opacity 180ms var(--ease-out), transform 180ms var(--ease-out)'
-            : 'opacity 140ms var(--ease-out), transform 140ms var(--ease-out)',
+            ? 'opacity var(--duration-control) var(--ease-out), transform var(--duration-control) var(--ease-out)'
+            : 'opacity var(--duration-brief) var(--ease-out), transform var(--duration-brief) var(--ease-out)',
         }}
       >
-        <span className="absolute -top-[4px] -left-[4px] w-[7px] h-[7px] bg-white border-[1.5px] border-[var(--accent)] rounded-[1px]" />
-        <span className="absolute -top-[4px] -right-[4px] w-[7px] h-[7px] bg-white border-[1.5px] border-[var(--accent)] rounded-[1px]" />
-        <span className="absolute -bottom-[4px] -left-[4px] w-[7px] h-[7px] bg-white border-[1.5px] border-[var(--accent)] rounded-[1px]" />
-        <span className="absolute -bottom-[4px] -right-[4px] w-[7px] h-[7px] bg-white border-[1.5px] border-[var(--accent)] rounded-[1px]" />
+        <span className="absolute -top-[4px] -left-[4px] w-[7px] h-[7px] bg-[var(--bg-surface)] border-[1.5px] border-[var(--accent)] rounded-[var(--radius-handle)]" />
+        <span className="absolute -top-[4px] -right-[4px] w-[7px] h-[7px] bg-[var(--bg-surface)] border-[1.5px] border-[var(--accent)] rounded-[var(--radius-handle)]" />
+        <span className="absolute -bottom-[4px] -left-[4px] w-[7px] h-[7px] bg-[var(--bg-surface)] border-[1.5px] border-[var(--accent)] rounded-[var(--radius-handle)]" />
+        <span className="absolute -bottom-[4px] -right-[4px] w-[7px] h-[7px] bg-[var(--bg-surface)] border-[1.5px] border-[var(--accent)] rounded-[var(--radius-handle)]" />
 
         {isLink ? (
           <span
-            className="absolute right-[3px] top-1/2 flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[var(--accent)] text-white shadow-[0_2px_6px_rgba(36,91,255,0.35)]"
+            className="absolute right-[3px] top-1/2 flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[var(--accent)] text-[var(--text-inverse)] shadow-[var(--shadow-frame)]"
             style={{
               opacity: active ? 1 : 0,
               transform: active
                 ? 'translateY(-50%) scale(1)'
                 : 'translateY(-50%) scale(0.6)',
               transition: active
-                ? 'opacity 160ms var(--ease-out), transform 220ms var(--ease-out)'
-                : 'opacity 120ms var(--ease-out), transform 120ms var(--ease-out)',
+                ? 'opacity var(--duration-cursor) var(--ease-out), transform var(--duration-motion) var(--ease-out)'
+                : 'opacity var(--duration-short) var(--ease-out), transform var(--duration-short) var(--ease-out)',
             }}
           >
             <svg
@@ -179,7 +179,7 @@ export const FigmaFrameText: React.FC<FigmaFrameTextProps> = ({
           </span>
         ) : (
           dims && (
-            <span className="absolute left-1/2 top-[calc(100%+3px)] -translate-x-1/2 px-1.5 py-[3px] rounded-[4px] bg-[var(--accent)] text-white text-[11px] leading-none font-medium tracking-normal tabular-nums whitespace-nowrap shadow-[0_2px_8px_rgba(36,91,255,0.28)]">
+            <span className="absolute left-1/2 top-[calc(100%+3px)] -translate-x-1/2 px-1.5 py-[3px] rounded-sm bg-[var(--accent)] text-[var(--text-inverse)] text-micro leading-none font-medium tracking-normal tabular-nums whitespace-nowrap shadow-[var(--shadow-measure)]">
               {dims.width} &times; {dims.height}
             </span>
           )

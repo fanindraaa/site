@@ -1,4 +1,6 @@
 ---
+import MockupPanels from './MockupPanels.astro';
+import { projectImageSize } from '../../utils/projectImageSize';
 import { resolveAspect, resolveMaxWidth, splitCaptionParts, type MaxWidthProp } from '../../utils/media';
 
 interface MediaCard {
@@ -80,11 +82,12 @@ if (resolvedItems.length === 0 && Astro.slots.has('default')) {
 const count = resolvedItems.length;
 const resolvedCols: 1 | 2 | 3 =
   columns ?? (count <= 1 ? 1 : count === 2 || count === 4 ? 2 : 3);
+const sizes = `(min-width: 768px) ${Math.ceil(100 / resolvedCols)}vw, 100vw`;
 const desktopColsClass = DESKTOP_COLS_CLASS[resolvedCols];
 ---
 
 <div class:list={['media-wide my-10 sm:my-14 grid grid-cols-1 gap-6 sm:gap-8', desktopColsClass]}>
-  {resolvedItems.map((item) => {
+  {resolvedItems.map(async (item) => {
     const resolved = resolveMaxWidth(item.maxWidth ?? maxWidth);
     const resolvedAspect = resolveAspect(item.aspect ?? aspect);
     const imgStyle = [resolved.style, resolvedAspect.style].filter(Boolean).join('; ') || undefined;
@@ -92,18 +95,23 @@ const desktopColsClass = DESKTOP_COLS_CLASS[resolvedCols];
 
     return (
       <figure class="m-0 w-full">
-        <img
-          src={item.src}
-          alt={item.alt}
-          class:list={[
-            'w-full block',
-            resolvedAspect.hasAspect ? `${resolvedAspect.className} object-cover` : 'h-auto',
-            resolved.className,
-          ]}
-          style={imgStyle}
-          loading="lazy"
-          decoding="async"
-        />
+        {!resolvedAspect.hasAspect && !(item.maxWidth ?? maxWidth) ? (
+          <MockupPanels src={item.src} alt={item.alt} sizes={sizes} />
+        ) : (
+          <img
+            src={item.src}
+            {...await projectImageSize(item.src, sizes)}
+            alt={item.alt}
+            class:list={[
+              'w-full block',
+              resolvedAspect.hasAspect ? `${resolvedAspect.className} object-cover` : 'h-auto',
+              resolved.className,
+            ]}
+            style={imgStyle}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
 
         {hasCaption && (
           <figcaption class="mt-3 text-center text-sm text-[var(--text-secondary)] font-medium max-w-2xl mx-auto">

@@ -1,3 +1,4 @@
+import { film } from '../../styles/canvasTokens';
 import React, { useEffect, useRef } from 'react';
 
 export type NoiseBlendMode = 'normal' | 'overlay' | 'soft-light' | 'multiply' | 'screen' | 'difference';
@@ -24,7 +25,7 @@ const FIXED = 'pointer-events-none fixed inset-0 overflow-hidden';
 const GRAIN = 'absolute inset-0 bg-repeat [image-rendering:pixelated]';
 const DUST = 'absolute inset-0 h-full w-full';
 const LINES =
-  'absolute inset-0 bg-[repeating-linear-gradient(to_bottom,rgba(0,0,0,0.55)_0,rgba(0,0,0,0.55)_1px,transparent_1px,transparent_3px)]';
+  'absolute inset-0 [background-image:var(--noise-lines)]';
 
 const TILE = 256;
 const TAU = Math.PI * 2;
@@ -98,7 +99,7 @@ const drawHair = (ctx: CanvasRenderingContext2D, width: number, height: number) 
   const ey = y + Math.sin(angle) * length;
   const cx = (x + ex) / 2 - Math.sin(angle) * bend;
   const cy = (y + ey) / 2 + Math.cos(angle) * bend;
-  ctx.strokeStyle = `rgba(16, 12, 9, ${0.4 + Math.random() * 0.35})`;
+  ctx.strokeStyle = `rgba(${film.hair}, ${0.4 + Math.random() * 0.35})`;
   ctx.lineWidth = 0.6 + Math.random() * 0.7;
   ctx.lineCap = 'round';
   ctx.beginPath();
@@ -193,7 +194,7 @@ export const Noise = ({
             Math.random() * width,
             Math.random() * height,
             0.6 + Math.random() ** 2.5 * 3.4,
-            light ? '255, 250, 240' : '18, 14, 10',
+            light ? film.dustLight : film.dustDark,
             0.6 + Math.random() * 0.35
           );
         }
@@ -222,7 +223,7 @@ export const Noise = ({
       scratchList.forEach(scratch => {
         const fade = Math.min(1, scratch.age / 0.15, (scratch.life - scratch.age) / 0.3);
         const alpha = (0.25 + Math.random() * 0.35) * fade;
-        ctx.strokeStyle = scratch.light ? `rgba(255, 252, 245, ${alpha})` : `rgba(14, 11, 8, ${alpha})`;
+        ctx.strokeStyle = scratch.light ? `rgba(${film.scratchLight}, ${alpha})` : `rgba(${film.scratchDark}, ${alpha})`;
         ctx.lineWidth = scratch.weight;
         ctx.beginPath();
         for (let y = 0; y <= height; y += 24) {

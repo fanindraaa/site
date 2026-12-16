@@ -1,0 +1,87 @@
+---
+import { projectImageSize } from '../../utils/projectImageSize';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+}
+
+// Horizontal bounds in percent of the original artwork. Keep the full
+// composition on desktop and use the gutters between screens on phones.
+type Crop = [number, number];
+const pair: Crop[] = [[3, 50], [50, 97]];
+const trio: Crop[] = [[2.5, 34.2], [34.2, 65.8], [65.8, 97.5]];
+const panels: Record<string, Crop[]> = {
+  'support/payment-context': pair,
+  'support/answers': pair,
+  'support/recent': pair,
+  'support/payout': trio,
+  'verification/email': trio,
+  'verification/eligibility': pair,
+  'verification/aadhaar': trio,
+  'verification/intro': [[18, 82]],
+  'verification/identity': [[18, 82]],
+  'verification/association': [[18, 82]],
+  'flyover/flyover-overview': [[19, 50], [50, 81]],
+  'flyover/map': pair,
+  'flyover/host': trio,
+  'flyover/guest': pair,
+  'price-setting/price': pair,
+  'price-setting/fares': trio,
+  'price-setting/lock': trio,
+  'onboarding/social': pair,
+  'onboarding/manual': pair,
+  'safety/entry': pair,
+  'safety/report': pair,
+  'safety/block': pair,
+  'safety/tracking': trio,
+  'visual-refresh/illustration': pair,
+  'visual-refresh/current': trio,
+  'cardtree/set1-1': [[11, 52], [52, 85]],
+  'cardtree/set1-2': [[21, 79]],
+  'cardtree/set1-3': [[27, 73]],
+  'cardtree/set1-4': [[12, 88]],
+  'cardtree/set2-2': [[32, 68]],
+  'cardtree/set3-1': [[10, 68], [68, 91]],
+  'cardtree/set3-2': [[27, 73]],
+  'cardtree/set3-3': [[11, 89]],
+  'cardtree/set3-5': [[37, 63]],
+  'cardtree/set3-6': [[18, 82]],
+  'cardtree/more-1': [[15, 85]],
+};
+
+const { src, alt, sizes = '100vw' } = Astro.props;
+const key = src.replace('/images/work/', '').replace('/mockups/', '/').replace(/\.webp$/, '');
+const crops = panels[key] ?? [[0, 100]];
+const scale = Math.max(...crops.map(([start, end]) => 100 / (end - start)));
+const image = await projectImageSize(src, scale > 1 ? `(max-width: 767px) ${Math.ceil(scale * 100)}vw, ${sizes}` : sizes);
+---
+
+<div class="panels">
+  {crops.map(([start, end], index) => (
+    <div class="panel" style={`--zoom: ${10000 / (end - start)}%; --offset: -${start}%`}>
+      <img
+        src={src}
+        {...image}
+        alt={alt}
+        aria-label={index > 0 ? `View image: ${alt} (${index + 1} of ${crops.length})` : undefined}
+        class="block w-full h-auto"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ))}
+</div>
+
+<style>
+  @media (min-width: 768px) {
+    .panel + .panel { display: none; }
+  }
+  @media (max-width: 767px) {
+    .panels { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+    .panel { overflow: clip; max-width: 28rem; width: 100%; margin-inline: auto; }
+    .panel img { max-width: none; width: var(--zoom); transform: translateX(var(--offset)); }
+    .panel:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+  }
+</style>

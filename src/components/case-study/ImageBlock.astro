@@ -1,4 +1,6 @@
 ---
+import MockupPanels from './MockupPanels.astro';
+import { projectImageSize } from '../../utils/projectImageSize';
 import { resolveAspect, resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
 
 interface Props {
@@ -23,9 +25,12 @@ const imgStyle = [maxWidthStyle, resolvedAspect.style].filter(Boolean).join('; '
 ---
 
 <figure class="media-wide my-10 sm:my-14 mx-0 w-full">
-  {src ? (
+  {src && !aspect && !maxWidth ? (
+    <MockupPanels src={src} alt={alt} />
+  ) : src ? (
     <img
       src={src}
+      {...await projectImageSize(src)}
       alt={alt}
       class:list={[
         'w-full block',

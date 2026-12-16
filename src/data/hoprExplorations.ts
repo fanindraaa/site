@@ -10,7 +10,7 @@ export const hoprExplorationsMeta = {
 export const hoprExplorationSections: HoprExplorationSection[] = [
   {
   title: 'Some visuals',
-  description: 'Explorations around UI & Motion. Some from the design graveyard aswell',
+  description: 'Explorations around UI & Motion. Some from the design graveyard as well.',
   date: '2026',
   status: 'About to be shipped',
   images: [

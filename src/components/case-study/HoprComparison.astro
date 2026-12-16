@@ -1,0 +1,31 @@
+---
+import ComparisonSlider from './ComparisonSlider.astro';
+
+interface Props {
+  folder: string;
+  name: string;
+  title: string;
+  beforeAlt: string;
+  afterAlt: string;
+  caption: string;
+}
+
+const { folder, name, title, beforeAlt, afterAlt, caption } = Astro.props;
+const base = `/images/work/${folder}/mockups/${name}`;
+---
+
+<ComparisonSlider
+  beforeSrc={`${base}-before.webp`}
+  afterSrc={`${base}-after.webp`}
+  beforeAlt={beforeAlt}
+  afterAlt={afterAlt}
+  ariaLabel={`${title} before and after`}
+  caption={caption}
+  showLabels
+  beforeLabel="Before"
+  afterLabel="After"
+  maxWidth={['wallet', 'home', 'store'].includes(name) ? 520 : 680}
+  motionBlur={0}
+  aberration={0}
+  bend={0}
+/>

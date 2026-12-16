@@ -1,4 +1,5 @@
 ---
+import { projectImageSize } from '../../utils/projectImageSize';
 import { resolveAspect } from '../../utils/media';
 
 interface Props {
@@ -54,7 +55,7 @@ const loadingMode = eager ? 'eager' : 'lazy';
           </p>
 
           {description && (
-            <h3 class="text-2xl text-balance sm:text-[30px] font-semibold tracking-[-0.01em] text-[var(--text-emphasis)] leading-[1.15] group-hover:text-[var(--accent-text)] transition-colors">
+            <h3 class="text-xl text-balance sm:text-2xl font-semibold tracking-body text-[var(--text-emphasis)] leading-card group-hover:text-[var(--accent-text)] transition-colors">
               {description}
             </h3>
           )}
@@ -89,12 +90,14 @@ const loadingMode = eager ? 'eager' : 'lazy';
         {coverImage ? (
           <img
             src={coverImage}
+            {...await projectImageSize(coverImage, '(min-width: 1024px) 55vw, 100vw')}
             alt={coverAlt}
             style={resolvedAspect.style}
             class={`w-full ${
               resolvedAspect.hasAspect ? `${resolvedAspect.className} object-cover` : 'h-auto'
             } block`}
             loading={loadingMode}
+            fetchpriority={eager ? 'high' : 'auto'}
             decoding="async"
           />
         ) : (
@@ -118,6 +121,7 @@ const loadingMode = eager ? 'eager' : 'lazy';
     {coverImage ? (
       <img
         src={coverImage}
+        {...await projectImageSize(coverImage, '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw')}
         alt={coverAlt}
         style={resolvedAspect.style}
         class={`w-full ${
@@ -136,7 +140,7 @@ const loadingMode = eager ? 'eager' : 'lazy';
     )}
 
     <div class="space-y-1 min-w-0">
-      <h3 class="text-base sm:text-[17px] font-semibold tracking-[-0.02em] text-[var(--text-emphasis)] leading-snug group-hover:text-[var(--accent-text)] transition-colors">
+      <h3 class="text-base font-semibold tracking-heading text-[var(--text-emphasis)] leading-snug group-hover:text-[var(--accent-text)] transition-colors">
         {title}
       </h3>
       {date && (

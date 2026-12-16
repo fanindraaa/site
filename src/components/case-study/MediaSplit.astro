@@ -1,4 +1,5 @@
 ---
+import { projectImageSize } from '../../utils/projectImageSize';
 import { resolveAspect, resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
 
 type MediaSplitSize = 'full' | 'medium';
@@ -43,6 +44,7 @@ const resolvedAspect = resolveAspect(aspect);
   <figure class:list={['m-0 md:col-span-7', imagePosition === 'right' && 'md:order-2']}>
     <img
       src={src}
+      {...await projectImageSize(src, '(min-width: 768px) 58vw, 100vw')}
       alt={alt}
       class:list={[
         'w-full block',
@@ -62,7 +64,7 @@ const resolvedAspect = resolveAspect(aspect);
 
   <div class:list={['md:col-span-5 space-y-3', imagePosition === 'right' && 'md:order-1']}>
     {title && (
-      <h3 class="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[var(--text-emphasis)] !mt-0 !mb-1">
+      <h3 class="text-base sm:text-lg font-semibold tracking-heading text-[var(--text-emphasis)] !mt-0 !mb-1">
         {title}
       </h3>
     )}

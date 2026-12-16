@@ -1,11 +1,13 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
 title: "Flyover Hop-Ins"
-subtitle: "Making pickup points work in the physical world"
-overview: "Designed guest pickup flows for situations where a flyover changed what a meeting point actually meant. The solution combined flyover detection, more suitable pickup options and clearer choices about travelling above or meeting below. The goal was to help both people understand the same meeting arrangement before trying to find each other"
+subtitle: "When the same map pin puts two people on different roads"
+description: "A host on a flyover and a guest below can share a map pin. See how Hopr redesigned route choices and pickup points to help them meet."
+overview: "I worked with Hopr’s backend team to identify pickup points on flyovers. I designed separate flows for the person driving and the person walking to the pickup, so each could make a choice that fit their journey."
 coverImage: "/images/work/flyover/flyover.webp"
+coverAlt: "Aerial view of traffic on a flyover beside the water"
 role: "Product Designer"
-timeline: "March 2026"
+timeline: "Mar 2026"
 status: "Shipped"
 caseStudyType: "featured"
 order: 3
@@ -14,32 +16,98 @@ parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-> Adding case study soon
+<section id="context">
+## The challenge
 
-{/* <section id="overview">
-  ![Final pickup UI paired with an annotated physical location](/images/work/placeholder.jpeg "Final pickup UI paired with an annotated view of the same physical location. Show the Host’s route, the Guest’s position and the proposed meeting point.")
+At Hopr, we noticed that some rides were getting cancelled even after both people had confirmed. The host and guest had agreed on a pickup point, or Hop-In, and the location looked valid on the map. Yet they were struggling to find each other.
+
+I wanted to understand what happened between confirming a ride and meeting the other person. Were people choosing the wrong location, or was something about the point we suggested making it difficult to reach?
+
+![Host choosing a road and guest reviewing the pickup point](/images/work/flyover/mockups/flyover-overview.webp)
 </section>
 
-<section id="problem">
-  ## Being close on the map didn’t mean people could meet
+<section id="discovery">
+## Our first attempt was a more precise map pin
 
-  We were seeing rides cancelled after confirmation. Reviewing cancellation reasons and speaking with users revealed pickup points placed directly on flyovers. A Guest could be standing underneath while the Host approached on the road above—close on the map, but separated in the physical world.
+We initially thought people needed more control over where they met. A street address can cover several possible pickup spots, so it seemed reasonable to let people be more precise.
 
-  ![Flyover location shown as a map and road-level diagram](/images/work/placeholder.jpeg "One representative location shown as a map view and a road-level diagram. Annotate the flyover, road below, Host route and Guest position.")
+We tried allowing users to select locations directly on a map and introduced warnings about long detours. Both were reasonable improvements, but neither made much difference to cancellations.
+
+We retained detour warnings because they were still useful to users. Eventually, reviewing cancellation reasons and speaking with users revealed something more specific. **Hopr was placing some pickups directly on flyovers.**
 </section>
 
-<section id="earlier-approaches">
-  ## Map selection and detour warnings left the core issue unresolved
+<section id="physical-problem">
+## Two roads at the same coordinates
 
-  Our initial assumption was that people were struggling to choose the right location, so we tried map-based selection and warnings about long detours. Neither significantly improved this cancellation problem, although we retained the detour warning because users still wanted it. The flyover finding shifted our attention to whether the proposed pickup point could actually work for both people.
+Imagine a guest standing underneath a flyover while their host approaches directly above them. Both could be at nearly identical coordinates. The map would show them close together, perhaps even at the same point.
 
-  ![Earlier approaches beside the unresolved flyover scenario](/images/work/placeholder.jpeg "The two earlier approaches beside the flyover scenario they failed to resolve. Use short captions to distinguish their intended purpose from the accessibility problem that remained.")
+But the guest couldn't reach the vehicle, and the host couldn't understand why the guest wasn't at the pickup. Neither person was necessarily doing anything wrong. They were following the information the product had given them.
+
+![Two Hop-In positions along the same stretch of road](/images/work/flyover/mockups/map.webp "The meeting point shifts along the route depending on which road the host takes.")
+
+<FlyoverDiagram />
+
+The distance between two map pins told us very little about whether a person on foot could actually reach the car.
 </section>
 
-<section id="flows">
-  ## The Host’s route and the Guest’s meeting point needed to be explicit
+<section id="system-logic">
+## Changing how Hopr picks a meeting point
 
-  I worked with backend engineers on identifying flyover situations from mapping and location data, then designed the choices around those situations. Hosts could indicate whether they would take the flyover or go below it, while Guests could see the proposed pickup and request pickup below. This connected the route the Host would take with the location where the Guest expected to meet them.
+Another warning would still leave the host and guest trying to find a place to meet. We needed to catch the problem **before Hopr suggested a pickup**.
 
-  ![Host and Guest pickup flows side by side](/images/work/placeholder.jpeg "Host and Guest flows side by side, showing the route choices, proposed pickup and request-below option. Annotate how each route changes the meeting arrangement.")
-</section> */}
+The backend team combined Google routing information with location data about flyovers to identify elevated sections of a host’s route. We could then check whether a proposed Hop-In fell on one of those sections.
+
+That gave us a way to look for alternatives along the same route. A pickup near the edge of the flyover could work for someone driving over it. A host taking the road below had a different set of options.
+</section>
+
+<section id="different-decisions">
+## Who should choose the route?
+
+A host controls the vehicle and chooses which road to take. A guest is usually walking to the pickup and may have no idea which road the host plans to use.
+
+Giving them both the same routing question would leave the guest guessing. I split the decision into two moments, when the host offers a ride and when the guest requests one.
+</section>
+
+<section id="host-flow">
+## Hosts choose before offering a ride
+
+When Hopr detects a flyover near the pickup, the host sees two options. I wanted each one to explain what the choice would mean for the person waiting.
+
+- **Take the flyover.** Hopr moves the meeting point to an accessible spot near its edge. The host can pick up the guest and continue along the route.
+- **Take the road below.** Hopr looks for a convenient pickup underneath the flyover.
+
+<HoprComparison
+  folder="flyover"
+  name="roads"
+  title="Flyover route choice"
+  beforeAlt="Two unselected routes"
+  afterAlt="Flyover route selected"
+  caption="The host can see how each choice affects the guest’s walk before offering a ride."
+/>
+
+This kept the host in control of the route and gave them a reason to consider the guest’s walk before offering the ride.
+
+![Host match list, street view and confirmed ride](/images/work/flyover/mockups/host.webp "The host checks the street view before choosing a road. The pickup instruction stays with the confirmed ride.")
+</section>
+
+<section id="guest-flow">
+## Guests start with an accessible pickup
+
+A guest browsing rides shouldn’t have to work out the road layout before they can request one. We used the accessible point near the edge of the flyover as the default.
+
+After requesting the ride, the guest sees the adjusted Hop-In. If meeting underneath would be easier, they can **ask for pickup below the flyover**. The prompt opens chat with a prefilled message asking the host whether that works.
+
+I chose a request here because changing the pickup could also change the host’s route. The guest can suggest an alternative without having to explain the road layout from scratch.
+
+![Guest pickup options and confirmation of a request for pickup below](/images/work/flyover/mockups/guest.webp "Guests can keep the suggested point or ask the host to meet below the flyover.")
+</section>
+
+<section id="results">
+## Outcome
+
+Hopr can now avoid placing a pickup on a detected flyover section. Hosts see how their route affects the meeting point, and guests have a way to request a different one before setting off.
+
+We don’t yet have reliable before-and-after data tying this change to a reduction in cancellations.
+
+What stayed with me was how plausible the original map looked. We spent time making the pin more precise when the question we needed to ask was **can both people reach this spot?**
+</section>

@@ -87,7 +87,7 @@ export function parseTimelineDate(timeline: string): number {
   const latestYear = Number.parseInt(allYears[allYears.length - 1], 10);
 
   // If there is a range (e.g. "July - November 2025"), prioritize the end segment
-  const segments = timeline.split(/[-–—]|(?:\bto\b)/i).map((s) => s.trim()).filter(Boolean);
+  const segments = timeline.split(/\p{Dash_Punctuation}|(?:\bto\b)/iu).map((s) => s.trim()).filter(Boolean);
   const endSegment = segments[segments.length - 1] || timeline;
 
   let month = 0;

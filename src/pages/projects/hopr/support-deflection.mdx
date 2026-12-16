@@ -1,11 +1,13 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
 title: "Support Deflection"
-subtitle: "Answering questions before they become support tickets"
-overview: "Improving how Hopr communicates information, manages expectations and enables users to resolve issues independently, significantly reducing dependency on customer support. Following implementation, approximately 50 days of observation revealed a 78% reduction in daily support tickets, an 87.5% reduction in contact ratio and a significant improvement in support response and resolution times"
+subtitle: "How daily support tickets fell from 2,250 to under 500"
+description: "How clearer payout tracking and ride-specific answers helped Hopr reduce daily support tickets from around 2,250 to fewer than 500."
+overview: "I worked with product managers and support operations to understand why commuters kept asking about money Hopr had already sent. I redesigned how people check payments, find answers and reach an agent."
 coverImage: "/images/work/support/cover.webp"
+coverAlt: "Hopr profile screen with the Need Help button"
 role: "Product Designer"
-timeline: "Sept - Oct 2026"
+timeline: "Sep - Oct 2026"
 status: "Shipped"
 caseStudyType: "featured"
 order: 1
@@ -14,81 +16,149 @@ parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-
-
-> Adding case study soon
-
-{/* <section id="overview">
-  ![Final Guest and Host support homes](/images/work/placeholder.jpeg "Final Guest and Host support homes side by side. Annotate the three main changes: recent activity, contextual answers and access to further help.")
-</section>
-
 <section id="context">
-  ## Routine status questions were becoming support conversations
+## The challenge
 
-  Withdrawal status, referral amounts and refunds were recurring reasons people contacted support, often on the same day as the activity. Yet the existing chat flow escalated nearly every query, including questions where a clear status or explanation could be enough. We focused on making that information easier to find before another conversation became necessary.
+As Hopr grew, we started receiving **around 2,250 support tickets a day**. People were asking about ride refunds, wallet withdrawals and referral rewards. In many cases, the agent didn’t need to take any action on the account.
 
-  ![Recurring query themes mapped to product answers](/images/work/placeholder.jpeg "Three recurring query themes mapped to the relevant product answers. Use real, redacted tickets where available; keep the evidence and query labels inside the visual.")
+Hopr already had the information people needed. The person waiting for a refund often couldn’t tell where to look for it or how long it should take. I worked with the team to trace those questions back to the point in the journey where the uncertainty began.
+
+<HoprComparison
+  folder="support"
+  name="help"
+  title="Support"
+  beforeAlt="Quick support and email contact"
+  afterAlt="Help with a recent ride"
+  caption="The original screen led with chat. The redesign starts with the commuter’s latest ride."
+/>
 </section>
 
-<section id="structure">
-  ## Guests started with a ride; Hosts started with their wallet
+<section id="ticket-patterns">
+## Where did the money go?
 
-  I organised Guest support around recent rides and Host support around wallet activity, so people could begin with the item their question was about. Guests could open ride-specific FAQs, while Hosts could inspect transaction details and move from “Check status” into “Track your payouts.” The same support goal led to different starting points for the two roles.
+Before designing anything, we looked at the kinds of issues reaching our support team. Two findings stood out from the ticket analysis:
 
-  ![Paired walkthroughs for Guests and Hosts](/images/work/placeholder.jpeg "Paired walkthroughs: recent ride → relevant FAQ, and wallet transaction → “Check status” → “Track your payouts.” Annotate what context each starting point provides.")
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+  <div class="bg-[var(--bg-deep)] p-6">
+    <p class="!mb-1 text-4xl font-semibold tracking-heading text-[var(--text-emphasis)]">945</p>
+    <p class="!mb-2 text-sm font-semibold text-[var(--text-emphasis)]">Tickets from hosts</p>
+    <p class="!mb-0 text-sm text-[var(--text-secondary)]">Payouts had already been processed, but they couldn't identify or locate them.</p>
+  </div>
+  <div class="bg-[var(--bg-deep)] p-6">
+    <p class="!mb-1 text-4xl font-semibold tracking-heading text-[var(--text-emphasis)]">1,050</p>
+    <p class="!mb-2 text-sm font-semibold text-[var(--text-emphasis)]">Tickets from guests</p>
+    <p class="!mb-0 text-sm text-[var(--text-secondary)]">Refunds or rewards had already been credited, but they weren't aware of them.</p>
+  </div>
+</div>
+
+The team’s analysis also showed that some people couldn’t see the status of a transaction in progress. Others only learned about processing times or eligibility after completing an action. **The timing of the information mattered** as much as where we put it.
+
+![Withdrawal review notice and wallet transfer links](/images/work/support/mockups/payment-context.webp "A review notice on the ride and a tracking link in the wallet give commuters two places to check a payment.")
+</section>
+
+<section id="research">
+## What could we answer before someone asked?
+
+I compared support flows across ride-hailing, quick commerce, e-commerce, fintech, social media and travel products. I paid particular attention to how they explained money transfers and when they offered self-service or a conversation with an agent.
+
+That gave us a hypothesis to design around.
+
+> If people could see what had happened, what would happen next and when to expect it, many wouldn’t need to contact support.
+
+We started with the screens where people checked their rides and payments. The Help Centre could then handle questions that remained.
+
+![Guest and host support screens alongside a successful withdrawal](/images/work/support/mockups/support-overview.webp)
+</section>
+
+<section id="contextual-support">
+## Starting with a ride or a transaction
+
+One important decision was to give guests and hosts different support experiences. A guest is usually looking for help with a particular ride, refund or reward. A host is more likely to need information about earnings, wallet transactions or withdrawals.
+
+I designed the first support screen around **recent activity**. People could recognise the item they were asking about without having to guess which support category it belonged to.
+
+- Guests see recent rides and can open questions about a particular trip.
+- Hosts can switch between rides and wallet activity, inspect transactions and check payout status.
+
+![Recent ride and wallet activity cards with Need Help buttons](/images/work/support/mockups/recent.webp "Guests can pick a ride. Hosts can switch between wallet and ride activity.")
 </section>
 
 <section id="self-service">
-  ## Self-service needed a clear route to further help
+## Keeping a path to an agent
 
-  Guides explained recurring topics, while FAQs answered questions in the context of a ride or wallet activity. When an answer wasn’t enough, users could continue to chat with the selected FAQ’s context carried into the handoff. Configurable content and helpfulness feedback also gave the team a way to update answers as questions changed.
+We introduced short guides for recurring questions and tied answers to specific rides, transactions and support topics. Someone checking a refund could start with the ride they’d taken and read the relevant answer there.
 
-  ![FAQ interaction with feedback and chat handoff](/images/work/placeholder.jpeg "One FAQ interaction showing the answer, Helpful / Not helpful feedback and chat handoff. Annotations: “Content can be updated” and “FAQ context carries into chat.”")
+I added a way to mark an answer as helpful or unhelpful. That gave the team feedback on which answers needed work.
+
+For questions that required an agent, people could **continue to chat without repeating the question**. That mattered to us. We wanted fewer routine tickets while keeping help easy to reach when the product couldn’t resolve an issue.
+
+![Withdrawal questions beside answer feedback and Chat with us](/images/work/support/mockups/answers.webp "People can rate an answer or go straight to chat if they still need help.")
+</section>
+
+<section id="payout-tracker">
+## What does “In progress” mean for a payout?
+
+A host waiting for a withdrawal wanted to know whether the transfer was moving, whether something had gone wrong and what to do next. A single status label left all three questions open.
+
+I redesigned payout tracking around **an activity log**. It shows how the withdrawal has progressed and explains what each change means. We covered successful and pending transfers, holds, rejections, partial processing and bank failures.
+
+For a failed transfer, the detail that mattered most was where the money had gone. The tracker explains when Hopr has returned the amount to the host’s wallet.
+
+![Withdrawal on hold, failed and credited activity logs](/images/work/support/mockups/payout.webp "A hold includes a reason. A failed transfer shows where the money went. A successful one shows when it arrived.")
 </section>
 
 <section id="results">
-  ## Tickets fell sharply; satisfaction moved more slowly
+## Outcome
 
-  During the 15 October–30 November 2026 observation window, ticket volume, first response time and handling time all fell. These were substantial operational improvements, while CSAT changed only slightly. Making support faster and reducing avoidable conversations were meaningful gains, but satisfaction still needed attention.
+After the changes shipped, daily tickets fell to **fewer than 500** and the average first response took **under 10 minutes**. We tracked the results from 15 October to 30 November 2026.
 
-  <div class="my-10 sm:my-14 not-prose overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
-    <table class="w-full border-collapse text-left text-sm">
-      <thead>
-        <tr class="border-b border-[var(--border-subtle)] bg-[var(--bg-deep)]">
-          <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">Metric</th>
-          <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">Before</th>
-          <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">After</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-[var(--border-subtle)]">
-        <tr>
-          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Tickets per day</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">~2,250</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">&lt;500</td>
-        </tr>
-        <tr>
-          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Weekly contact ratio</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">12%</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">1.5%</td>
-        </tr>
-        <tr>
-          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">First response time</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">400–500 min</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">&lt;10 min</td>
-        </tr>
-        <tr>
-          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Average handling time</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">120–180 min</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">30 min</td>
-        </tr>
-        <tr>
-          <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">CSAT</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">35–45%</td>
-          <td class="px-5 py-3.5 text-[var(--text-secondary)] tabular-nums">35–50%</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<div class="case-metrics border border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+  <table aria-describedby="support-metrics-note" class="w-full border-collapse text-left text-sm">
+    <thead>
+      <tr class="border-b border-[var(--border-subtle)] bg-[var(--bg-deep)]">
+        <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">Metric</th>
+        <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">Before</th>
+        <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">After</th>
+        <th class="px-5 py-3.5 text-xs font-semibold text-[var(--text-emphasis)]">Change</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-[var(--border-subtle)]">
+      <tr>
+        <th scope="row" class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Daily tickets</th>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">~2,250</td>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">&lt;500</td>
+        <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">~78% fewer</td>
+      </tr>
+      <tr>
+        <th scope="row" class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Weekly contact ratio</th>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">12%</td>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">1.5%</td>
+        <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">87.5% lower</td>
+      </tr>
+      <tr>
+        <th scope="row" class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Average first response time</th>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">400 - 500 min</td>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">&lt;10 min</td>
+        <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Over 97% less time</td>
+      </tr>
+      <tr>
+        <th scope="row" class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Average handling time</th>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">120 - 180 min</td>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">30 min</td>
+        <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">75 - 83% lower</td>
+      </tr>
+      <tr>
+        <th scope="row" class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Customer satisfaction (CSAT)</th>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">35 - 45%</td>
+        <td class="px-5 py-3.5 text-[var(--text-secondary)]">35 - 50%</td>
+        <td class="px-5 py-3.5 font-semibold text-[var(--text-emphasis)]">Overlapping ranges</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p id="support-metrics-note" class="table-note">Contact ratio measures the share of active users who started a support chat. First response measures the wait for a human reply. Handling time measures how long a ticket took to resolve.</p>
 
-  ![Support results panel](/images/work/placeholder.jpeg "One results panel with all comparisons visible together. Caption: “Observed between 15 October and 30 November 2026.” Keep CSAT visible alongside the stronger operational improvements.")
-</section> */}
+These results reflect the combined changes. Agents had fewer routine questions to handle and could respond sooner to people who still needed help. Customer satisfaction moved less clearly, with a higher upper end and the same lower end.
+
+My biggest takeaway was how much of the support experience happens before someone ever opens the Help Centre.
+</section>

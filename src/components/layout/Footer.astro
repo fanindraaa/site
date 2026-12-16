@@ -14,7 +14,7 @@ const { className = '' } = Astro.props;
   aria-label="Site Footer"
 >
   <div
-    class="w-full px-4 sm:px-8 md:px-12 lg:px-[100px] py-10 sm:py-12 text-center space-y-8"
+    class="w-full px-4 sm:px-8 md:px-12 lg:px-gutter py-10 sm:py-12 text-center space-y-8"
   >
 
 
@@ -34,15 +34,7 @@ const { className = '' } = Astro.props;
       >
         <span class="relative z-10">LinkedIn</span>
       </a>
-      <a
-        href="https://github.com/fanindraaa"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
-      >
-        <span class="relative z-10">GitHub</span>
-      </a>
-      <a
+            <a
         href="https://x.com/fanindraaa"
         target="_blank"
         rel="noopener noreferrer"
@@ -52,12 +44,28 @@ const { className = '' } = Astro.props;
         <span class="relative z-10">X</span>
       </a>
       <a
+        href="https://github.com/fanindraaa"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
+      >
+        <span class="relative z-10">GitHub</span>
+      </a>
+      <a
         href="https://cal.com/fanindraaa"
         target="_blank"
         rel="noopener noreferrer"
         class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
       >
         <span class="relative z-10">Book a call</span>
+      </a>
+      <a
+        href="/Resume-Fanindra.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
+      >
+        <span class="relative z-10">CV</span>
       </a>
     </div>
 
@@ -70,7 +78,7 @@ const { className = '' } = Astro.props;
     <p class="text-sm leading-relaxed font-medium text-[var(--text-tertiary)] text-balance">
       Recently, I discovered how much I enjoy calm waters and how peaceful they make me feel. So, if you enjoy ponds and watching fish, here’s a little something to help you unwind. Feel free to feed the fish while you’re here. :)
     </p>
-        <p class="text-base tracking-[-0.01em] text-[var(--text-secondary)] mt-8">
+        <p class="text-base tracking-body text-[var(--text-secondary)] mt-8">
       fanindra.me: made with 🧠 + 🤖 (Dec 2026)
     </p>
   </div>

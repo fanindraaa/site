@@ -1,4 +1,5 @@
 ---
+import { projectImageSize } from '../../utils/projectImageSize';
 import type { GallerySection } from '../../types/about';
 
 interface Props {
@@ -59,11 +60,12 @@ const resolvedSections = sections
         )}
 
         <div class={`grid ${section.innerClass} gap-4 sm:gap-5 lg:gap-6 items-start`}>
-          {section.photos.map((photo, photoIdx) => {
+          {section.photos.map(async (photo, photoIdx) => {
             const hasFixedRatio = Boolean(photo.aspectRatio && photo.aspectRatio !== 'auto');
             const loadingMode = sectionIdx === 0 && photoIdx === 0 ? 'eager' : 'lazy';
             const figureContent = (
               <img
+                {...await projectImageSize(photo.src, '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw')}
                 src={photo.src}
                 alt={photo.alt}
                 style={hasFixedRatio ? `aspect-ratio: ${photo.aspectRatio};` : undefined}

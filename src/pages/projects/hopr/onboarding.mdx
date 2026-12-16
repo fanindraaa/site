@@ -1,12 +1,13 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
-title: "Simplifying Onboarding Experience"
-subtitle: "Making onboarding intuitive, purposeful and welcoming"
-overview: "Redesigned how Hopr introduces onboarding, using progressive reveal and clearer sequencing to make the required setup feel more approachable. The work focused on how people encountered the steps and understood what to do next. Every essential requirement remained part of the journey"
+title: "Onboarding"
+subtitle: "Setting up a commute one trip at a time"
+description: "Redesigning commute setup and vehicle registration at Hopr to help new hosts and guests prepare for their first carpool."
+overview: "I redesigned how people set up their first carpool on Hopr. I changed the order of the questions, explained how each answer helped us find matches and cut down on manual entry for hosts."
 coverImage: "/images/work/onboarding/cover.webp"
-coverAlt: "Role selection screen from the Hopr onboarding experience"
+coverAlt: "Hopr sign-up screen with phone number entry"
 role: "Product Designer"
-timeline: "April 2025 - Ongoing"
+timeline: "Apr 2026 - ongoing"
 status: "Shipped"
 caseStudyType: "default"
 order: 7
@@ -15,24 +16,87 @@ parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-> Adding case study soon
+<section id="overview">
+## The challenge
 
-{/* <section id="overview">
-  ![Updated onboarding walkthrough](/images/work/placeholder.jpeg "A short walkthrough of the updated onboarding in its actual sequence. Annotate when each required task becomes visible.")
-</section>
+Getting started on Hopr involves more than creating an account. We need to verify who people are, understand their commute and help them choose whether to host or join a ride. Hosts also need to add vehicle and payout details.
 
-<section id="requirements">
-  ## Every essential step still had a purpose
+Removing steps would make onboarding shorter, but could leave people unprepared for their first ride. I focused on **when to ask each question** and how to explain why it mattered.
 
-  Verification, route setup and vehicle details for Hosts all help prepare users for their first carpool. These requirements needed to stay, so simplifying the experience meant working with their presentation and sequence. That constraint gave the redesign a clear focus: make a complete setup easier to approach.
+<HoprComparison
+  folder="onboarding"
+  name="phone"
+  title="Phone number entry"
+  beforeAlt="Phone number field and verification instructions"
+  afterAlt="Sign-up with verified commuter profiles"
+  caption="The revised sign-up screen introduces other commuters before asking for a phone number."
+/>
 
-  ![Earlier and revised journeys](/images/work/placeholder.jpeg "A compact mapping of the earlier and revised journeys, showing the same required tasks across both. Caption: “The requirements stayed; their presentation changed.”")
+<HoprComparison
+  folder="onboarding"
+  name="profile"
+  title="Profile details"
+  beforeAlt="Profile photo and name fields"
+  afterAlt="Photo upload with guidance about finding matches"
+  caption="The new profile form explains how a photo helps people recognise their match."
+/>
 </section>
 
 <section id="progressive-reveal">
-  ## Progressive reveal changed how much setup appeared at once
+## How would you describe your commute?
 
-  I introduced required tasks gradually, with clearer sequencing as users moved through the journey. The design target was perceived effort: helping people focus on the next part of setup while preserving everything needed to get them ready. This remains an ongoing refinement of how Hopr guides users towards their first carpool.
+We used to ask for both locations together, then both departure times. That made sense as a way to organise a form. But when I thought about how I’d describe my own commute, I’d naturally pair each place with a time.
 
-  ![Before-and-after views of the same onboarding point](/images/work/placeholder.jpeg "Before-and-after views of the same point in onboarding. Annotate what is visible at that moment and what appears next, using the actual screens.")
-</section> */}
+> I leave home at 10:30 in the morning and head back from the office at 6:30 in the evening.
+
+I redesigned the sequence around **one journey at a time**. People could think through their trip to work, then their trip home. We introduced working days and route choices as they became relevant.
+
+<HoprComparison
+  folder="onboarding"
+  name="commute"
+  title="Departure times"
+  beforeAlt="Morning and evening in one form"
+  afterAlt="Home location and morning departure time"
+  caption="The original form grouped both times together. Each departure time now sits beside its starting point."
+/>
+
+![Home address with nearby commuters and office location entry](/images/work/onboarding/mockups/social.webp "As commuters enter their home address, they can see how many verified users live nearby.")
+
+The supporting copy explains how Hopr uses these details to find people travelling the same way. I wanted each answer to feel like a step towards finding a ride.
+</section>
+
+<section id="vehicle-setup">
+## Letting the product handle what it already knows
+
+Hosts used to type in every detail about their vehicle. Most of that information was already available through a registration lookup. **Now a host can enter just the registration number** and Hopr retrieves the vehicle details.
+
+What we ask next depends on the vehicle. For a car, we ask how many seats the host wants to offer. For a two-wheeler, we ask about a helmet.
+
+<HoprComparison
+  folder="onboarding"
+  name="vehicle"
+  title="Vehicle setup"
+  beforeAlt="Manual make and model fields"
+  afterAlt="Registration number lookup"
+  caption="The earlier forms asked for a make and model. Registration lookup lets Hopr fill in those details."
+/>
+
+<MediaGrid>
+  ![Car seat count](/images/work/onboarding/mockups/car.webp "Car owners choose how many seats to offer.")
+  ![Extra helmet question](/images/work/onboarding/mockups/bike.webp "Two-wheeler owners confirm whether they have a spare helmet.")
+</MediaGrid>
+
+I also designed a fallback for hosts who don’t have the registration number handy or whose lookup fails. They can still enter the details manually and continue setting up their ride.
+
+![Failed registration lookup and manual brand selection](/images/work/onboarding/mockups/manual.webp "If the lookup fails, hosts can retry or select the vehicle make themselves.")
+</section>
+
+<section id="results">
+## Outcome
+
+We rolled out these changes in stages and saw **fewer people drop out during onboarding** as we improved individual steps. The core requirements stayed the same.
+
+This is still an ongoing part of my work at Hopr. For each step, I look at what someone needs to know at that moment and which details we can fill in for them.
+
+![Phone number entry, morning commute setup and vehicle confirmation](/images/work/onboarding/mockups/onboarding-overview.webp)
+</section>

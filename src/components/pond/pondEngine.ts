@@ -1,3 +1,4 @@
+import { PELLET_COLORS, pond } from '../../styles/canvasTokens';
 import {
   POND_LOGICAL_HEIGHT,
   POND_LOGICAL_WIDTH,
@@ -147,14 +148,6 @@ export interface PondElements {
 const MAX_RIPPLES = 24;
 const MAX_PELLETS = 28;
 const KOI_SLICES = 14;
-const PELLET_COLORS: readonly PelletColor[] = [
-  { fill: '#C85A4A', rim: 'rgba(122, 46, 36, 0.50)' }, // muted red
-  { fill: '#D9AD4E', rim: 'rgba(136, 98, 28, 0.50)' }, // warm yellow
-  { fill: '#638BAE', rim: 'rgba(54, 82, 110, 0.50)' }, // soft blue
-  { fill: '#A87440', rim: 'rgba(90, 56, 26, 0.50)' },  // earthy brown
-  { fill: '#6E9A69', rim: 'rgba(56, 86, 52, 0.50)' },  // sage green
-  { fill: '#D47F8E', rim: 'rgba(128, 62, 76, 0.50)' }, // soft pink
-];
 
 function clamp(v: number, min: number, max: number): number {
   return v < min ? min : v > max ? max : v;
@@ -191,7 +184,7 @@ function buildKoiShadow(img: HTMLImageElement): HTMLCanvasElement {
   if (tctx) {
     tctx.drawImage(img, 0, 0, sw, sh);
     tctx.globalCompositeOperation = 'source-in';
-    tctx.fillStyle = 'rgba(20, 44, 42, 0.82)';
+    tctx.fillStyle = pond.koiShadow;
     tctx.fillRect(0, 0, sw, sh);
   }
 
@@ -936,12 +929,12 @@ export function initWatercolorPond(els: PondElements): PondController {
         else ctx.lineTo(rx, ry);
       }
       ctx.closePath();
-      ctx.strokeStyle = `rgba(245, 250, 249, ${ringAlpha.toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${pond.lightRing}, ${ringAlpha.toFixed(3)})`;
       ctx.lineWidth = 1.65 - ringP * 0.95;
       ctx.stroke();
 
       // Faint outer watercolor shadow ring
-      ctx.strokeStyle = `rgba(56, 94, 92, ${(ringAlpha * 0.42).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(${pond.darkRing}, ${(ringAlpha * 0.42).toFixed(3)})`;
       ctx.lineWidth = 0.85;
       ctx.stroke();
     }
@@ -958,12 +951,12 @@ export function initWatercolorPond(els: PondElements): PondController {
     // Subtle shadow underneath falling or floating crumb
     if (p.state === 'falling') {
       const shadowAlpha = 0.16 * clamp(1 - p.z / 44, 0.15, 1) * alpha;
-      ctx.fillStyle = `rgba(38, 56, 54, ${shadowAlpha.toFixed(3)})`;
+      ctx.fillStyle = `rgba(${pond.pelletShadow}, ${shadowAlpha.toFixed(3)})`;
       ctx.beginPath();
       ctx.ellipse(p.x + 1, p.y + 1, p.radius * 0.9, p.radius * 0.72, 0, 0, Math.PI * 2);
       ctx.fill();
     } else if (p.state === 'floating') {
-      ctx.fillStyle = `rgba(32, 54, 52, ${(0.18 * alpha).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${pond.waterShadow}, ${(0.18 * alpha).toFixed(3)})`;
       ctx.beginPath();
       ctx.ellipse(p.x + 1.5, p.y + 2.2, p.radius * 0.95, p.radius * 0.75, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -981,7 +974,7 @@ export function initWatercolorPond(els: PondElements): PondController {
     ctx.lineWidth = 0.75;
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(244, 230, 200, 0.55)';
+    ctx.fillStyle = pond.pelletLight;
     ctx.beginPath();
     ctx.arc(p.x - p.radius * 0.25, drawY - p.radius * 0.25, p.radius * 0.32, 0, Math.PI * 2);
     ctx.fill();
@@ -1022,7 +1015,7 @@ export function initWatercolorPond(els: PondElements): PondController {
         const t = s.age / s.maxAge;
         const a = (1 - t) * (1 - t) * 0.055;
         if (a <= 0.004) continue;
-        ctx.fillStyle = `rgba(232, 244, 242, ${a.toFixed(3)})`;
+        ctx.fillStyle = `rgba(${pond.glint}, ${a.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, 4.5 + t * 8, 0, Math.PI * 2);
         ctx.fill();
@@ -1053,11 +1046,11 @@ export function initWatercolorPond(els: PondElements): PondController {
     }
 
     // Delicate misty celadon glaze over the whole pond water + soft shoreline rim depth
-    ctx.fillStyle = 'rgba(176, 206, 205, 0.15)';
+    ctx.fillStyle = pond.reflection;
     ctx.fillRect(0, 0, bounds.width, bounds.height);
 
     traceSmoothPondPath(ctx, bounds.polygon);
-    ctx.strokeStyle = 'rgba(34, 64, 62, 0.14)';
+    ctx.strokeStyle = pond.depth;
     ctx.lineWidth = 10;
     ctx.stroke();
 

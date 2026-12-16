@@ -14,8 +14,8 @@ const isAboutActive = currentPath.startsWith('/about');
 
 const navItems = [
   { label: 'Work', href: '/', active: isWorkActive },
-  { label: 'Play', href: '/play', active: isPlayActive },
-  { label: 'Me', href: '/about', active: isAboutActive },
+  { label: 'Play', href: '/play/', active: isPlayActive },
+  { label: 'Me', href: '/about/', active: isAboutActive },
 ];
 ---
 
@@ -25,11 +25,11 @@ const navItems = [
   style={isHome ? '--fade-delay: 1080ms; --fade-duration: 600ms;' : undefined}
 >
   <div
-    class="w-full px-4 sm:px-8 md:px-12 lg:px-[100px] py-3 sm:py-3.5 flex flex-wrap items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4"
+    class="w-full px-4 sm:px-8 md:px-12 lg:px-gutter py-3 sm:py-3.5 flex flex-wrap items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4"
   >
     <a
       href="/"
-      class="inline-flex items-center text-sm sm:text-base font-semibold text-[var(--text-emphasis)] tracking-[-0.02em] whitespace-nowrap hover:text-[var(--accent-text)] transition-colors justify-self-start shrink-0"
+      class="inline-flex items-center text-sm sm:text-base font-semibold text-[var(--text-emphasis)] tracking-heading whitespace-nowrap hover:text-[var(--accent-text)] transition-colors justify-self-start shrink-0"
       aria-label="Fanindra Maharana | Home"
     >
       Fanindra Maharana
@@ -43,7 +43,7 @@ const navItems = [
           class={`px-2.5 sm:px-4 py-1.5 min-h-[36px] inline-flex items-center justify-center rounded-full text-sm transition-all ${
             item.active
               ? 'y2k-pill-accent font-semibold'
-              : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-emphasis)] hover:bg-black/[0.04]'
+              : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-emphasis)] hover:bg-[var(--nav-hover)]'
           }`}
         >
           {item.label}

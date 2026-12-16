@@ -1,8 +1,13 @@
 ---
+import { tileImage } from '../utils/projectImageSize';
+import { funItems } from '../data/funItems';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlaygroundSphere from '../components/interactions/PlaygroundSphere';
+
+const tiles = await Promise.all(funItems.flatMap(item => item.coverImage ? [tileImage(item.coverImage)] : []));
 ---
 
-<BaseLayout title="Fanindra Maharana | Playground" currentPath="/play" fullBleed={true} hideFooter={true}>
-  <PlaygroundSphere client:load />
+<BaseLayout title="Design Playground | Fanindra Maharana" description="Browse Fanindra Maharana’s side projects, interaction experiments, usability studies and Framer templates in an interactive gallery." currentPath="/play" fullBleed={true} hideFooter={true}>
+  <h1 class="sr-only">Design playground</h1>
+  <PlaygroundSphere tiles={tiles} client:load />
 </BaseLayout>

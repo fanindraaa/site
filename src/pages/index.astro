@@ -5,7 +5,10 @@ import ExplorationLinkCard from '../components/cards/ExplorationLinkCard.astro';
 import HoprCaseStudies from '../components/hopr/HoprCaseStudies.astro';
 import { HeroText } from '../components/hero/HeroText';
 import { getAllProjects } from '../utils/projects';
+import { getImage } from 'astro:assets';
+import portrait from '../../public/images/me.webp';
 
+const avatar = await getImage({ src: portrait, width: 96, height: 96, format: 'webp', quality: 85 });
 const allProjects = getAllProjects();
 
 const hoprProjects = allProjects.filter(
@@ -16,19 +19,21 @@ const archiveProjects = allProjects.filter(
 );
 ---
 
-<BaseLayout title="Fanindra Maharana" currentPath="/">
+<BaseLayout title="Fanindra Maharana | Product Designer" currentPath="/">
   <div class="space-y-12 sm:space-y-16">
     <section class="w-full max-w-5xl mx-auto min-h-[40vh] flex flex-col items-center justify-center overflow-visible" aria-label="Introduction">
-      <HeroText client:load />
+      <HeroText avatarSrc={avatar.src} client:load />
     </section>
 
     <section class="space-y-7 sm:space-y-8 home-fade-in" style="--fade-delay: 1140ms; --fade-duration: 800ms;" aria-labelledby="heading-hopr">
       <div class="flex flex-col gap-2">
         <h2
           id="heading-hopr"
-          class="text-lg font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]"
+          class="text-base sm:text-section font-semibold tracking-heading text-[var(--text-emphasis)]"
         >
-          Featured work from Hopr
+          <a href="/projects/hopr/" class="hover:text-[var(--accent-text)] transition-colors">
+            Featured work from Hopr <span aria-hidden="true">→</span>
+          </a>
         </h2>
       </div>
 
@@ -39,7 +44,7 @@ const archiveProjects = allProjects.filter(
       <div class="flex flex-col gap-2">
         <h2
           id="heading-archive"
-          class="text-lg font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]"
+          class="text-base sm:text-section font-semibold tracking-heading text-[var(--text-emphasis)]"
         >
           Some of my previous work
         </h2>
@@ -60,9 +65,9 @@ const archiveProjects = allProjects.filter(
         ))}
         <div class="break-inside-avoid mb-6 sm:mb-8">
           <ExplorationLinkCard
-            title="See more of my work, explorations here →"
+            title="Explore my playground →"
             badge="Playground"
-            href="/play"
+            href="/play/"
             coverImage="/images/play/play.webp"
             coverAlt="Playground"
             cursorText="Visit playground"

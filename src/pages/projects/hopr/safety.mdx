@@ -1,11 +1,13 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
 title: "Safety, SOS, Reporting & Blocking"
-subtitle: "Designing for safer, more confident carpooling"
-overview: "Carpooling is built on trust between everyday commuters. We complemented user verification with an integrated safety experience on Hopr. Designed ways to get help, report behaviour and block unwanted future interactions across the carpooling journey"
+subtitle: "Making help easy to find before, during and after a ride"
+description: "Designing SOS, private reporting, blocking and live ride sharing for Hopr commuters before, during and after a carpool."
+overview: "I designed Hopr’s Safety Centre, reporting and blocking flows, and live ride sharing. Each tool needed to be easy to reach at the point in a journey when someone might need it."
 coverImage: "/images/work/safety/cover.webp"
+coverAlt: "Hopr Safety Centre with SOS and reporting options during a ride"
 role: "Product Designer"
-timeline: "September 2026"
+timeline: "Sep 2026"
 status: "Shipped"
 caseStudyType: "default"
 order: 4
@@ -14,32 +16,62 @@ parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-> Adding case study soon
+<section id="overview">
+## The challenge
 
-{/* <section id="overview">
-  ![Three safety UI crops](/images/work/placeholder.jpeg "Three UI crops covering reporting from chat, the active-ride Safety Center and post-ride feedback. Include a small evidence annotation describing the documented incident pattern.")
+Verification helps commuters know who they’re travelling with. It can’t tell them what to do if a conversation makes them uncomfortable, or how to get help once they’re in someone else’s vehicle.
+
+As Hopr grew, I worked on making assistance available throughout a ride. The challenge was to give people **a clear next step even under pressure**, whether they needed immediate help or wanted to raise a concern later.
+
+![Safety Centre, reporting options and shared trip tracking](/images/work/safety/mockups/safety-overview.webp)
 </section>
 
-<section id="active-ride">
-  ## Immediate help belonged within the active ride
+<section id="access">
+## Where would someone look for help?
 
-  I placed SOS and reporting in the active-ride Safety Center, with SOS available 24/7. These actions became part of the ride experience, giving users a relevant place to turn when they needed help. Guests could also share a live ride link so friends or family could follow their journey.
+I compared the safety and reporting flows in Rapido, Uber, Namma Yatri, Lyft and Grab. I looked at when each product offered assistance and how it handled different kinds of concerns.
 
-  ![Active-ride Safety Center and ride-link sharing](/images/work/placeholder.jpeg "The active-ride entry point opening the Safety Center, with ride-link sharing alongside it. Annotate where each action starts and what it enables.")
+I mapped those needs to three moments in a Hopr ride.
+
+- Before the ride, someone might want to report a conversation from their match details.
+- During the ride, they might need immediate access to SOS.
+- After the ride, they might want to leave feedback or prevent another match.
+
+![Report action in match details and SOS in the Safety Centre](/images/work/safety/mockups/entry.webp "Before pickup, the report action sits beside the match. During a ride, the Safety Centre gives direct access to SOS.")
+
+We placed entry points in each of those contexts so people could act from the screen they were already using.
 </section>
 
-<section id="reporting">
-  ## Reporting stayed private; blocking remained a choice
+<section id="reporting-blocking">
+## Reporting and blocking are separate choices
 
-  The reporting flow collected a reason and additional details while keeping the report private from the other person. After submitting, users could choose to block that person to prevent unwanted future interactions, with the option to unblock later. Reporting documented the behaviour for Hopr, while blocking gave the user a separate choice about future interaction.
+During an active ride, the Safety Centre brings together SOS and reporting. I designed a short list of reasons and an optional description so people could explain a concern without writing everything from scratch.
 
-  ![Report reason, additional details and optional block](/images/work/placeholder.jpeg "Report reason → additional details → optional block. Annotations: “Report hidden from the other person” and “Blocking is optional and reversible.”")
+A host travelling with several guests first chooses whom to report. When someone opens the flow from a specific person’s match details, we already know who the report concerns and skip that step.
+
+The other person can’t see the report. **People can report someone without blocking them.** If they do choose to block, they can revisit that decision later in their blocked list.
+
+![Safety concern reasons and submitted report with an optional block button](/images/work/safety/mockups/report.webp "After submitting a report, the commuter can block the other person or finish without blocking.")
+
+We also connected reporting to post-ride feedback. When someone gives a one- or two-star rating and selects a safety concern, Hopr automatically creates a report for a team member to follow up on.
+
+![Block confirmation and blocked users list](/images/work/safety/mockups/block.webp "Blocking takes a separate confirmation. Commuters can undo it from their blocked list.")
 </section>
 
-<section id="feedback">
-  ## Safety feedback led to human follow-up
+<section id="tracking-follow-up">
+## Sharing a ride with someone outside Hopr
 
-  When a low rating included a safety-related reason, it automatically created a report and prompted a follow-up call from Hopr. This gave post-ride feedback a direct connection to the support team. A concern raised through the rating flow could lead to further conversation and context, instead of ending with the rating itself.
+Guests can send friends or family a live tracking link that opens in a browser. I designed the page for the time spent waiting as well as the journey itself.
 
-  ![Low rating with a safety reason leading to follow-up](/images/work/placeholder.jpeg "Low rating + safety reason → automatic report → Hopr follow-up. Show the actual reason chips and the resulting reporting state.")
-</section> */}
+Before pickup, the page shows whether the host has started or is running late. It then shows when the guest joins the ride and when the trip ends. That gives someone following along a way to tell what’s happening without repeatedly checking in with the guest.
+
+![Tracking link after departure, pickup and arrival](/images/work/safety/mockups/tracking.webp "The shared page updates when the host starts, the guest joins and the ride ends.")
+</section>
+
+<section id="results">
+## Outcome
+
+Since launch, we’ve seen guests share tracking links and commuters use the reporting and blocking tools. I can’t share usage figures, and usage alone doesn’t tell us whether people feel safer.
+
+The most important design decision for me was **keeping help within reach after a ride ends**. Someone who didn’t feel comfortable raising a concern during the trip can still do so through ordinary ride feedback.
+</section>

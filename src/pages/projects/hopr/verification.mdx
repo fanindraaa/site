@@ -1,13 +1,14 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
 title: "Verification"
-subtitle: "Opening up verified carpooling beyond work email without compromising trust"
-overview: "Designing Hopr’s verification journeys as we expanded beyond corporate users. Work email remained the primary route, while ID-based and LinkedIn verification created alternatives for people it couldn’t serve. The challenge was to make those alternatives understandable while keeping verification central to joining the network"
+subtitle: "How nearly one in three verified commuters joined without work email"
+description: "How Hopr opened carpooling to people without work email. By December 2026, about 30% of verified commuters had joined through another route."
+overview: "I redesigned verification as Hopr expanded beyond corporate commuters. Work email remained the fastest route. For everyone else, we introduced a way to verify identity and show where they worked or studied."
 coverImage: "/images/work/verification/cover.webp"
-coverAlt: "Hopr verification experience"
+coverAlt: "Hopr verification badge"
 role: "Product Designer"
-timeline: "Jan 2026 - present"
-status: "Ongoing Project"
+timeline: "Mar - Dec 2026"
+status: "Shipped"
 caseStudyType: "featured"
 order: 2
 scope: "Product Design, Trust & Verification, Onboarding"
@@ -15,40 +16,121 @@ parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-> Adding case study soon
+<section id="overview">
+## The challenge
 
-{/* <section id="overview">
-  ![Verification entry screen and available methods](/images/work/placeholder.jpeg "Final verification entry screen beside the email and alternative paths. Label the available methods and where each journey begins.")
+When you carpool, you’re getting into another commuter’s personal vehicle. Knowing who you’ll be travelling with matters. At launch, Hopr was open to corporate professionals, and a work email gave us a straightforward way to confirm where someone worked.
+
+As more people wanted to join, we found that **having a job didn’t always mean having a work email**. Over several iterations, I worked on ways for these commuters to verify their details while keeping the experience familiar for people already using Hopr.
+
+![Work email, alternative verification and proof of association](/images/work/verification/mockups/verification-overview.webp)
 </section>
 
 <section id="barriers">
-  ## Company association didn’t always mean a usable work email
+## Where the email flow broke down
 
-  Some people preferred not to share their work email, while some organisations blocked external OTP emails. These users could have a valid company association and still struggle with the available verification method. We introduced work-ID verification so they could provide that association through another form of proof.
+The original flow was simple. Enter a work email, receive a one-time password and use it to get verified.
 
-  ![Documented barriers and the work-ID alternative](/images/work/placeholder.jpeg "The two documented barriers alongside the work-ID alternative. Annotations: “Prefers not to share work email” and “Organisation blocks external OTPs.”")
+Some people were reluctant to share their work address with a consumer app. Some organisations blocked emails containing external verification codes. Others issued employees an ID card but no official email address.
+
+In all three cases, an eligible commuter could get stuck during onboarding. We started accepting organisation-issued ID cards as another way to confirm where people worked. That solved the immediate problem and created a new one for the support team.
+
+![Work email entry, one-time code and disposable email warning](/images/work/verification/mockups/email.webp "People can switch methods if the code doesn’t arrive or their email address isn’t accepted.")
 </section>
 
 <section id="manual-verification">
-  ## Manual verification needed a place inside the product
+## Moving manual review into the app
 
-  Calls and WhatsApp worked when verification volumes were smaller, but became harder to scale as Hopr grew. I designed the move to in-app submission, where users could upload ID images and continue the conversation with an agent. This brought the submission journey into Hopr while retaining manual review.
+At first, **verification happened over support calls and WhatsApp** for anyone using an ID card. Users shared their ID cards, and our team reviewed them manually. This was manageable when the number of requests was relatively small.
 
-  ![Evolution from calls and WhatsApp to in-app submission](/images/work/placeholder.jpeg "A compact evolution strip: calls / WhatsApp → in-app document submission → agent review. Caption: “Submission moved into the app; review stayed with agents.”")
+As Hopr grew, however, coordinating verification outside the product became increasingly cumbersome. People had to leave the app, start a conversation and share documents without a structured in-app journey.
+
+We moved the experience into Hopr's support system, allowing users to submit ID images and interact with an agent directly. We also introduced LinkedIn as an additional way to provide proof of association. The review was still manual, but users now had a more direct way to complete it.
+
+<HoprComparison
+  folder="verification"
+  name="options"
+  title="Verification methods"
+  beforeAlt="Callback and WhatsApp verification"
+  afterAlt="Work or college ID and LinkedIn profile options"
+  caption="Commuters could submit proof in Hopr instead of arranging a call or sending documents over WhatsApp."
+/>
 </section>
 
-<section id="sequence">
-  ## More proof options still needed a clear sequence
+<section id="broader-audience">
+## Verifying students, freelancers and other commuters
 
-  The next expansion included freelancers, contract employees, students and medical professionals, making alternatives to company email increasingly important. We kept work-email OTP as the primary path and required Aadhaar before ID-based or LinkedIn verification on the alternate path. The experience needed to make that sequence clear, including the Aadhaar prerequisite before asking for additional proof.
+Hopr was expanding to include college students, freelancers, teachers, medical professionals, contractors and government employees. A flow built around corporate employment made little sense for someone with a college ID or a hospital badge.
 
-  ![Verification branching flow](/images/work/placeholder.jpeg "The actual branching flow, with Aadhaar shown specifically within the alternate route. Use annotations for prerequisites and accepted proof rather than explaining every eligibility rule in body text.")
+We separated the alternative route into two checks. Each answers a different question for the person reviewing the application.
+
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+  <div class="border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-6">
+    <p class="!mb-2 text-sm font-semibold text-[var(--text-emphasis)]">Proof of identity</p>
+    <p class="!mb-0 text-sm text-[var(--text-secondary)]">Aadhaar verification to establish who the person is.</p>
+  </div>
+  <div class="border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-6">
+    <p class="!mb-2 text-sm font-semibold text-[var(--text-emphasis)]">Proof of association</p>
+    <p class="!mb-0 text-sm text-[var(--text-secondary)]">A work or college ID, or LinkedIn, to establish their association.</p>
+  </div>
+</div>
+
+Work email remained the quickest route. Anyone using the alternative could verify their identity with Aadhaar, then choose the document or profile that best represented where they worked or studied.
+
+![Other ways to get verified and the two checks for people without work email](/images/work/verification/mockups/eligibility.webp "The entry point shows who can use the alternative path and what they’ll need to provide.")
+</section>
+
+<section id="progressive-education">
+## Explaining the Aadhaar request
+
+Asking someone for their Aadhaar number is a big step. I didn’t want a tap on “Verify another way” to take them straight to an empty number field.
+
+We introduced a few short screens to **explain what we’d ask for and why**. The first reassures people that they can join without a work email. The next explains the identity check and shows what proof of work or study they’ll need afterwards.
+
+<MediaGrid columns={3}>
+  ![Two-step verification overview](/images/work/verification/mockups/intro.webp "You can join without a work email.")
+  ![Aadhaar identity check](/images/work/verification/mockups/identity.webp "Aadhaar confirms your identity.")
+  ![Proof of association options](/images/work/verification/mockups/association.webp "A work ID, college ID or LinkedIn profile shows your association.")
+</MediaGrid>
+
+We also illustrated students, teachers and healthcare professionals on the entry screen. I wanted someone opening Hopr for the first time to recognise that they belonged there too.
+</section>
+
+<section id="complete-journey">
+## Showing what’s complete and what’s left
+
+After the education screens, the user enters their Aadhaar details and completes identity verification. I designed the experience to make the status of that first requirement clear, including the loading state, validation messages and successful verification.
+
+Once Aadhaar is verified, the next screen confirms their identity and asks for proof of association. From there, users can choose an organisation-issued ID or LinkedIn profile and continue with manual review.
+
+I kept those steps separate so people could see what they had completed and what remained, even while they waited for an agent to review their documents.
+
+![Aadhaar entry, explanation and verified identity state](/images/work/verification/mockups/aadhaar.webp "Once Aadhaar is verified, the identity check stays visible above the remaining document options.")
+</section>
+
+<section id="equal-membership">
+## The same access for every verified commuter
+
+I wanted to avoid making the alternative route feel like a lower tier of membership. **Every verified commuter gets the same features and incentives.** How someone verifies has no effect on how Hopr matches them with other commuters.
+
+What changes is the association on their profile. A student might show their college, a healthcare professional their hospital and an employee their company. That gives other commuters a useful detail about the person they’ll meet.
 </section>
 
 <section id="results">
-  ## About 30% of verified users came through manual methods
+## Outcome
 
-  Approximately 30% of verified users came through manual verification, with the remainder using work email. That made the alternative route a substantial part of how people joined Hopr. Supporting different ways to verify had become an important part of accommodating the product’s broader audience.
+By December 2026, **about 30% of verified users** had joined through a route other than work email. Here’s how the two routes compared across all verified users.
 
-  ![Method share of verified users](/images/work/placeholder.jpeg "A method-share bar showing approximately 30% manual verification and 70% work email. Caption: “Share of verified users at the time of reporting.”")
-</section> */}
+<div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+  <div class="border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-6">
+    <p class="!mb-1 text-4xl font-semibold tracking-heading text-[var(--text-emphasis)]">70%</p>
+    <p class="!mb-0 text-sm font-semibold text-[var(--text-emphasis)]">Work email</p>
+  </div>
+  <div class="border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-6">
+    <p class="!mb-1 text-4xl font-semibold tracking-heading text-[var(--text-emphasis)]">30%</p>
+    <p class="!mb-0 text-sm font-semibold text-[var(--text-emphasis)]">Alternative verification</p>
+  </div>
+</div>
+
+That share changed how I thought about the fallback we’d once handled over WhatsApp. It had become a main way into Hopr. The most useful change was giving people a practical way to meet the requirements with credentials they already had.
+</section>

@@ -3,7 +3,7 @@ import type { Project } from '../../types/project';
 import { splitCommaList } from '../../utils/media';
 import { partitionProjectsByFeatured } from '../../utils/projects';
 import ProjectCard from '../cards/ProjectCard.astro';
-import ExplorationLinkCard from '../cards/ExplorationLinkCard.astro';
+// import ExplorationLinkCard from '../cards/ExplorationLinkCard.astro';
 
 interface Props {
   projects: Project[];
@@ -34,7 +34,7 @@ const { featured, others } = partitionProjectsByFeatured(projects);
 )}
 
 <div class="space-y-6 pt-8 sm:pt-10 border-t border-[var(--border-default)]">
-  <h3 class="text-base font-semibold tracking-[-0.02em] text-[var(--text-emphasis)]">
+  <h3 class="text-base font-semibold tracking-heading text-[var(--text-emphasis)]">
     More from Hopr
   </h3>
 
@@ -51,15 +51,17 @@ const { featured, others } = partitionProjectsByFeatured(projects);
         />
       </div>
     ))}
+    {/* Restore alongside _explorations.astro when the gallery is ready.
     <div class="break-inside-avoid mb-6 sm:mb-8">
       <ExplorationLinkCard
-        title="See more of my Hopr explorations here →"
+        title="Explore more Hopr concepts →"
         badge="Explorations"
         href="/projects/hopr/explorations/"
-        coverImage="/images/hopr_exp.webp"
+        coverImage="/images/work/hopr-more/hopr_exp.webp"
         coverAlt="Hopr Explorations"
         cursorText="View explorations"
       />
     </div>
+    */}
   </div>
 </div>

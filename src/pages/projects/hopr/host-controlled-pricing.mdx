@@ -1,13 +1,14 @@
 ---
 layout: ../../../layouts/CaseStudyLayout.astro
-title: "Custom Pricing — Host Controlled"
-subtitle: "Giving experienced hosts more control over their earnings"
-overview: "Introducing custom pricing as a privilege for experienced Hosts, with a more intuitive way to set prices and understand what those prices translate to in actual earnings"
+title: "Host-controlled pricing"
+subtitle: "Helping hosts see what a change in fare means"
+description: "How a pricing slider helps Hopr hosts compare fares and understand the trade-off between earnings per guest and filling seats."
+overview: "I designed a way for experienced Hopr hosts to set their own rate per kilometre, see what a guest would pay and weigh the potential effect on their earnings."
 coverImage: "/images/work/price-setting/cover.webp"
-coverAlt: "Hopr app screens showing a ride in progress and upcoming rides"
+coverAlt: "Hopr pricing slider showing the selected rate per kilometre"
 role: "Product Designer"
 timeline: "Nov - Dec 2026"
-status: "Shipping Soon"
+status: "Limited rollout"
 caseStudyType: "default"
 order: 6
 scope: "Product Design, Pricing & Monetisation, Host Experience"
@@ -15,24 +16,48 @@ parentTitle: "Hopr"
 parentHref: "/projects/hopr/"
 ---
 
-> Adding case study soon
+<section id="overview">
+## The challenge
 
-{/* <section id="overview">
-  ![Final pricing screen with slider](/images/work/placeholder.jpeg "Final pricing screen, with the slider and selected ₹/km value in focus. Put the eligibility and initial rollout details in a short caption.")
+Hopr set a standard rate for how much a host could recover per kilometre. That kept things simple for new hosts. As people started offering rides regularly, we saw an opportunity to give them more flexibility over their commute earnings.
+
+We decided to unlock custom pricing after a host completed a set number of rides. The first version went to a small group of eligible hosts.
+
+My main design question was **how to connect a rate per kilometre to a real ride**. What would a guest pay, and how might that affect the host’s chances of filling a seat?
+
+![Default rate slider and guest fare estimate](/images/work/price-setting/mockups/price.webp "At ₹9 per kilometre, a seven-kilometre ride costs the guest ₹63.")
 </section>
 
-<section id="introduction">
-  ## Introducing the capability was part of designing the control
+<section id="price-exploration">
+## Showing the fare alongside the slider
 
-  The introduction needed to explain both what had unlocked and what the Host could now change. I paired that explanation with “Show me how” and “Remind me later,” giving Hosts a way to explore the feature immediately or defer it. This made the new control something the experience introduced explicitly.
+A rate in ₹/km is easy to change with a slider. Working out what that rate means for a particular journey takes a little more effort.
 
-  ![Unlock message beside the pricing screen](/images/work/placeholder.jpeg "The unlock message beside the pricing screen. Annotate how the explanation connects to the action available on the next screen.")
+I paired the slider with **an example guest fare for a given distance**. As the host moves the slider, the estimate changes with it. They can compare the default rate with a lower or higher one before committing.
+
+![Three rates and their estimated guest fares for a seven-kilometre ride](/images/work/price-setting/mockups/pricing-overview.webp)
+
+I kept the trade-off beside the control. A lower fare might help fill more seats. A higher fare could earn the host more per guest, but fewer people might take the ride.
+
+![Estimated fares of ₹56, ₹63 and ₹70](/images/work/price-setting/mockups/fares.webp "For the same distance, each fare comes with guidance about the chance of filling seats.")
 </section>
 
-<section id="rate">
-  ## The selected value needed to read as a rate
+<section id="price-confirmation">
+## Giving flexibility without surprising guests
 
-  Understanding ₹/km was central to using the feature: the number represented a rate per kilometre, rather than the total for a ride. The control paired the selected value with its unit as the Host adjusted the slider. The planned short usability check focused on understanding the rate, changing it and recalling the selected value.
+I added a confirmation step so hosts could review the new rate before applying it. We also had to account for guests who had already agreed to a fare.
 
-  ![Slider changing the displayed rate](/images/work/placeholder.jpeg "A short recording of the slider changing the displayed rate. Keep the unit visible throughout and use a brief caption to explain what the number represents.")
-</section> */}
+**A confirmed booking locks the rate.** The host can’t change the price while that booking is in place, so the guest keeps the fare they accepted.
+
+For guests still comparing rides, the match listing shows when a host has adjusted their price, including when they’ve lowered their fare.
+
+![Lower rate confirmation, active booking restriction and guest match listing](/images/work/price-setting/mockups/lock.webp "Hosts review the change before saving. Confirmed rides keep their rate, and guests browsing matches can see a reduced fare.")
+</section>
+
+<section id="results">
+## Outcome
+
+We rolled out custom pricing to a selected group of hosts. It’s too early to tell how often they’ll change their rates or what effect that will have on earnings and filled seats.
+
+The part I’d look at first is whether seeing the guest fare helps hosts decide when it makes sense to change the default rate.
+</section>

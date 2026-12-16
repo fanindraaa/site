@@ -8,6 +8,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "audit:site": "astro build && node scripts/audit-site.mjs",
     "check": "astro check && tsc --noEmit",
     "astro": "astro"
   },

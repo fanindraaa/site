@@ -1,4 +1,5 @@
 ---
+import { projectImageSize } from '../../utils/projectImageSize';
 import type { CursorIconName } from '../interactions/CustomCursor';
 import { resolveAspect } from '../../utils/media';
 
@@ -39,6 +40,7 @@ const fallbackAspectClass = resolvedAspect.hasAspect ? resolvedAspect.className 
 >
   {coverImage ? (
     <img
+      {...await projectImageSize(coverImage, '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw')}
       src={coverImage}
       alt={coverAlt}
       style={resolvedAspect.style}
@@ -55,7 +57,7 @@ const fallbackAspectClass = resolvedAspect.hasAspect ? resolvedAspect.className 
     >
       <div
         class="pointer-events-none absolute inset-0 opacity-50"
-        style="background-image: radial-gradient(rgba(17, 17, 20, 0.08) 1px, transparent 1px); background-size: 16px 16px;"
+        style="background-image: radial-gradient(var(--border-card) 1px, transparent 1px); background-size: 16px 16px;"
         aria-hidden="true"
       ></div>
 
@@ -80,7 +82,7 @@ const fallbackAspectClass = resolvedAspect.hasAspect ? resolvedAspect.className 
   )}
 
   <div class="min-w-0">
-    <h3 class="text-base sm:text-[17px] font-semibold tracking-[-0.02em] text-[var(--text-emphasis)] leading-snug group-hover:text-[var(--accent-text)] transition-colors">
+    <h3 class="text-base font-semibold tracking-heading text-[var(--text-emphasis)] leading-snug group-hover:text-[var(--accent-text)] transition-colors">
       {title}
     </h3>
   </div>

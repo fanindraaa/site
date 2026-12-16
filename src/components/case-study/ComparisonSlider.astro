@@ -1,4 +1,5 @@
 ---
+import { projectImageSize } from '../../utils/projectImageSize';
 import ComparisonSliderReact, {
   type ComparisonEffectSide,
   type ComparisonMaxWidth,
@@ -50,17 +51,22 @@ const {
 
 const resolvedBeforeSrc = beforeSrc ?? before;
 const resolvedAfterSrc = afterSrc ?? after;
+const [beforeImage, afterImage] = await Promise.all(
+  [resolvedBeforeSrc, resolvedAfterSrc].map(src => projectImageSize(src))
+);
 const normalizedAspect = aspect?.startsWith('aspect-[')
   ? aspect.slice('aspect-['.length, -1)
-  : aspect;
+  : aspect ?? (beforeImage.width ? `${beforeImage.width}/${beforeImage.height}` : undefined);
 ---
 
 <figure class="media-wide my-10 sm:my-14 mx-0 w-full">
   <ComparisonSliderReact
     client:visible
     beforeSrc={resolvedBeforeSrc}
+    beforeImage={beforeImage}
     beforeAlt={beforeAlt}
     afterSrc={resolvedAfterSrc}
+    afterImage={afterImage}
     afterAlt={afterAlt}
     aspect={normalizedAspect}
     maxWidth={maxWidth}

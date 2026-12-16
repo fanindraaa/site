@@ -111,7 +111,7 @@ export const GradualBlur = ({
       ]
         .filter(Boolean)
         .join(' ');
-      const mask = `linear-gradient(${direction}, transparent ${((i / count) * 100).toFixed(2)}%, #000 ${(((i + 1) / count) * 100).toFixed(2)}%)`;
+      const mask = `linear-gradient(${direction}, transparent ${((i / count) * 100).toFixed(2)}%, var(--mask-ink) ${(((i + 1) / count) * 100).toFixed(2)}%)`;
       steps.push({
         position: 'absolute',
         inset: 0,
@@ -128,7 +128,7 @@ export const GradualBlur = ({
       const u = k / 8;
       const t = shape(u);
       const alpha = t * t * t * (t * (t * 6 - 15) + 10);
-      return `rgba(0, 0, 0, ${alpha.toFixed(3)}) ${(u * 100).toFixed(1)}%`;
+      return `rgb(var(--mask-channels) / ${alpha.toFixed(3)}) ${(u * 100).toFixed(1)}%`;
     }).join(', ');
     const tintMask = `linear-gradient(${direction}, ${stops})`;
     const wash: CSSProperties | null =
@@ -157,6 +157,7 @@ export const GradualBlur = ({
     const scroller = findScroller(container, root, target, vertical);
     if (!scroller) return undefined;
     const element = scroller instanceof Element ? scroller : null;
+    let lastReveal = '';
     const start = edge === 'top' || edge === 'left';
 
     const update = () => {
@@ -168,7 +169,7 @@ export const GradualBlur = ({
         : vertical
           ? window.scrollY
           : window.scrollX;
-      const limit = element
+      const limit = start ? 0 : element
         ? vertical
           ? element.scrollHeight - element.clientHeight
           : element.scrollWidth - element.clientWidth
@@ -178,7 +179,11 @@ export const GradualBlur = ({
       const box = root.getBoundingClientRect();
       const reach = Math.max(vertical ? box.height : box.width, 1);
       const room = start ? offset : limit - offset;
-      root.style.setProperty('--gradual-blur-reveal', clamp01(room / reach).toFixed(3));
+      const reveal = clamp01(room / reach).toFixed(3);
+      if (reveal !== lastReveal) {
+        root.style.setProperty('--gradual-blur-reveal', reveal);
+        lastReveal = reveal;
+      }
     };
 
     update();

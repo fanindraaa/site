@@ -1,14 +1,14 @@
 ---
-import { resolveMaxWidth, splitCommaList, type MaxWidthProp } from '../../utils/media';
+import { projectImageSize } from '../../utils/projectImageSize';
+import { resolveMaxWidth, type MaxWidthProp } from '../../utils/media';
 
 interface Props {
   parentTitle?: string;
   title: string;
   subtitle: string;
   overview?: string;
-  role?: string;
+  status?: string;
   timeline?: string;
-  scope?: string;
   coverImage?: string;
   coverAlt?: string;
   coverCaption?: string;
@@ -20,9 +20,8 @@ const {
   title,
   subtitle,
   overview,
-  role,
+  status,
   timeline = '2026',
-  scope = 'Product Design, Systems',
   coverImage,
   coverAlt,
   coverCaption,
@@ -32,7 +31,6 @@ const {
 const { className: coverMaxWidthClass, style: coverMaxWidthStyle } =
   resolveMaxWidth(coverMaxWidth);
 
-const roleItems = splitCommaList(role || scope, 2);
 const displayTitle =
   parentTitle &&
   parentTitle.toLowerCase() !== 'work' &&
@@ -46,10 +44,12 @@ const displayTitle =
     <figure class="m-0 w-full overflow-hidden">
       <img
         src={coverImage}
+        {...await projectImageSize(coverImage)}
         alt={coverAlt || `${title} cover image`}
         class:list={['w-full h-auto block', coverMaxWidthClass]}
         style={coverMaxWidthStyle}
         loading="eager"
+        fetchpriority="high"
         decoding="async"
       />
       {coverCaption && (
@@ -61,12 +61,12 @@ const displayTitle =
   )}
 
   <div class="max-w-2xl mx-auto pt-12 space-y-8">
-    <h1 class="font-semibold tracking-[-0.02em] text-[var(--text-secondary)] text-xl max-w-2x">
+    <h1 class="font-semibold text-[var(--text-secondary)] text-base sm:text-lg max-w-2xl">
       {displayTitle}
     </h1>
     <div class="space-y-3">
       {subtitle && (
-        <p class="text-2xl sm:text-5xl text-balance font-semibold tracking-[-0.01em] text-[var(--text-emphasis)] leading-[1.08]">
+        <p class="text-intro sm:text-4xl text-balance font-semibold text-[var(--text-emphasis)] leading-title">
           {subtitle}
         </p>
       )}
@@ -77,26 +77,27 @@ const displayTitle =
       )}
     </div>
 
-    <div class="grid grid-cols-2 gap-6 pt-6 text-sm">
+    <div class="grid grid-cols-2 gap-5 pt-5 border-t border-[var(--border-default)] text-sm">
       <div class="space-y-1.5">
-        <span class="block text-sm font-semibold text-[var(--text-tertiary)]">
-          My Role
-        </span>
-        <div class="space-y-0.5 text-[var(--text-emphasis)] font-medium">
-          {roleItems.map((item) => (
-            <span class="block">{item}</span>
-          ))}
-        </div>
-      </div>
-
-      <div class="space-y-1.5">
-        <span class="block text-sm font-semibold text-[var(--text-tertiary)]">
+        <span class="block text-sm text-[var(--text-tertiary)]">
           Timeline
         </span>
         <span class="block text-[var(--text-emphasis)] font-medium">
           {timeline}
         </span>
       </div>
+      {status && (
+        <div class="space-y-1.5">
+          <span class="block text-[var(--text-tertiary)]">Status</span>
+          <span class="block text-[var(--text-emphasis)]">{status}</span>
+        </div>
+      )}
     </div>
+    <a href="#results" class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]">
+      <span class="relative z-10 inline-flex gap-1.5">
+        <span>See the outcome</span>
+        <span aria-hidden="true">↓</span>
+      </span>
+    </a>
   </div>
 </header>

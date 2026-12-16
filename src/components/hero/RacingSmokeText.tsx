@@ -1,3 +1,4 @@
+import { glow, maskClear, maskInk, smokeStamps, trailStops } from '../../styles/canvasTokens';
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 interface RacingSmokeTextProps {
@@ -9,7 +10,7 @@ interface TrailPoint {
   y: number;
 }
 
-type TrailVariant = 'nitroCore' | 'cobaltJet' | 'cyanPlasma' | 'deepCobalt';
+type TrailVariant = keyof typeof trailStops;
 type TrailLayer = 'deepBlur' | 'midCore' | 'hairline';
 
 interface RacingTrail {
@@ -77,7 +78,7 @@ const smoothstep = (edge0: number, edge1: number, x: number) => {
 };
 
 /**
- * Evaluates cubic-bezier(0.23, 1, 0.32, 1) (matching `--ease-out`)
+ * Evaluates var(--ease-out) (matching `--ease-out`)
  * to synchronize visual optics with the Web Animations API launch curve.
  */
 const solveEaseOut = (u: number): number => {
@@ -183,14 +184,7 @@ let cachedSmokeStamps: HTMLCanvasElement[] | null = null;
 const getSmokeStamps = (): HTMLCanvasElement[] => {
   if (cachedSmokeStamps) return cachedSmokeStamps;
 
-  const configs: Array<{ seed: number; rgb: [number, number, number] }> = [
-    { seed: 1.7, rgb: [32, 52, 108] }, // Deep nitro cobalt mist
-    { seed: 7.3, rgb: [38, 86, 178] }, // Electric cryogenic vapor
-    { seed: 13.9, rgb: [42, 58, 96] }, // Cool steel-blue exhaust haze
-    { seed: 21.4, rgb: [54, 108, 204] }, // Luminous azure pressure mist
-  ];
-
-  cachedSmokeStamps = configs.map(({ seed, rgb }) => {
+  cachedSmokeStamps = smokeStamps.map(({ seed, rgb }) => {
     const offscreen = document.createElement('canvas');
     offscreen.width = SMOKE_STAMP_SRC_W;
     offscreen.height = SMOKE_STAMP_SRC_H;
@@ -263,30 +257,8 @@ const createGradientForTrail = (
 ): CanvasGradient => {
   const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
 
-  if (variant === 'nitroCore') {
-    grad.addColorStop(0, 'rgba(23, 65, 204, 0)');
-    grad.addColorStop(0.22, `rgba(36, 91, 255, ${(alpha * 0.48).toFixed(4)})`);
-    grad.addColorStop(0.60, `rgba(46, 138, 255, ${(alpha * 0.92).toFixed(4)})`);
-    grad.addColorStop(0.89, `rgba(92, 198, 255, ${alpha.toFixed(4)})`);
-    grad.addColorStop(1, `rgba(186, 232, 255, ${(alpha * 0.85).toFixed(4)})`);
-  } else if (variant === 'cobaltJet') {
-    grad.addColorStop(0, 'rgba(18, 52, 178, 0)');
-    grad.addColorStop(0.24, `rgba(36, 91, 255, ${(alpha * 0.52).toFixed(4)})`);
-    grad.addColorStop(0.64, `rgba(56, 122, 255, ${(alpha * 0.94).toFixed(4)})`);
-    grad.addColorStop(0.90, `rgba(112, 176, 255, ${alpha.toFixed(4)})`);
-    grad.addColorStop(1, `rgba(164, 214, 255, ${(alpha * 0.78).toFixed(4)})`);
-  } else if (variant === 'cyanPlasma') {
-    grad.addColorStop(0, 'rgba(14, 108, 214, 0)');
-    grad.addColorStop(0.26, `rgba(24, 148, 255, ${(alpha * 0.48).toFixed(4)})`);
-    grad.addColorStop(0.66, `rgba(56, 189, 255, ${(alpha * 0.90).toFixed(4)})`);
-    grad.addColorStop(0.91, `rgba(128, 224, 255, ${alpha.toFixed(4)})`);
-    grad.addColorStop(1, `rgba(210, 244, 255, ${(alpha * 0.80).toFixed(4)})`);
-  } else {
-    grad.addColorStop(0, 'rgba(12, 34, 128, 0)');
-    grad.addColorStop(0.28, `rgba(23, 65, 204, ${(alpha * 0.50).toFixed(4)})`);
-    grad.addColorStop(0.66, `rgba(36, 91, 255, ${(alpha * 0.90).toFixed(4)})`);
-    grad.addColorStop(0.90, `rgba(82, 128, 255, ${(alpha * 0.98).toFixed(4)})`);
-    grad.addColorStop(1, `rgba(126, 174, 255, ${(alpha * 0.70).toFixed(4)})`);
+  for (const [position, rgb, strength] of trailStops[variant]) {
+    grad.addColorStop(position, `rgba(${rgb}, ${(alpha * strength).toFixed(4)})`);
   }
 
   return grad;
@@ -378,10 +350,10 @@ const drawNitroJetPlume = (
   // Outer wide cobalt slipstream cone
   const outerH = textHeight * (0.38 + intensity * 0.18);
   const outerGrad = ctx.createLinearGradient(anchorX - jetLen, centerY, anchorX, centerY);
-  outerGrad.addColorStop(0, 'rgba(36, 91, 255, 0)');
-  outerGrad.addColorStop(0.55, `rgba(36, 91, 255, ${(intensity * 0.16).toFixed(4)})`);
-  outerGrad.addColorStop(0.88, `rgba(56, 152, 255, ${(intensity * 0.28).toFixed(4)})`);
-  outerGrad.addColorStop(1, 'rgba(120, 210, 255, 0)');
+  outerGrad.addColorStop(0, glow.outerStart);
+  outerGrad.addColorStop(0.55, `rgba(${glow.blue}, ${(intensity * 0.16).toFixed(4)})`);
+  outerGrad.addColorStop(0.88, `rgba(${glow.sky}, ${(intensity * 0.28).toFixed(4)})`);
+  outerGrad.addColorStop(1, glow.outerEnd);
 
   ctx.fillStyle = outerGrad;
   ctx.beginPath();
@@ -406,10 +378,10 @@ const drawNitroJetPlume = (
   const coreLen = jetLen * 0.78;
   const coreH = textHeight * (0.15 + intensity * 0.10);
   const coreGrad = ctx.createLinearGradient(anchorX - coreLen, centerY, anchorX, centerY);
-  coreGrad.addColorStop(0, 'rgba(0, 163, 255, 0)');
-  coreGrad.addColorStop(0.5, `rgba(42, 168, 255, ${(intensity * 0.24).toFixed(4)})`);
-  coreGrad.addColorStop(0.86, `rgba(148, 224, 255, ${(intensity * 0.38).toFixed(4)})`);
-  coreGrad.addColorStop(1, 'rgba(214, 245, 255, 0)');
+  coreGrad.addColorStop(0, glow.coreStart);
+  coreGrad.addColorStop(0.5, `rgba(${glow.cyan}, ${(intensity * 0.24).toFixed(4)})`);
+  coreGrad.addColorStop(0.86, `rgba(${glow.ice}, ${(intensity * 0.38).toFixed(4)})`);
+  coreGrad.addColorStop(1, glow.coreEnd);
 
   ctx.fillStyle = coreGrad;
   ctx.beginPath();
@@ -1020,14 +992,14 @@ export const RacingSmokeText: React.FC<RacingSmokeTextProps> = ({ children }) =>
       // 4. Soft boundary feathering so trails and mist never clip sharply at canvas edges
       ctx.globalCompositeOperation = 'destination-out';
       const leftFeather = ctx.createLinearGradient(0, 0, 44, 0);
-      leftFeather.addColorStop(0, 'rgba(0, 0, 0, 1)');
-      leftFeather.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      leftFeather.addColorStop(0, maskInk);
+      leftFeather.addColorStop(1, maskClear);
       ctx.fillStyle = leftFeather;
       ctx.fillRect(0, 0, 44, metrics.height);
 
       const topFeather = ctx.createLinearGradient(0, 0, 0, 18);
-      topFeather.addColorStop(0, 'rgba(0, 0, 0, 1)');
-      topFeather.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      topFeather.addColorStop(0, maskInk);
+      topFeather.addColorStop(1, maskClear);
       ctx.fillStyle = topFeather;
       ctx.fillRect(0, 0, metrics.width, 18);
 
@@ -1037,8 +1009,8 @@ export const RacingSmokeText: React.FC<RacingSmokeTextProps> = ({ children }) =>
         0,
         metrics.height
       );
-      bottomFeather.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      bottomFeather.addColorStop(1, 'rgba(0, 0, 0, 1)');
+      bottomFeather.addColorStop(0, maskClear);
+      bottomFeather.addColorStop(1, maskInk);
       ctx.fillStyle = bottomFeather;
       ctx.fillRect(0, metrics.height - 18, metrics.width, 18);
 
@@ -1135,7 +1107,7 @@ export const RacingSmokeText: React.FC<RacingSmokeTextProps> = ({ children }) =>
           ],
           {
             duration: LAUNCH_DURATION_MS,
-            easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+            easing: 'var(--ease-out)',
           }
         );
       }
@@ -1325,7 +1297,7 @@ export const RacingSmokeText: React.FC<RacingSmokeTextProps> = ({ children }) =>
       <span
         ref={nitroEchoGhostRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 font-semibold text-[#1741CC] opacity-0 mix-blend-multiply select-none"
+        className="pointer-events-none absolute inset-0 z-0 font-semibold text-[var(--accent-deep)] opacity-0 mix-blend-multiply select-none"
       >
         {children}
       </span>
@@ -1350,14 +1322,14 @@ export const RacingSmokeText: React.FC<RacingSmokeTextProps> = ({ children }) =>
       <span
         ref={nitroDeepGhostRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 font-semibold text-[#245BFF] opacity-0 mix-blend-multiply select-none"
+        className="pointer-events-none absolute inset-0 z-0 font-semibold text-[var(--accent)] opacity-0 mix-blend-multiply select-none"
       >
         {children}
       </span>
       <span
         ref={nitroCyanGhostRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 font-semibold text-[#0099FF] opacity-0 mix-blend-multiply select-none"
+        className="pointer-events-none absolute inset-0 z-0 font-semibold text-[var(--accent-cyan)] opacity-0 mix-blend-multiply select-none"
       >
         {children}
       </span>
@@ -1372,7 +1344,7 @@ export const RacingSmokeText: React.FC<RacingSmokeTextProps> = ({ children }) =>
             : isRacing
               ? `translateX(${HOVER_SETTLE_X}px)`
               : 'translateX(0px)',
-          transition: 'transform 220ms var(--ease-out), color 180ms var(--ease-out)',
+          transition: 'transform var(--duration-motion) var(--ease-out), color var(--duration-control) var(--ease-out)',
         }}
       >
         {children}
@@ -1381,10 +1353,10 @@ export const RacingSmokeText: React.FC<RacingSmokeTextProps> = ({ children }) =>
       {/* Quiet resting underline that disappears on hover when the trail starts */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 right-0 bottom-[0.06em] z-10 border-b border-dashed border-black/25"
+        className="pointer-events-none absolute left-0 right-0 bottom-[0.06em] z-10 border-b border-dashed border-[var(--border-guide)]"
         style={{
           opacity: isRacing ? 0 : 1,
-          transition: 'opacity 140ms var(--ease-out)',
+          transition: 'opacity var(--duration-brief) var(--ease-out)',
         }}
       />
     </span>
