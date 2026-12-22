@@ -47,7 +47,15 @@ const visibleSections = sections.filter((section) => section.images && section.i
             aria-label={`${section.title} image gallery`}
             class="explorations-fade-mask no-scrollbar flex overflow-x-auto pl-4 sm:pl-8 md:pl-6 pr-10 sm:pr-14 lg:pr-gutter select-none focus:outline-none"
           >
-            <div class="inline-grid grid-flow-col auto-cols-[66vw] sm:auto-cols-[320px] md:auto-cols-[340px] lg:auto-cols-[400px] grid-rows-[1fr_auto] gap-x-4 sm:gap-x-5 lg:gap-x-6 gap-y-2.5 shrink-0">
+            <div
+              class={`inline-grid grid-flow-col grid-rows-[1fr_auto] gap-x-4 sm:gap-x-5 lg:gap-x-6 gap-y-2.5 shrink-0 ${
+                section.itemSize === 'small'
+                  ? 'auto-cols-[44vw] sm:auto-cols-[200px] md:auto-cols-[220px] lg:auto-cols-[250px]'
+                  : section.itemSize === 'large'
+                    ? 'auto-cols-[84vw] sm:auto-cols-[440px] md:auto-cols-[500px] lg:auto-cols-[620px]'
+                    : 'auto-cols-[66vw] sm:auto-cols-[320px] md:auto-cols-[340px] lg:auto-cols-[400px]'
+              }`}
+            >
               {section.images.map(async (item, itemIdx) => {
                 const resolvedAspect = resolveAspect(item.aspectRatio);
                 const loadingMode = sectionIdx === 0 && itemIdx === 0 ? 'eager' : 'lazy';
@@ -55,13 +63,13 @@ const visibleSections = sections.filter((section) => section.images && section.i
 
                 return (
                   <figure
-                    class="group row-span-2 grid grid-rows-subgrid m-0"
+                    class="row-span-2 grid grid-rows-subgrid m-0"
                     data-cursor-interactive={item.cursorText ? 'true' : undefined}
                     data-cursor-text={item.cursorText}
                     data-cursor-icon={item.cursorIcon}
                   >
                     <div
-                      class={`self-end w-full overflow-hidden bg-[var(--bg-card-inner)] ${
+                      class={`self-end w-full overflow-hidden ${
                         resolvedAspect.className || (item.src ? '' : 'aspect-[16/10]')
                       }`}
                       style={resolvedAspect.style}
@@ -75,7 +83,7 @@ const visibleSections = sections.filter((section) => section.images && section.i
                             draggable="false"
                             class={`w-full ${
                               resolvedAspect.hasAspect ? 'h-full object-cover' : 'h-auto'
-                            } block transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]`}
+                            } block cursor-zoom-in`}
                             autoplay
                             loop
                             muted
@@ -85,13 +93,20 @@ const visibleSections = sections.filter((section) => section.images && section.i
                           />
                         ) : (
                           <img
-                            {...await projectImageSize(item.src, '(min-width: 640px) 400px, 66vw')}
+                            {...await projectImageSize(
+                              item.src,
+                              section.itemSize === 'small'
+                                ? '(min-width: 640px) 250px, 44vw'
+                                : section.itemSize === 'large'
+                                  ? '(min-width: 1024px) 620px, (min-width: 640px) 500px, 84vw'
+                                  : '(min-width: 640px) 400px, 66vw'
+                            )}
                             src={item.src}
                             alt={item.alt}
                             draggable="false"
                             class={`w-full ${
                               resolvedAspect.hasAspect ? 'h-full object-cover' : 'h-auto'
-                            } block transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.02]`}
+                            } block cursor-zoom-in`}
                             loading={loadingMode}
                             decoding="async"
                           />
@@ -184,6 +199,7 @@ const visibleSections = sections.filter((section) => section.images && section.i
       // Drag-to-scroll support for mouse users on desktop
       if (window.matchMedia('(pointer: fine)').matches) {
         let isDragging = false;
+        let didDrag = false;
         let startX = 0;
         let startScrollLeft = 0;
 
@@ -191,7 +207,12 @@ const visibleSections = sections.filter((section) => section.images && section.i
 
         const onMouseMove = (e: MouseEvent) => {
           if (!isDragging) return;
-          gallery.scrollLeft = startScrollLeft - (e.pageX - startX);
+          const delta = e.pageX - startX;
+          if (Math.abs(delta) > 5) {
+            didDrag = true;
+            gallery.dataset.didDrag = 'true';
+          }
+          gallery.scrollLeft = startScrollLeft - delta;
         };
 
         const stopDragging = () => {
@@ -201,11 +222,18 @@ const visibleSections = sections.filter((section) => section.images && section.i
           window.removeEventListener('mousemove', onMouseMove);
           window.removeEventListener('mouseup', stopDragging);
           window.removeEventListener('blur', stopDragging);
+          if (didDrag) {
+            setTimeout(() => {
+              delete gallery.dataset.didDrag;
+            }, 0);
+          }
         };
 
         gallery.addEventListener('mousedown', (e) => {
           if (e.button !== 0) return;
           isDragging = true;
+          didDrag = false;
+          delete gallery.dataset.didDrag;
           startX = e.pageX;
           startScrollLeft = gallery.scrollLeft;
           gallery.style.cursor = 'grabbing';

@@ -3,7 +3,7 @@ import type { Project } from '../../types/project';
 import { splitCommaList } from '../../utils/media';
 import { partitionProjectsByFeatured } from '../../utils/projects';
 import ProjectCard from '../cards/ProjectCard.astro';
-// import ExplorationLinkCard from '../cards/ExplorationLinkCard.astro';
+import ExplorationLinkCard from '../cards/ExplorationLinkCard.astro';
 
 interface Props {
   projects: Project[];
@@ -51,7 +51,6 @@ const { featured, others } = partitionProjectsByFeatured(projects);
         />
       </div>
     ))}
-    {/* Restore alongside _explorations.astro when the gallery is ready.
     <div class="break-inside-avoid mb-6 sm:mb-8">
       <ExplorationLinkCard
         title="Explore more Hopr concepts →"
@@ -62,6 +61,5 @@ const { featured, others } = partitionProjectsByFeatured(projects);
         cursorText="View explorations"
       />
     </div>
-    */}
   </div>
 </div>

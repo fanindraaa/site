@@ -1,11 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-interface LightboxImage {
+interface LightboxMedia {
+  kind: 'image' | 'video';
   src: string;
   alt: string;
   caption?: string;
 }
+
+interface CaseStudyLightboxProps {
+  selector?: string;
+}
+
+const DEFAULT_SELECTOR = '.editorial-prose img';
 
 const CloseIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -18,38 +25,58 @@ const CloseIcon = () => (
   </svg>
 );
 
-const isLightboxImage = (img: HTMLImageElement) =>
-  Boolean(img.closest('.editorial-prose')) &&
-  !img.closest('a') &&
-  !img.closest('[data-lightbox-ignore]');
+const isLightboxTarget = (el: HTMLElement, selector: string) =>
+  el.matches(selector) &&
+  !el.closest('a') &&
+  !el.closest('[data-lightbox-ignore]');
 
-const CaseStudyLightbox: React.FC = () => {
-  const [image, setImage] = useState<LightboxImage | null>(null);
-  const triggerRef = useRef<HTMLImageElement | null>(null);
+const getMediaLabel = (el: HTMLElement) =>
+  el instanceof HTMLImageElement
+    ? el.alt || ''
+    : el.getAttribute('aria-label') || '';
+
+const getMediaSrc = (el: HTMLElement) =>
+  el instanceof HTMLImageElement
+    ? el.currentSrc || el.src
+    : (el as HTMLVideoElement).currentSrc || (el as HTMLVideoElement).src;
+
+const CaseStudyLightbox: React.FC<CaseStudyLightboxProps> = ({
+  selector = DEFAULT_SELECTOR,
+}) => {
+  const [media, setMedia] = useState<LightboxMedia | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const close = useCallback(() => setImage(null), []);
+  const close = useCallback(() => setMedia(null), []);
 
   useEffect(() => {
-    const images = document.querySelectorAll<HTMLImageElement>('.editorial-prose img');
-    images.forEach((img) => {
-      if (!isLightboxImage(img)) return;
-      if (!img.hasAttribute('tabindex')) img.tabIndex = 0;
-      if (!img.hasAttribute('role')) img.setAttribute('role', 'button');
-      if (!img.hasAttribute('aria-label')) {
-        img.setAttribute('aria-label', img.alt ? `View image: ${img.alt}` : 'View image');
+    const items = document.querySelectorAll<HTMLElement>(selector);
+    items.forEach((el) => {
+      if (!isLightboxTarget(el, selector)) return;
+      const isVideo = el instanceof HTMLVideoElement;
+      const label = getMediaLabel(el);
+      if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+      if (!el.hasAttribute('role') || isVideo) el.setAttribute('role', 'button');
+      if (!el.hasAttribute('aria-label') || isVideo) {
+        const verb = isVideo ? 'Video' : 'View image';
+        el.setAttribute('aria-label', label ? `${verb}: ${label}` : verb);
       }
     });
 
-    const openImage = (img: HTMLImageElement) => {
-      if (!isLightboxImage(img)) return;
-      const figure = img.closest('figure');
+    const openMedia = (el: HTMLElement) => {
+      if (!isLightboxTarget(el, selector)) return;
+      const figure = el.closest('figure');
       const caption = figure?.querySelector('figcaption')?.textContent?.trim();
-      triggerRef.current = img;
-      setImage({
-        src: img.src,
-        alt: img.alt || '',
-        caption: caption || img.alt || undefined,
+      const isVideo = el instanceof HTMLVideoElement;
+      const alt = getMediaLabel(el);
+      const src = getMediaSrc(el);
+      if (!src) return;
+      triggerRef.current = el;
+      setMedia({
+        kind: isVideo ? 'video' : 'image',
+        src,
+        alt,
+        caption: caption || alt || undefined,
       });
     };
 
@@ -57,21 +84,22 @@ const CaseStudyLightbox: React.FC = () => {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
-      const img = target.closest<HTMLImageElement>('img');
-      if (!img || !isLightboxImage(img)) return;
+      const el = target.closest<HTMLElement>(selector);
+      if (!el || !isLightboxTarget(el, selector)) return;
+      if (el.closest('[data-did-drag="true"]')) return;
 
       event.preventDefault();
-      openImage(img);
+      openMedia(el);
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
 
       const target = event.target;
-      if (!(target instanceof HTMLImageElement) || !isLightboxImage(target)) return;
+      if (!(target instanceof HTMLElement) || !isLightboxTarget(target, selector)) return;
 
       event.preventDefault();
-      openImage(target);
+      openMedia(target);
     };
 
     document.addEventListener('click', handleClick);
@@ -81,10 +109,10 @@ const CaseStudyLightbox: React.FC = () => {
       document.removeEventListener('click', handleClick);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
+  }, [selector]);
 
   useEffect(() => {
-    if (!image) return;
+    if (!media) return;
 
     const html = document.documentElement;
     const body = document.body;
@@ -131,9 +159,9 @@ const CaseStudyLightbox: React.FC = () => {
       body.style.overflow = previousBodyOverflow;
       triggerRef.current?.focus({ preventScroll: true });
     };
-  }, [image, close]);
+  }, [media, close]);
 
-  if (!image || typeof document === 'undefined') return null;
+  if (!media || typeof document === 'undefined') return null;
 
   return createPortal(
     <div
@@ -147,30 +175,43 @@ const CaseStudyLightbox: React.FC = () => {
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={image.caption || 'Image preview'}
+        aria-label={media.caption || (media.kind === 'video' ? 'Video preview' : 'Image preview')}
         className="pointer-events-none relative flex h-full w-full items-center justify-center"
       >
         <button
           ref={closeRef}
           type="button"
           onClick={close}
-          aria-label="Close image preview"
+          aria-label={media.kind === 'video' ? 'Close video preview' : 'Close image preview'}
           className="pointer-events-auto absolute right-0 top-0 z-10 inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-[var(--overlay-hover)] bg-[var(--overlay-control)] text-[var(--text-inverse)] backdrop-blur-md transition-[background-color,transform] duration-200 ease-[var(--ease-out)] hover:bg-[var(--overlay-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text-inverse)]"
         >
           <CloseIcon />
         </button>
 
         <div className="lightbox-panel pointer-events-auto flex max-h-full w-full max-w-6xl flex-col items-center gap-4 sm:gap-5">
-          <img
-            src={image.src}
-            alt={image.alt}
-            draggable="false"
-            className="max-h-[78vh] w-auto max-w-full object-contain shadow-[var(--shadow-lightbox)]"
-          />
+          {media.kind === 'video' ? (
+            <video
+              src={media.src}
+              aria-label={media.alt}
+              controls
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="max-h-[78vh] w-auto max-w-full object-contain shadow-[var(--shadow-lightbox)]"
+            />
+          ) : (
+            <img
+              src={media.src}
+              alt={media.alt}
+              draggable="false"
+              className="max-h-[78vh] w-auto max-w-full object-contain shadow-[var(--shadow-lightbox)]"
+            />
+          )}
 
-          {image.caption && (
+          {media.caption && (
             <p className="m-0 max-w-2xl text-center text-sm font-medium leading-snug text-[var(--overlay-caption)]">
-              {image.caption}
+              {media.caption}
             </p>
           )}
         </div>

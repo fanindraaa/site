@@ -15,5 +15,7 @@ export interface HoprExplorationSection {
   description: string;
   date?: string;
   status?: string;
+  /** Optional card width preset for the horizontal gallery. */
+  itemSize?: 'small' | 'default' | 'large';
   images: HoprExplorationImage[];
 }

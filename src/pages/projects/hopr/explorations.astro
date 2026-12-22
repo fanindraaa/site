@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HoprExplorationsGrid from '../../../components/hopr/HoprExplorationsGrid.astro';
+import CaseStudyLightbox from '../../../components/interactions/CaseStudyLightbox';
 import {
   hoprExplorationsMeta,
   hoprExplorationSections,
@@ -26,5 +27,9 @@ import {
     </header>
 
     <HoprExplorationsGrid sections={hoprExplorationSections} />
+    <CaseStudyLightbox
+      client:idle
+      selector="[data-explorations-gallery] img, [data-explorations-gallery] video"
+    />
   </div>
 </BaseLayout>

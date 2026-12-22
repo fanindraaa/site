@@ -23,7 +23,7 @@ export async function projectImageSize(src?: string, sizes = '100vw') {
     const resized = await getImage({ src: image, width: w, format: 'webp', quality: isHoprMockup ? 96 : 84 });
     return `${resized.src} ${w}w`;
   }));
-  return { width, height, sizes, srcset: [...variants, `${src} ${width}w`].join(', ') };
+  return { width, height, sizes, srcset: [...variants, `${src?.replace(/ /g, '%20')} ${width}w`].join(', ') };
 }
 
 export async function socialImage(src?: string) {
