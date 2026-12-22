@@ -2,6 +2,13 @@ import type { FunItem } from '../types/fun';
 
 export const funItems: FunItem[] = [
   {
+    title: 'Reform',
+    subtext: 'macOS File Converter',
+    coverImage: '/images/play/reform.webp',
+    href: '/reform/',
+    actionText: 'Check out',
+  },
+  {
     title: 'The Food Atlas',
     subtext: 'Fun Project',
     coverImage: '/images/play/food_atlas.webp',

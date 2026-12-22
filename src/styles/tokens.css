@@ -150,4 +150,18 @@
   --card-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 250, 252, 0.86) 100%);
   --shadow-card: 0 4px 20px -6px rgba(17, 17, 20, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --shadow-card-hover: 0 12px 28px -8px rgba(17, 17, 20, 0.09), 0 4px 12px -4px rgba(36, 91, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  /* Reform discovery page */
+  --reform-bg: #ebebeb;
+  --reform-ink: #141416;
+  --reform-muted: #76767a;
+  --reform-subtle: #88888e;
+  --reform-accent: #0084e8;
+  --reform-accent-bright: #2ca2ff;
+  --reform-accent-deep: #0066c4;
+  --reform-accent-fill: linear-gradient(180deg, var(--reform-accent-bright) 0%, var(--reform-accent) 52%, var(--reform-accent-deep) 100%);
+  --reform-accent-border: rgba(0, 84, 169, 0.45);
+  --reform-accent-shadow: 0 8px 22px -6px rgba(0, 122, 230, 0.42), 0 2px 6px rgba(0, 84, 169, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.55), inset 0 -2px 5px rgba(0, 56, 130, 0.24);
+  --reform-accent-shadow-hover: 0 10px 26px -6px rgba(0, 122, 230, 0.50), 0 3px 8px rgba(0, 84, 169, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.65), inset 0 -2px 5px rgba(0, 56, 130, 0.24);
+  --reform-accent-shadow-active: 0 2px 8px -2px rgba(0, 122, 230, 0.35), inset 0 2px 5px rgba(0, 48, 112, 0.34);
 }

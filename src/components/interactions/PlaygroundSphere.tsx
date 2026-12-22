@@ -224,7 +224,7 @@ export const PlaygroundSphere: React.FC<{ tiles: string[] }> = ({ tiles }) => {
               >
                 <span className="relative z-10 inline-flex items-center gap-1.5">
                   <span>{item.actionText || 'Open link'}</span>
-                  <ExternalArrowIcon />
+                  {item.link.startsWith('http') ? <ExternalArrowIcon /> : <RightArrowIcon />}
                 </span>
               </a>
             ) : (

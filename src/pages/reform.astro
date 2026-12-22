@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const downloadUrl =
+  'https://github.com/fanindraaa/reform-file-converter/releases/download/mac/Reform-1.0.0-macOS-arm64.dmg';
+---
+
+<BaseLayout
+  title="Reform · Offline File Converter for Mac"
+  description="Convert images, videos and documents in seconds without them ever leaving your Mac. No uploads, no internet required."
+  currentPath="/reform"
+  fullBleed={true}
+  hideNavbar={true}
+  hideFooter={true}
+>
+  <section
+    class="relative flex-1 min-h-screen w-full bg-[var(--reform-bg)] px-6 py-24 sm:py-16 flex flex-col items-center justify-center text-center"
+    aria-labelledby="reform-title"
+  >
+    <div class="fixed top-5 left-5 sm:top-8 sm:left-8 z-40">
+      <a
+        href="/"
+        class="y2k-pill-glass px-4 py-2 text-sm min-h-[40px]"
+      >
+        <span class="relative z-10 inline-flex items-center gap-1.5">
+          <span aria-hidden="true">&larr;</span>
+          <span>Go to my website</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="w-full max-w-xl flex flex-col items-center">
+      <img
+        src="/images/play/Reform-App.svg"
+        alt="Reform app icon"
+        width="1024"
+        height="1024"
+        draggable="false"
+        class="w-36 h-36 sm:w-44 sm:h-44 select-none mb-5 sm:mb-6"
+      />
+
+      <p class="text-lg sm:text-xl font-medium tracking-body text-[var(--reform-muted)] leading-snug mb-1">
+        Download &amp; Try
+      </p>
+
+      <h1
+        id="reform-title"
+        class="text-4xl sm:text-5xl font-semibold tracking-display text-[var(--reform-accent)] leading-none mb-8 sm:mb-10"
+      >
+        Reform
+      </h1>
+
+      <p class="text-base sm:text-lg font-semibold tracking-body text-[var(--reform-ink)] leading-snug max-w-md text-balance mb-3.5">
+        Convert images, videos &amp; documents in seconds without them ever leaving your Mac
+      </p>
+
+      <p class="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-[var(--reform-muted)] mb-8 sm:mb-10">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          class="shrink-0"
+        >
+          <path
+            d="M4 8.5V6.5C4 5.12 5.12 4 6.5 4H8.5M15.5 4H17.5C18.88 4 20 5.12 20 6.5V8.5M20 15.5V17.5C20 18.88 18.88 20 17.5 20H15.5M8.5 20H6.5C5.12 20 4 18.88 4 17.5V15.5"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <rect
+            x="8.75"
+            y="11"
+            width="6.5"
+            height="5"
+            rx="1.25"
+            stroke="currentColor"
+            stroke-width="1.75"
+          />
+          <path
+            d="M10.25 11V9.75C10.25 8.78 11.03 8 12 8C12.97 8 13.75 8.78 13.75 9.75V11"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>No uploads. No internet required</span>
+      </p>
+
+      <p class="text-xs sm:text-sm font-medium text-[var(--reform-subtle)] leading-relaxed max-w-md mb-10 sm:mb-12">
+        PNG &middot; JPG &middot; JPEG &middot; AVIF &middot; WebP &middot; GIF &middot; MP4 &middot; MOV
+        <br />
+        WebM &middot; WAV &middot; MP3 &middot; Lottie &middot; JSON &middot; DOCX &middot; PPT &middot; PDF
+      </p>
+
+      <div class="flex flex-col items-center gap-2.5">
+        <a
+          href={downloadUrl}
+          class="reform-download-btn px-6 py-3 text-sm sm:text-base min-h-[46px]"
+        >
+          <span class="relative z-10 inline-flex items-center gap-2">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Download for Mac</span>
+          </span>
+        </a>
+
+        <p class="text-xs font-medium text-[var(--reform-subtle)]">
+          v1.0.0 &middot; macOS (Apple Silicon)
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .reform-download-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-pill);
+    background: var(--reform-accent-fill);
+    border: 1px solid var(--reform-accent-border);
+    color: var(--text-inverse);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-body);
+    text-shadow: var(--shadow-pill-text);
+    box-shadow: var(--reform-accent-shadow);
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-control) var(--ease-out),
+      filter var(--duration-fast) var(--ease-out);
+  }
+
+  .reform-download-btn::before {
+    content: '';
+    position: absolute;
+    inset: 1.5px 6px auto 6px;
+    height: 46%;
+    border-radius: var(--radius-pill);
+    background: var(--accent-sheen);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .reform-download-btn:hover {
+      filter: brightness(1.04);
+      box-shadow: var(--reform-accent-shadow-hover);
+    }
+  }
+
+  .reform-download-btn:active {
+    transform: scale(var(--pressed-scale));
+    filter: brightness(0.98);
+    box-shadow: var(--reform-accent-shadow-active);
+  }
+</style>

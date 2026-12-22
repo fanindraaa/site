@@ -5,9 +5,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PlaygroundSphere from '../components/interactions/PlaygroundSphere';
 
 const tiles = await Promise.all(funItems.flatMap(item => item.coverImage ? [tileImage(item.coverImage)] : []));
+const internalLinks = funItems.filter(item => item.href?.startsWith('/'));
 ---
 
 <BaseLayout title="Design Playground | Fanindra Maharana" description="Browse Fanindra Maharana’s side projects, interaction experiments, usability studies and Framer templates in an interactive gallery." currentPath="/play" fullBleed={true} hideFooter={true}>
   <h1 class="sr-only">Design playground</h1>
+  {internalLinks.length > 0 && (
+    <nav class="sr-only" aria-label="Featured playground pages">
+      <ul>
+        {internalLinks.map(item => (
+          <li><a href={item.href}>{item.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  )}
   <PlaygroundSphere tiles={tiles} client:load />
 </BaseLayout>
